@@ -3,8 +3,6 @@ import NextLink from 'next/link';
 import Router from 'next/router';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
-// const axios = require('axios').default;
-import axios from 'axios';
 import {
   Box,
   Button,
@@ -44,7 +42,6 @@ const Register = () => {
 
       });
       const content = await response.json();
-      console.log(content);
 
       if (response.status !== 200) {
         setErrores(Object.values(content.errors).flat());
@@ -61,9 +58,7 @@ const Register = () => {
 
 
 
-  const [username, setUsername] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setpassword] = useState('');
+
 
   const formik = useFormik({
     initialValues: {
