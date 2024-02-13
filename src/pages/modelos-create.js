@@ -1,0 +1,176 @@
+import Head from 'next/head';
+// import { CustomerListResults } from '../components/customer/customer-list-results';
+import { MisionesListResults } from '../components/mision/mision-list-results';
+import { MisionesListToolbar } from '../components/mision/mision-list-toolbar';
+import { DashboardLayout } from '../components/dashboard-layout';
+import {
+  Box,
+  Container,
+  Button,
+  Card,
+  CardContent,
+  TextField,
+  InputAdornment,
+  SvgIcon, Typography
+} from '@mui/material';
+import { fetchServer } from '../utils/FetchServer';
+import { InputText } from '../components/forms/InputText';
+import CustomizedSteppers from '../components/step-content';
+import React, { useEffect, useState } from 'react';
+import { useFormik } from 'formik';
+import * as Yup from 'yup';
+
+
+
+
+const Page = () => {
+
+
+  const [nombre, setNombre] = useState('');
+  const [errores, setErrores] = useState('');
+  const [descripcion, setDescripcion] = useState({});
+
+
+
+  const submit = async (e) => {
+    try {
+
+      e.preventDefault();
+      const response = await fetch('http://127.0.0.1:8000/api/modelos', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({
+          nombre,
+          descripcion,
+          userId: 1
+        })
+
+      });
+      const content = await response.json();
+      console.log(content)
+      if (response.status !== 200) {
+        // setErrores(Object.values(content.errors).flat());
+      } else {
+        Router
+          .push('/modelos')
+          .catch(console.error);
+      }
+    } catch (error) {
+      console.log(error)
+      throw error
+    }
+    console.log('clicked')
+  }
+  const formik = useFormik({
+    initialValues: {
+      nombre: '',
+      descripcion: '',
+    },
+    validationSchema: Yup.object({
+      nombre: Yup
+        .string()
+        .max(255)
+        .required('El campo nombre es requerido'),
+
+
+      descripcion: Yup
+        .string()
+        .max(255)
+        .required('El campo descripción es requerido'),
+
+    }),
+  });
+
+
+  // let  handleFormChange=(newValues)=>{
+
+  // }
+
+
+
+  return (
+
+    <>
+      <Head>
+        <title>
+          Crear modelos | Material Kit
+        </title>
+      </Head>
+      <Box
+        component="main"
+        sx={{
+          flexGrow: 1,
+          py: 8
+        }}
+      >
+        <Container maxWidth={false}>
+          <Typography
+            sx={{ m: 1 }}
+            variant="h4"
+          >
+            Crear Modelo
+          </Typography>
+          <Card>
+            <CardContent>
+              <form >
+
+                <TextField
+                  error={Boolean(formik.touched.nombre && formik.errors.nombre)}
+                  fullWidth
+                  helperText={formik.touched.nombre && formik.errors.nombre}
+                  label="Nombre de modelo"
+                  margin="normal"
+                  name="nombre"
+                  onBlur={formik.handleBlur}
+                  onChange={formik.handleChange}
+                  onInput={e => setNombre(e.target.value)}
+                  // value={formik.values.nombre}
+                  // value="Francisco"
+                  variant="outlined"
+                  required
+                />
+                <TextField
+                  error={Boolean(formik.touched.descripcion && formik.errors.descripcion)}
+                  fullWidth
+                  helperText={formik.touched.descripcion && formik.errors.descripcion}
+                  label="Descripción"
+                  margin="normal"
+                  name="descripcion"
+                  onBlur={formik.handleBlur}
+                  onChange={formik.handleChange}
+                  onInput={e => setDescripcion(e.target.value)}
+                  // value={formik.values.descripcion}
+                  // value="Francisco"
+                  variant="outlined"
+                  required
+                />
+
+
+                <Button
+                  color="primary"
+                  variant="contained"
+                  onClick={submit}
+                >
+                  Crear modelo
+                </Button>
+              </form>
+
+            </CardContent>
+          </Card>
+
+        </Container>
+      </Box>
+    </>
+  )
+}
+
+Page.getLayout = (page) => (
+  <DashboardLayout>
+    {page}
+  </DashboardLayout>
+);
+
+export default Page;
