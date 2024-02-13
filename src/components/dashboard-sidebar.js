@@ -28,11 +28,21 @@ const items = [
     title: 'Customers'
   },
   {
+    href: '/empresas',
+    icon: (<UsersIcon fontSize="small" />),
+    title: 'Empresas'
+  },
+  {
     href: '/misiones',
     icon: (<UsersIcon fontSize="small" />),
     title: 'Misiones'
   },
   {
+    href: '/etiquetas',
+    icon: (<UsersIcon fontSize="small" />),
+    title: 'etiquetas'
+  },
+   {
     href: '/products',
     icon: (<ShoppingBagIcon fontSize="small" />),
     title: 'Products'
@@ -46,7 +56,7 @@ const items = [
     href: '/settings',
     icon: (<CogIcon fontSize="small" />),
     title: 'Settings'
-  },
+  }, 
   {
     href: '/login',
     icon: (<LockIcon fontSize="small" />),
@@ -58,10 +68,10 @@ const items = [
     title: 'Register'
   },
   {
-    href: '/404',
+    href: '/modelos',
     icon: (<XCircleIcon fontSize="small" />),
-    title: 'Error'
-  }
+    title: 'modelos'
+  } 
 ];
 
 export const DashboardSidebar = (props) => {
@@ -129,16 +139,16 @@ export const DashboardSidebar = (props) => {
                   color="inherit"
                   variant="subtitle1"
                 >
-                  Acme Inc
+                  BitSoluciones
                 </Typography>
-                <Typography
+               {/*  <Typography
                   color="neutral.400"
                   variant="body2"
                 >
                   Your tier
                   {' '}
                   : Premium
-                </Typography>
+                </Typography> */}
               </div>
               <SelectorIcon
                 sx={{
