@@ -18,7 +18,7 @@ import {
 } from '@mui/material';
 import { getInitials } from '../../utils/get-initials';
 
-export const MisionesListResults = ({ misiones, ...rest }) => {
+export const MisionesListResults = ({ ...rest }) => {
   const [selectedMisionesIds, setSelectedMisionesIds] = useState([]);
   const [limit, setLimit] = useState(10);
   const [page, setPage] = useState(0);
@@ -43,37 +43,8 @@ export const MisionesListResults = ({ misiones, ...rest }) => {
   }, [])
 
 
-  const handleSelectAll = (event) => {
-    let newSelectedMisionesIds;
 
-    if (event.target.checked) {
-      newSelectedMisionesIds = misiones.map((mision) => mision.id);
-    } else {
-      newSelectedMisionesIds = [];
-    }
 
-    setSelectedMisionesIds(newSelectedMisionesIds);
-  };
-
-  const handleSelectOne = (event, id) => {
-    const selectedIndex = selectedMisionesIds.indexOf(id);
-    let newSelectedMisionesIds = [];
-
-    if (selectedIndex === -1) {
-      newSelectedMisionesIds = newSelectedMisionesIds.concat(selectedMisionesIds, id);
-    } else if (selectedIndex === 0) {
-      newSelectedMisionesIds = newSelectedMisionesIds.concat(selectedMisionesIds.slice(1));
-    } else if (selectedIndex === selectedMisionesIds.length - 1) {
-      newSelectedMisionesIds = newSelectedMisionesIds.concat(selectedMisionesIds.slice(0, -1));
-    } else if (selectedIndex > 0) {
-      newSelectedMisionesIds = newSelectedMisionesIds.concat(
-        selectedMisionesIds.slice(0, selectedIndex),
-        selectedMisionesIds.slice(selectedIndex + 1)
-      );
-    }
-
-    setSelectedMisionesIds(newSelectedMisionesIds);
-  };
 
   const handleLimitChange = (event) => {
     setLimit(event.target.value);
@@ -94,11 +65,12 @@ export const MisionesListResults = ({ misiones, ...rest }) => {
                   Nombre
                 </TableCell>
 
-               
+
                 <TableCell>
                   Estado
                 </TableCell>
                 <TableCell>
+                  Acciones
                 </TableCell>
                 <TableCell>
                 </TableCell>
@@ -112,7 +84,7 @@ export const MisionesListResults = ({ misiones, ...rest }) => {
                     {item.nombre}
                   </TableCell>
                   <TableCell>
-                    {item.estado == 1? 'activo':'inactivo'}
+                    {item.estado == 1 ? 'activo' : 'inactivo'}
                   </TableCell>
                 </TableRow>
               ))}
@@ -122,7 +94,7 @@ export const MisionesListResults = ({ misiones, ...rest }) => {
       </PerfectScrollbar>
       <TablePagination
         component="div"
-        count={misiones.length}
+        count={mision.length}
         onPageChange={handlePageChange}
         onRowsPerPageChange={handleLimitChange}
         page={page}

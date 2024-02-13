@@ -2,9 +2,8 @@ import Head from 'next/head';
 import { Box, Container } from '@mui/material';
 // import { CustomerListResults } from '../components/customer/customer-list-results';
 import { MisionesListResults } from '../components/mision/mision-list-results';
-import { MisionesListToolbar } from '../components/mision/mision-list-toolbar';
+import { Toolbar } from '../components/Toolbar';
 import { DashboardLayout } from '../components/dashboard-layout';
-import { misiones } from '../__mocks__/misiones';
 
 const Page = () => (
   <>
@@ -21,9 +20,12 @@ const Page = () => (
       }}
     >
       <Container maxWidth={false}>
-        <MisionesListToolbar />
+        <Toolbar
+          title="Misiones"
+          subtitle="misión"
+          urlButton="/misiones-create"  />
         <Box sx={{ mt: 3 }}>
-          <MisionesListResults misiones={misiones} />
+          <MisionesListResults  />
         </Box>
       </Container>
     </Box>

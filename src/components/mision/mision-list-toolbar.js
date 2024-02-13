@@ -10,7 +10,12 @@ import {
 import { Search as SearchIcon } from '../../icons/search';
 import { Upload as UploadIcon } from '../../icons/upload';
 import { Download as DownloadIcon } from '../../icons/download';
+import { redirect } from 'next/dist/server/api-utils';
+import Router from 'next/router';
 
+const redirectCreate = ()=>{
+Router.push('/misiones-create');
+}
 export const MisionesListToolbar = (props) => (
   <Box {...props}>
     <Box
@@ -33,6 +38,7 @@ export const MisionesListToolbar = (props) => (
         <Button
           color="primary"
           variant="contained"
+          onClick={redirectCreate}
         >
           Añadir misión
         </Button>

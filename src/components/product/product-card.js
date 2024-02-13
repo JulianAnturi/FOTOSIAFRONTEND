@@ -3,14 +3,19 @@ import { Avatar, Box, Card, CardContent, Divider, Grid, Typography } from '@mui/
 import { Clock as ClockIcon } from '../../icons/clock';
 import { Download as DownloadIcon } from '../../icons/download';
 
-export const ProductCard = ({ product, ...rest }) => (
-  <Card
+export const ProductCard = ({ product, onClick, ...rest }) => (
+  <Card 
     sx={{
       display: 'flex',
       flexDirection: 'column',
-      height: '100%'
+      height: '100%',
+      '&:hover': {
+        boxShadow: '0 4px 8px 0 rgba(0,0,0,0.2)', // Opcional: Efecto de sombra al pasar el mouse
+      },
+      ...rest.sx
     }}
-    {...rest}
+    onClick={() => onClick && onClick(product.id)} // Llama a onClick si se proporciona
+
   >
     <CardContent>
       <Box
@@ -43,54 +48,11 @@ export const ProductCard = ({ product, ...rest }) => (
       </Typography>
     </CardContent>
     <Box sx={{ flexGrow: 1 }} />
-    <Divider />
-    <Box sx={{ p: 2 }}>
-      <Grid
-        container
-        spacing={2}
-        sx={{ justifyContent: 'space-between' }}
-      >
-        <Grid
-          item
-          sx={{
-            alignItems: 'center',
-            display: 'flex'
-          }}
-        >
-          <ClockIcon color="action" />
-          <Typography
-            color="textSecondary"
-            display="inline"
-            sx={{ pl: 1 }}
-            variant="body2"
-          >
-            Updated 2hr ago
-          </Typography>
-        </Grid>
-        <Grid
-          item
-          sx={{
-            alignItems: 'center',
-            display: 'flex'
-          }}
-        >
-          <DownloadIcon color="action" />
-          <Typography
-            color="textSecondary"
-            display="inline"
-            sx={{ pl: 1 }}
-            variant="body2"
-          >
-            {product.totalDownloads}
-            {' '}
-            Downloads
-          </Typography>
-        </Grid>
-      </Grid>
-    </Box>
+  
   </Card>
 );
 
 ProductCard.propTypes = {
-  product: PropTypes.object.isRequired
+  product: PropTypes.object.isRequired,
+  onClick: PropTypes.func
 };
