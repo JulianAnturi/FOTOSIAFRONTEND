@@ -31,7 +31,8 @@ const Login = () => {
 
       });
       const content = await response.json();
-      console.log(content);
+
+      
       if (response.status !== 200) {
         if (content.errors) {
           // Si existe, usa sus valores
@@ -41,6 +42,9 @@ const Login = () => {
           setErrores([content.message || "Ocurrió un error durante el inicio de sesión"]);
         }
       } else {
+        localStorage.setItem('user', JSON.stringify(content.user));
+        localStorage.setItem('token', JSON.stringify(content.accessToken));
+
         Router
           .push('/')
           .catch(console.error);
@@ -51,12 +55,6 @@ const Login = () => {
     }
 
   }
-
-
-  // Router
-  // .push('/')
-  // .catch(console.error);
-
 
   const formik = useFormik({
     initialValues: {
@@ -237,12 +235,12 @@ const Login = () => {
             </Typography>
           </form>
           {errores && errores.length > 0 && (
-        <div>
-          {errores.map((error, index) => (
-            <p key={index} style={{ color: 'red' }}>{error}</p>
-          ))}
-        </div>
-      )}
+            <div>
+              {errores.map((error, index) => (
+                <p key={index} style={{ color: 'red' }}>{error}</p>
+              ))}
+            </div>
+          )}
         </Container>
       </Box>
     </>
