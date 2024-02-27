@@ -7,10 +7,10 @@ import { DashboardLayout } from '../components/dashboard-layout';
 import { Results } from '../components/mision/results';
 
 
-const tableHead = ["Nombre","descripcion","Estado", "Acciones"] 
-const tableBody = ["nombre","descripcion", "estadoId"] 
-const modalKeys =["Nombre","descripcion","Estado"]
-const modalValues =["nombre","descripcion","estadoId"]
+const tableHead = ["Nombre","descripcion", "Acciones"] 
+const tableBody = ["nombre","descripcion"] 
+const modalKeys =["Nombre","descripcion",]
+const modalValues =["nombre","descripcion",]
 
 // console.log(tableBody)
 

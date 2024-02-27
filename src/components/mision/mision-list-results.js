@@ -35,16 +35,8 @@ export const MisionesListResults = ({ ...rest }) => {
       console.log(data);
 
     }
-
     fetchData();
-
-
-
   }, [])
-
-
-
-
 
   const handleLimitChange = (event) => {
     setLimit(event.target.value);
@@ -58,14 +50,12 @@ export const MisionesListResults = ({ ...rest }) => {
     <Card {...rest}>
       <PerfectScrollbar>
         <Box sx={{ minWidth: 1050 }}>
-          <Table>
+          <Table className="striped-table">
             <TableHead>
               <TableRow>
                 <TableCell>
                   Nombre
                 </TableCell>
-
-
                 <TableCell>
                   Estado
                 </TableCell>
@@ -74,7 +64,6 @@ export const MisionesListResults = ({ ...rest }) => {
                 </TableCell>
                 <TableCell>
                 </TableCell>
-
               </TableRow>
             </TableHead>
             <TableBody>

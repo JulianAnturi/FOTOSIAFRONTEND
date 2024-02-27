@@ -5,6 +5,7 @@ import PropTypes from 'prop-types';
 import { Box, Button, Divider, Drawer, Typography, useMediaQuery } from '@mui/material';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import { ChartBar as ChartBarIcon } from '../icons/chart-bar';
+import BusinessIcon from '@mui/icons-material/Business';
 import { Cog as CogIcon } from '../icons/cog';
 import { Lock as LockIcon } from '../icons/lock';
 import { Selector as SelectorIcon } from '../icons/selector';
@@ -15,7 +16,10 @@ import { Users as UsersIcon } from '../icons/users';
 import { XCircle as XCircleIcon } from '../icons/x-circle';
 import { Logo } from './logo';
 import { NavItem } from './nav-item';
-
+import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedIn';
+import SellIcon from '@mui/icons-material/Sell';
+import ImageIcon from '@mui/icons-material/Image';
+import ModelTrainingIcon  from '@mui/icons-material/ModelTraining';
 const items = [
   {
     href: '/',
@@ -29,18 +33,18 @@ const items = [
   },
   {
     href: '/empresas',
-    icon: (<UsersIcon fontSize="small" />),
+    icon: (<BusinessIcon fontSize="small" />),
     title: 'Empresas'
   },
   {
     href: '/misiones',
-    icon: (<UsersIcon fontSize="small" />),
+    icon: (<AssignmentTurnedInIcon fontSize="small" />),
     title: 'Misiones'
   },
   {
     href: '/etiquetas',
-    icon: (<UsersIcon fontSize="small" />),
-    title: 'etiquetas'
+    icon: (<SellIcon fontSize="small" />),
+    title: 'Etiquetas'
   },
    {
     href: '/products',
@@ -69,9 +73,14 @@ const items = [
   },
   {
     href: '/modelos',
-    icon: (<XCircleIcon fontSize="small" />),
-    title: 'modelos'
-  } 
+    icon: (<ModelTrainingIcon fontSize="small" />),
+    title: 'Modelos'
+  },
+  {
+    href: '/imagenes',
+    icon: (<ImageIcon fontSize="small" />),
+    title: 'Imagenes'
+  }  
 ];
 
 export const DashboardSidebar = (props) => {

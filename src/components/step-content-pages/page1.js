@@ -1,12 +1,12 @@
 import * as Yup from 'yup';
 import * as React from 'react';
 import { Button, Typography, TextField, RadioGroup, FormControlLabel, Radio, Checkbox } from '@mui/material';
-import {  useFormik } from 'formik';
+import { useFormik } from 'formik';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
 import { DatePicker } from '@mui/x-date-pickers';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { useState } from 'react';
-
+import SendIcon from '@mui/icons-material/Send';
 
 const radioGroupStyles = {
   display: 'flex',
@@ -16,41 +16,44 @@ const radioGroupStyles = {
 
 const radioValues = [2, 5, 8, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75];
 
-const  Page1Content =({formMision, setFormMision,setShowNextButton,ShowNextButton})=> {
+const Page1Content = ({ formMision, setFormMision, setShowNextButton, message, showNextButton, setMessage }) => {
+
+  // setShowBackButton(false)
+
+  const formik = useFormik({
+    initialValues: {
+      nombre: '',
+      descripcion: '',
+      fechaInicial: '',
+      fechaFinal: '',
+      dias: '',
+      image: 0,
+      semanas: ''
+
+    },
+    validationSchema: Yup.object({
+      nombre: Yup.string().max(255).required('El nombre de la misión es requerida'),
+      descripcion: Yup.string().max(255).required('La descripcion es requerida'),
+      fechaInicial: Yup.string().max(255).required('La fecha inicial es requerida'),
+      fechaFinal: Yup.string().max(255).required('La fecha final es requerida'),
+      // dias: Yup.required('por favor seleccione una cantidad días valido'),
+      semanas: Yup.number('el campo semanas debe ser núnmerico').min(1, 'El valor mínimo es 1').required('por favor seleccione una cantidad de semanas valida')
+    }),
 
 
+  });
+  const handleShowNextButton = async (e) => {
+    const user = localStorage.getItem('user');
+/*     console.log(JSON.stringify(user, null, 2));
+    for (let key in user) {
+      console.log(key + ": " + user[key]);
+    }
+ */    
 
-    const formik = useFormik({
-      initialValues: {
-        nombre: '',
-        descripcion: '',
-        fechaInicial: null,
-        fechaFinal: null,
-        dias: null,
-        image: 0,
-        semanas: ''
-      },
-      validationSchema: Yup.object({
-        nombre: Yup.string().max(255).required('El nombre de la misión es requerida'),
-        descripcion: Yup.string().max(255).required('La descripcion es requerida'),
-        fechaInicial: Yup.string().max(255).required('La fecha inicial es requerida'),
-        fechaFinal: Yup.string().max(255).required('La fecha final es requerida'),
-        dias: Yup.string().max(255).required('por favor seleccione una cantidad días valido'),
-        semanas: Yup.number().min(1, 'El valor mínimo es 1').required('por favor seleccione una cantidad de semanas valida')
-      }),
-
-
-    });
-    const handleShowNextButton = async (e) => {
-
-      /*  const formattedFechaInicial = dayjs(formik.values.fechaInicial).toISOString();
-       const formattedFechaFinal = dayjs(formik.values.fechaFinal).toISOString(); */
-      const dataToSend = {
-        ...formik.values,
-        /*    fechaInicial: formattedFechaInicial,
-           fechaFinal: formattedFechaFinal, */
-      };
-      // console.log(dataToSend)
+ 
+    console.log(user)
+    let response = await formik.validateForm(); // valida todos los campos
+    if (Object.keys(response).length === 0) {
       let nombre = formik.values.nombre;
       let descripcion = formik.values.descripcion;
       let image = formik.values.image == true ? '1' : '0';
@@ -59,57 +62,24 @@ const  Page1Content =({formMision, setFormMision,setShowNextButton,ShowNextButto
       let Obligatorio = false;
       let fechaInicial = formik.values.fechaInicial
       let fechaFinal = formik.values.fechaFinal
+      // let userId = localStorage.getItem(user)
 
-      setFormMision(prevState => ({ ...prevState, 'nombre': nombre, 'descripcion': descripcion, 'image': image, 'dias': dias, 'Obligatorio': Obligatorio, 'semanas': semanas, 'fechaInicial': fechaInicial, 'fechaFinal': fechaFinal, 'userId': 1, 'estado': 2 }))
+      await setFormMision(prevState => ({ ...prevState, 'nombre': nombre, 'descripcion': descripcion, 'image': image, 'dias': dias, 'Obligatorio': Obligatorio, 'semanas': semanas, 'fechaInicial': fechaInicial, 'fechaFinal': fechaFinal, 'userId': user.id }))
+      // console.log(formMision)
       // setFormMision(prevState => ({ ...prevState, userId::11, estado:2, Obligatorio: null   }))
-      setTimeout(() => { console.log('formMision: ', formMision) }, 5000)
-      /*
-            //  console.log(response);
-
-
-            console.log(formattedFechaInicial)
-            */
       setShowNextButton(true)
-      //  try {
+    }
 
-      /*   e.preventDefault();
-        const response = await fetch('http://127.0.0.1:8000/api/misiones', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-          },
-          body: JSON.stringify(
-            {
+  };
 
-            }
-          )
-
-        });
-        const content = await response.json();
-        console.log(response);
-
-         if (response.status !== 200) {
-          // setErrores(Object.values(content.errors).flat());
-        } else {
-          Router
-            .push('/empresas')
-            .catch(console.error);
-        }
-      } catch (error) {
-        console.log(error)
-        throw error
-      } */
-    };
-
-    return <div>
-      <Typography
-        sx={{ m: 1 }}
-        variant="h4"
-      >
-        Misión
-      </Typography>
-
+  return <div>
+    <Typography
+      sx={{ m: 1 }}
+      variant="h4"
+    >
+      Misión
+    </Typography>
+    <form onSubmit={formik.handleSubmit}>
       <TextField
         key='nombre'
         error={Boolean(formik.touched.nombre && formik.errors.nombre)}
@@ -198,20 +168,38 @@ const  Page1Content =({formMision, setFormMision,setShowNextButton,ShowNextButto
         ))}
       </RadioGroup>
 
+
       <Checkbox
-        {...formik.getFieldProps('image')} // Esto maneja onChange y checked basado en el estado de Formik
+        {...formik.getFieldProps('image')}
         className='MuiCheckbox-colorPrimary'
         name='image'
         checked={formik.values.image} // Asegura que el checkbox refleje el estado de Formik
-      /> Esta misión contiene imagenes?
+        onChange={(event) => {
+          formik.setFieldValue('image', event.target.checked); // Establece el valor del checkbox como true o false
+        }}
+      />Esta misión contiene imagenes?
 
-      <br />
-      <Button onClick={handleShowNextButton}>
-        enviar
-      </Button>
+      <br /><br />
+      {!showNextButton && (
 
+        <Button
+          onClick={async () => {
+            let response = await formik.validateForm(); // valida todos los campos
+            // console.log(formik.values)
+            if (Object.keys(response).length === 0) {
+              handleShowNextButton();
+            }
+          }}
+          type='submit'
+          //  onSubmit={formik.handleSubmit}
+          variant='contained'
+          color='success'>
+          <SendIcon /> enviar
+        </Button>
+      )}
+    </form>
 
-    </div>
-  }
+  </div>
+}
 
-  export default Page1Content;
+export default Page1Content;

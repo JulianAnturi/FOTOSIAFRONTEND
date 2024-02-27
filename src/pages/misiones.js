@@ -4,9 +4,17 @@ import { Box, Container } from '@mui/material';
 import { MisionesListResults } from '../components/mision/mision-list-results';
 import { Toolbar } from '../components/Toolbar';
 import { DashboardLayout } from '../components/dashboard-layout';
+import { Results } from '../components/mision/results';
 
-const Page = () => (
-  <>
+
+const tableHead = ["Nombre","estado", "Acciones"] 
+const tableBody = ["nombre","estado"] 
+const modalKeys =["Nombre","Descripcion","fecha inicial","fecha final","Semanas","Estado"]
+const modalValues =["nombre","descripcion","fechaInicial","fechaFinal","semanas","estadoId"]
+
+const Page = () =>(
+
+<>
     <Head>
       <title>
         Misiones | Material Kit
@@ -25,7 +33,14 @@ const Page = () => (
           subtitle="misión"
           urlButton="/misiones-create"  />
         <Box sx={{ mt: 3 }}>
-          <MisionesListResults  />
+          <Results
+            title='misiones'
+            urlFetch="http://127.0.0.1:8000/api/misiones"
+            tableHead={tableHead}
+            modalKeys={modalKeys}
+            tableBody={tableBody}
+            modalValues={modalValues}
+          />
         </Box>
       </Container>
     </Box>

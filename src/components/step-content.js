@@ -11,24 +11,28 @@ import SettingsIcon from '@mui/icons-material/Settings';
 import GroupAddIcon from '@mui/icons-material/GroupAdd';
 import VideoLabelIcon from '@mui/icons-material/VideoLabel';
 import StepConnector, { stepConnectorClasses } from '@mui/material/StepConnector';
-import { Button, Typography, TextField, RadioGroup, FormControlLabel, Radio, Checkbox, Container, Box, Grid, Pagination, Table, TableBody, TableCell, TableHead, TablePagination, TableRow } from '@mui/material';
+import { Button, Typography, TextField, Container, Box, Table, TableBody, TableCell, TableHead, TableRow } from '@mui/material';
 import { useFormik } from 'formik';
-import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
-import { DatePicker } from '@mui/x-date-pickers';
-import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-
-import {porducts} from '../__mocks__/products'
-import { ProductCard } from '../components/product/product-card';
+import Alert from '@mui/material/Alert';
 import axios from 'axios';
 import Page1Content from '../components/step-content-pages/page1';
 import Page2Content from '../components/step-content-pages/page2';
+import Router from 'next/router';
+import SendIcon from '@mui/icons-material/Send';
+import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 
 // import { useUtils } from '@mui/x-date-pickers/internals';
+
+const updateStep = async (e) => {
+  e.preventDefault();
+
+}
 const createDetalleMisionLog = async (e) => {
   e.preventDefault()
   try {
-    const response = await axios.post('http://127.0.0.1:8000/api/detalle-misiones-log',);
+    const response = await axios.post('http://127.0.0.1:8000/api/detalle-misiones-log');
     setShowNextButton(true)
+    console.log(response)
 
   } catch (err) {
     console.log(err)
@@ -120,7 +124,7 @@ const ColorlibConnector = styled(StepConnector)(({ theme }) => ({
         'linear-gradient(95deg, rgb(0,255, 0) 0%, rgb(0,255, 0) 50%, rgb(0,255, 0) 100%)',
     },
   },
-  [`&.${stepConnectorClasses.completed}`]: { // Y 'completed' se usa para los conectores subsiguientes
+  [`&.${stepConnectorClasses.completed}`]: {
     [`& .${stepConnectorClasses.line}`]: {
       backgroundImage:
         // Para el primer conector completado, usa rojo a amarillo
@@ -196,9 +200,22 @@ ColorlibStepIcon.propTypes = {
 const steps = ['Mision', 'Modelo', 'Etiquetas', 'Lógica'];
 export default function CustomizedSteppers(props) {
 
+  const showMessage = (message) => {
+    setMessage(message)
+    setTimeout(() => {
+      setMessage('');
+    }, 5000)
+  }
+
+  const showError = (error) => {
+    setError(error)
+    setTimeout(() => {
+      setError('');
+    }, 5000)
+  }
 
   //pagina 1
-  //formMision tambien interactua con la pagina 2 
+  //formMision tambien interactua con la pagina 2
   const [formMision, setFormMision] = React.useState({});
 
   const handleShowNextButtonChange = (newValue) => {
@@ -209,19 +226,19 @@ export default function CustomizedSteppers(props) {
     setFormMision(prevState => ({ ...prevState, modeloId: productId }));
     console.log(productId)
   };
-  
-  //pagina 2 
+
+  //pagina 2
   const [selectedProductId, setSelectedProductId] = React.useState(null);
 
   const [step, setStep] = React.useState(0);
-  const [modelo, setModelo] = React.useState('');
   const [etiquetas, setEtiquetas] = React.useState({});
-  const [showNextButton, setShowNextButton] = React.useState(true);
-  const [selectedValue, setSelectedValue] = React.useState('');
-  const [misionCreated, setMisionCreated] = React.useState({});
+  const [showNextButton, setShowNextButton] = React.useState(false);
+  const [misionCreated, setMisionCreated] = React.useState([]);
   const [etiquetasSeleccionadas, setEtiquetasSeleccionadas] = React.useState([]);
   const [etiquetasLogica, setEtiquetasLogica] = React.useState([]);
-  const [formLogica, setFormLogica] = React.useState([]);
+  const [detallesMisiones, setDetallesMisiones] = React.useState({});
+  const [message, setMessage] = React.useState('');
+  const [error, setError] = React.useState('');
 
   React.useEffect(() => {
     setMisionCreated(prevState => ({
@@ -231,11 +248,6 @@ export default function CustomizedSteppers(props) {
         return acc;
       }, {})
     }));
-
-
-
-
-
   }, [etiquetasSeleccionadas])
 
 
@@ -261,7 +273,15 @@ export default function CustomizedSteppers(props) {
         // Añadir los objetos filtrados al tercer objeto
         tercerObjeto[`etiquetas${idAFiltrar}`] = objetosFiltrados;
       }
+      /*       if (Object.keys(tercerObjeto).length === 0) {
+              setShowNextButton(false)
+            } else {
+              setShowNextButton(true)
+
+            } */
       setEtiquetasLogica(tercerObjeto);
+      // console.log(etiquetasSeleccionadas.length > 0)
+
 
       // Retornar las nuevas etiquetas seleccionadas
       return nuevasEtiquetasSeleccionadas;
@@ -295,39 +315,72 @@ export default function CustomizedSteppers(props) {
         ))}
       </Stepper>
 
-      {step === 0 && <Page1Content 
+      {step === 0 && <Page1Content
         formMision={formMision}
         setFormMision={setFormMision}
         showNextButton={showNextButton}
         setShowNextButton={handleShowNextButtonChange}
-         />}
-      {step === 1 && <Page2Content 
-      formMision={formMision} 
-      setFormMision={setFormMision} 
-      selectedProductId={selectedProductId}
-      setSelectedProductId={setSelectedProductId}
-      setShowNextButton={setShowNextButton}
 
+        message={message}
+        setMessage={setMessage}
+      />}
+      {step === 1 && <Page2Content
+        formMision={formMision}
+        setFormMision={setFormMision}
+        selectedProductId={selectedProductId}
+        setSelectedProductId={setSelectedProductId}
+        setShowNextButton={setShowNextButton}
+        setMisionCreated={setMisionCreated}
+        showNextButton={showNextButton}
+      /*         message=''
+              setMessage={setMessage} */
       />}
       {step === 2 && <Page3Content />}
       {step === 3 && <Page4Content />}
+      {error && (
+        <Alert severity="error">{error}</Alert>
+      )}
+      {message && (
+        <Alert severity="success">{message}</Alert>
+      )}
+      <Box display="flex" justifyContent="space-around" alignItems="center">
 
-      {showNextButton && (
-        <Button onClick={() => {
-          setStep(prev => prev + 1)
-          setShowNextButton(true);
-          console.log('formMisios:', formMision)
-        }
-        }>
-          Siguiente
-        </Button>)}
+
+        {showNextButton && (
+          <Button
+            variant='contained'
+            color='primary'
+            onClick={() => {
+              /*              switch (step) {
+                             case 1:
+                               brake;
+                             case valor2:
+                               //Declaraciones ejecutadas cuando el resultado de expresión coincide con el valor2
+                               [break;]
+                             ...
+                             case valorN:
+                               //Declaraciones ejecutadas cuando el resultado de expresión coincide con valorN
+                               [break;]
+                             default:
+                               //Declaraciones ejecutadas cuando ninguno de los valores coincide con el valor de la expresión
+                               [break;]
+                           } */
+              setStep(prev => prev + 1)
+              setShowNextButton(false);
+              // console.log('formMisios:', formMision)
+            }
+            }>
+            <NavigateNextIcon /> Siguiente
+          </Button>)}
+
+      </Box>
     </Stack>
   );
 
 
 
   function Page3Content() {
-    // console.log(misionCreated);
+
 
     const getEtiquetas = async (modelo) => {
 
@@ -362,7 +415,7 @@ export default function CustomizedSteppers(props) {
                   <input
                     type="checkbox"
                     checked={etiquetasSeleccionadas.includes(item.id)}
-                     onChange={handleCheckboxChange}
+                    onChange={handleCheckboxChange}
                     name={`etiqueta${index + 1}`}
                     value={item.id}
                   />
@@ -378,6 +431,7 @@ export default function CustomizedSteppers(props) {
               justifyContent: 'center',
               pt: 3
             }}
+
           >
 
             {/*           <Pagination
@@ -387,21 +441,50 @@ export default function CustomizedSteppers(props) {
           /> */}
           </Box>
 
-          <Button onClick={async (e) => {
-            e.preventDefault()
-            try {
-              const response = await axios.post('http://127.0.0.1:8000/api/detalle-misiones', misionCreated);
-              console.log(response);
+          {!showNextButton && (
 
-              setShowNextButton(true)
+            <Button onClick={async (e) => {
+              e.preventDefault()
+              try {
+                if (etiquetasSeleccionadas.length > 0) {
 
-            } catch (err) {
-              console.log(err)
-            }
+                  const response = await axios.post('http://127.0.0.1:8000/api/detalle-misiones', misionCreated);
 
-          }}>
-            enviar
-          </Button>
+                  // ________________________________________________________-aqui
+                  let misionIde = response.data.detallesmisiones;
+                  console.log('hit this', misionIde)
+                  // console.log('HIT THIS' , response.data.detallesmisiones)
+                  // console.log('HIT THIS' , response)
+                  console.log('HIT THIS', response)
+                  showMessage(response.data.message)
+                  let detalleMisionesDatos = {
+                    'misionId': misionIde[0].misionId,
+                  }
+
+                  misionIde.forEach((elemento, indice) => {
+                    detalleMisionesDatos["detalleMision" + indice] = elemento.id.toString();
+                  });
+                  setDetallesMisiones(detalleMisionesDatos)
+                  console.log(detalleMisionesDatos);
+
+                  // console.log(response);
+
+                  setShowNextButton(true)
+                } else {
+                  setError('por favor seleccione al menos una etiqueta')
+                  setTimeout(() => { setError('') }, 5000)
+                }
+
+              } catch (err) {
+                console.log(err)
+              }
+
+            }}
+              variant='contained'
+              color='success'>
+              Enviar
+            </Button>
+          )}
 
         </Container>
       </>
@@ -410,13 +493,30 @@ export default function CustomizedSteppers(props) {
     )
   }
   function Page4Content() {
-    const handleInputChange = (e, name) => {
-      const { value } = e.target;
-      setFormLogica(prevState => ({
-        ...prevState,
-        [name]: value
-      }));
-    };
+    const etiquetasUnicas = Object.keys(etiquetasLogica)
+    const initialValues = etiquetasUnicas.reduce((acc, etiqueta, index) => {
+      const objeto = etiquetasLogica[etiqueta];
+      const fieldNameLogica = `logica${index}`;
+      const fieldNameCantidad = `cantidad${index}`;
+
+      // acc[fieldNameLogica] = objeto[0].logica;
+      acc[fieldNameCantidad] = 0;
+      acc[fieldNameLogica] = 1;
+
+
+      return acc;
+    }, {});
+    // console.log(misionCreated);
+    const formik = useFormik({
+      initialValues: initialValues,
+      onSubmit: (e, values) => {
+        // createDetalleMisionLog
+        e.preventDefault();
+        console.log('desde formik');
+
+      },
+    });
+
     return (
       <>
 
@@ -427,70 +527,113 @@ export default function CustomizedSteppers(props) {
           Lógica de etiquetas
         </Typography>
         <Container maxWidth={false}>
-          <Box sx={{ pt: 3 }}>
-            <Table>
-              <TableHead>
-                <TableRow>
-                  <TableCell>Etiquetas</TableCell>
-                  <TableCell>Lógica</TableCell>
-                  <TableCell>Cantidad</TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {Object.entries(etiquetasLogica).map(([etiqueta, objetos], index) => (
-                  <TableRow key={index}>
-
-
-                    <TableCell>{objetos[0].nombre}</TableCell>
-                    <TableCell>
-                      <TextField
-                        fullWidth
-                        label="Lógica"
-                        name={`logica${index}`}
-                        required
-                        select
-                        SelectProps={{ native: true }}
-                        onChange={(e) => handleInputChange(e, `logica${index}`)}
-                        variant="outlined"
-                      >
-                        <option value="1">Mayor</option>
-                        <option value="2">Menor</option>
-                        <option value="3">Igual</option>
-                        <option value="4">Mayor o Igual</option>
-                        <option value="5">Menor o Igual</option>
-                        <option value="6">Verdadero</option>
-                        <option value="7">Falso</option>
-                        <option value="8">Esquemas</option>
-                        <option value="9">Contar entrepaños</option>
-                      </TextField>
-                    </TableCell>
-                    <TableCell>
-                      <TextField
-                        fullWidth
-                        label="Cantidad"
-                        name={`cantidad${index}`}
-                        // onChange={(e) => handleInputChange(e, `cantidad${index}`)}
-                        onInput={(e) => { handleInputChange(e, `cantidad${index}`) }}
-                        type="number"
-                        variant="outlined"
-                      />
-                    </TableCell>
+          <form>
+            <Box sx={{ pt: 3 }}>
+              <Table>
+                <TableHead>
+                  <TableRow>
+                    <TableCell>Etiquetas</TableCell>
+                    <TableCell>Lógica</TableCell>
+                    <TableCell>Cantidad</TableCell>
+                    <TableCell>Explicación</TableCell>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </Box>
-          <Box
-            sx={{
-              display: 'flex',
-              justifyContent: 'center',
-              pt: 3
-            }}
-          >
-          </Box>
-          <Button onClick={() => createDetalleMisionLog}>
-            enviar
-          </Button>
+                </TableHead>
+
+                <TableBody>
+                  {Object.entries(etiquetasLogica).map(([etiqueta, objetos], index) => (
+                    <TableRow key={index}>
+
+
+                      <TableCell>{objetos[0].nombre}</TableCell>
+                      <TableCell>
+                        <TextField
+                          fullWidth
+                          label="Lógica"
+                          name={`logica${index}`}
+                          required
+                          select
+                          SelectProps={{ native: true }}
+                          onChange={formik.handleChange}
+                          value={formik.values[`logica${index}`]}
+                          variant="outlined"
+                        >
+                          {/* <option value=""></option> */}
+                          <option value="1">Mayor</option>
+                          <option value="2">Menor</option>
+                          <option value="3">Igual</option>
+                          <option value="4">Mayor o Igual</option>
+                          <option value="5">Menor o Igual</option>
+                          <option value="6">Verdadero</option>
+                          <option value="7">Falso</option>
+                          <option value="8">Esquemas</option>
+                          <option value="9">Contar entrepaños</option>
+                        </TextField>
+                      </TableCell>
+                      <TableCell>
+                        <TextField
+                          fullWidth
+                          label="Cantidad"
+                          name={`cantidad${index}`}
+                          type="number"
+                          onChange={formik.handleChange}
+                          value={formik.values[`cantidad${index}`]}
+                          variant="outlined"
+                        />
+
+                      </TableCell>
+                      <TableCell>
+                        <TextField
+                          fullWidth
+                          label="Explicación"
+                          name={`explicacion${index}`}
+                          multiline
+                          rows={3}
+                          onChange={formik.handleChange}
+                          value={formik.values[`explicacion${index}`]}
+                          variant="outlined"
+                        />
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </Box>
+            <Box
+              sx={{
+                display: 'flex',
+                justifyContent: 'center',
+                pt: 3
+              }}
+            >
+            </Box>
+            <Button
+              onClick={async (e) => {
+                let values = formik.values
+                // values.misionId = misionId
+                console.log(values)
+                const returnedTarget = Object.assign(values, detallesMisiones);
+                console.log('hit this', returnedTarget);
+                e.preventDefault()
+                try {
+                  console.log(detallesMisiones)
+                  const response = await axios.post('http://127.0.0.1:8000/api/detalle-misiones-log', returnedTarget);
+                  showMessage(response.data.mensaje)
+                  if (response.data.mensaje) {
+                    Router.push('/misiones');
+                  }
+
+                } catch (err) {
+                  console.log(err)
+                }
+
+              }}
+              variant='contained'
+
+              color='success'>
+              <SendIcon />
+              enviar
+            </Button>
+          </form>
 
         </Container>
       </>

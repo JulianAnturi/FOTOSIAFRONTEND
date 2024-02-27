@@ -9,8 +9,8 @@ import { Results } from '../components/mision/results';
 
 const tableHead = ["Nit","Nombre","Web","Estado", "Acciones"] 
 const tableBody = ["Nit","nombre","web", "estadoId"] 
-const modalKeys =["Nit","Nombre","Web","Estado"]
-const modalValues =["Nit","nombre","web","estadoId"]
+const modalKeys =["Nombre","Nit","Web","Estado"]
+const modalValues =["nombre","Nit","web","estadoId"]
 
 // console.log(tableBody)
 

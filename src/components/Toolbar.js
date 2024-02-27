@@ -12,6 +12,8 @@ import { Upload as UploadIcon } from '../icons/upload';
 import { Download as DownloadIcon } from '../icons/download';
 import { redirect } from 'next/dist/server/api-utils';
 import Router from 'next/router';
+import AddIcon from '@mui/icons-material/Add';
+import InfoIcon from '@mui/icons-material/Info';
 
 const redirectCreate = (url) => {
      Router.push(url);
@@ -40,7 +42,7 @@ export const Toolbar = ({title, subtitle, urlButton}) => (
                     variant="contained"
                     onClick={()=>redirectCreate(urlButton)}
                 >
-                    Añadir {subtitle}
+                <AddIcon/> Añadir {subtitle}
                 </Button>
             </Box>
         </Box>
