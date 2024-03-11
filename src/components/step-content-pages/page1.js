@@ -5,9 +5,7 @@ import { useFormik } from 'formik';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
 import { DatePicker } from '@mui/x-date-pickers';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-import { useState } from 'react';
 import SendIcon from '@mui/icons-material/Send';
-
 const radioGroupStyles = {
   display: 'flex',
   flexDirection: 'row',
@@ -18,18 +16,15 @@ const radioValues = [2, 5, 8, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75
 
 const Page1Content = ({ formMision, setFormMision, setShowNextButton, message, showNextButton, setMessage }) => {
 
-  // setShowBackButton(false)
-
   const formik = useFormik({
     initialValues: {
-      nombre: '',
-      descripcion: '',
+      nombre: 'reconocimiento facial ',
+      descripcion: 'este modelo puede reconocer rostros ',
       fechaInicial: '',
       fechaFinal: '',
       dias: '',
       image: 0,
-      semanas: ''
-
+      semanas: '2'
     },
     validationSchema: Yup.object({
       nombre: Yup.string().max(255).required('El nombre de la misión es requerida'),
@@ -39,20 +34,12 @@ const Page1Content = ({ formMision, setFormMision, setShowNextButton, message, s
       // dias: Yup.required('por favor seleccione una cantidad días valido'),
       semanas: Yup.number('el campo semanas debe ser núnmerico').min(1, 'El valor mínimo es 1').required('por favor seleccione una cantidad de semanas valida')
     }),
-
-
   });
   const handleShowNextButton = async (e) => {
-    const user = localStorage.getItem('user');
-/*     console.log(JSON.stringify(user, null, 2));
-    for (let key in user) {
-      console.log(key + ": " + user[key]);
-    }
- */    
-
- 
+    const user = JSON.parse(localStorage.getItem('user'));
     console.log(user)
-    let response = await formik.validateForm(); // valida todos los campos
+    let response = await formik.validateForm();
+    
     if (Object.keys(response).length === 0) {
       let nombre = formik.values.nombre;
       let descripcion = formik.values.descripcion;
@@ -63,13 +50,13 @@ const Page1Content = ({ formMision, setFormMision, setShowNextButton, message, s
       let fechaInicial = formik.values.fechaInicial
       let fechaFinal = formik.values.fechaFinal
       // let userId = localStorage.getItem(user)
-
       await setFormMision(prevState => ({ ...prevState, 'nombre': nombre, 'descripcion': descripcion, 'image': image, 'dias': dias, 'Obligatorio': Obligatorio, 'semanas': semanas, 'fechaInicial': fechaInicial, 'fechaFinal': fechaFinal, 'userId': user.id }))
       // console.log(formMision)
       // setFormMision(prevState => ({ ...prevState, userId::11, estado:2, Obligatorio: null   }))
       setShowNextButton(true)
     }
-
+    
+    
   };
 
   return <div>
@@ -90,7 +77,6 @@ const Page1Content = ({ formMision, setFormMision, setShowNextButton, message, s
         name="nombre"
         onBlur={formik.handleBlur}
         onChange={formik.handleChange}
-
         value={formik.values.nombre}
         variant="outlined"
       />
@@ -121,7 +107,6 @@ const Page1Content = ({ formMision, setFormMision, setShowNextButton, message, s
         variant="outlined"
       />
 
-
       <LocalizationProvider dateAdapter={AdapterDayjs}>
         <DatePicker
           label="Fecha Inicial"
@@ -150,7 +135,6 @@ const Page1Content = ({ formMision, setFormMision, setShowNextButton, message, s
         />
       </LocalizationProvider>
 
-
       <h2>Dias activos</h2>
       <RadioGroup
         name="dias"
@@ -168,7 +152,6 @@ const Page1Content = ({ formMision, setFormMision, setShowNextButton, message, s
         ))}
       </RadioGroup>
 
-
       <Checkbox
         {...formik.getFieldProps('image')}
         className='MuiCheckbox-colorPrimary'
@@ -185,16 +168,14 @@ const Page1Content = ({ formMision, setFormMision, setShowNextButton, message, s
         <Button
           onClick={async () => {
             let response = await formik.validateForm(); // valida todos los campos
-            // console.log(formik.values)
             if (Object.keys(response).length === 0) {
               handleShowNextButton();
             }
           }}
           type='submit'
-          //  onSubmit={formik.handleSubmit}
           variant='contained'
           color='success'>
-          <SendIcon /> enviar
+          <SendIcon /> Guardar
         </Button>
       )}
     </form>
