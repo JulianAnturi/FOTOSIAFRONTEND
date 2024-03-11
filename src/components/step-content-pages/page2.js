@@ -1,27 +1,46 @@
 import { Button, Typography, Container, Box, Grid } from '@mui/material';
-import { products } from '../../__mocks__/products';
+let cookieMisionCreated = {}
+// import { products } from '../../__mocks__/products';
 import { ProductCard } from '../product/product-card';
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import Alert from '@mui/material/Alert';
 import SendIcon from '@mui/icons-material/Send';
+import Cookies from 'universal-cookie';
 
 
-function Page2Content({ selectedProductId, setSelectedProductId, formMision, setFormMision, setShowNextButton, setMisionCreated, showNextButton }) {
-  console.log(showNextButton)
-  //   const [selectedProductId, setSelectedProductId] = useState(null);
-  //   const [formMision, setFormMision] = useState({});
-  // const [showNexButton, setShowNextButton] = useState(false)
+
+function Page2Content({ selectedProductId, setSelectedProductId, formMision, setFormMision, setShowNextButton, setMisionCreated, misionCreated, showNextButton }) {
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const form = formMision
+  const [products, setProducts] = useState([]);
+  useEffect(()=>{
+    console.log(Cookies);
+    const user = JSON.parse(localStorage.getItem('user'));
+    
+    const getModelos = async(user) =>{
+      // user = 8;
+     let response = await axios.get(`http://127.0.0.1:8000/api/modelos-por-usuario/${user}`);
+      console.log(response.data)
+      setProducts(response.data);
+    } 
+    getModelos(user.id);
+
+  }, []);
+   useEffect(()=>{
+    console.log(misionCreated);
+  },[misionCreated]); 
+
+
+  
+  
 
   const handleCardClick = (productId) => {
-    // console.log(form)
     setSelectedProductId(productId);
+
     setFormMision(prevState => ({ ...prevState, modeloId: productId }));
     form.modeloId = productId;
-    // setShowNextButton(true)
   };
 
   return (
@@ -39,7 +58,7 @@ function Page2Content({ selectedProductId, setSelectedProductId, formMision, set
             container
             spacing={3}
           >
-            {products.map((product) => (
+             {products && products.map((product) => (
               <Grid
                 item
                 key={product.id}
@@ -54,7 +73,7 @@ function Page2Content({ selectedProductId, setSelectedProductId, formMision, set
                     border: selectedProductId === product.id ? '2px solid blue' : 'none',
                   }} />
               </Grid>
-            ))}
+            ))} 
           </Grid>
         </Box>
         <Box
@@ -64,10 +83,7 @@ function Page2Content({ selectedProductId, setSelectedProductId, formMision, set
             pt: 3
           }}
         >
-
-
         </Box>
-
 
         {!showNextButton && (
 
@@ -77,27 +93,26 @@ function Page2Content({ selectedProductId, setSelectedProductId, formMision, set
                 form.paso = 2;
                 form.modeloId
                 const response = await axios.post('http://127.0.0.1:8000/api/misiones', form);
-                setMisionCreated(response.data.data)
-                console.log(response.data.data)
-                console.log(response)
+                await setMisionCreated(response.data.data)
+
                 setMessage('mision creada, continue con el proceso para activarla');
-                setTimeout(() => { setMessage('') }, 5000)
-                setShowNextButton(true)
+                setTimeout(() => { setMessage('') }, 5000);
+
+                 setShowNextButton(true)
               } catch (err) {
                 console.error(err)
               }
+              
             } else {
               setError('por favor seleccione un modelo')
               setTimeout(() => { setError('') }, 5000)
-              
             }
-
-          }}
+}}
             variant='contained'
             color='success'
           >
-            <SendIcon/>
-            enviar
+            <SendIcon />
+            Crear Mision
           </Button>
         )}
         {message && (
@@ -109,8 +124,6 @@ function Page2Content({ selectedProductId, setSelectedProductId, formMision, set
       </Container>
     </>
   )
-
-
 }
 
 export default Page2Content;
