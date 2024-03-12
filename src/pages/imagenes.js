@@ -2,6 +2,7 @@ import Head from 'next/head';
 import { Box, Card, Container } from '@mui/material';
 import { DashboardLayout } from '../components/dashboard-layout';
 import { ImagenCard } from '../components/imagenCard';
+import { ImagenFiltros } from '../components/imagenFiltros';
 const Page = () => (
 
   <>
@@ -18,7 +19,9 @@ const Page = () => (
       }}
     >
       <Container maxWidth={false}>
-          <ImagenCard />
+          <ImagenFiltros/>
+          <br/>
+          <ImagenCard /> 
       </Container>
     </Box>
   </>

@@ -8,6 +8,7 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { Facebook as FacebookIcon } from '../icons/facebook';
 import { Google as GoogleIcon } from '../icons/google';
 import { useState } from 'react';
+import Cookies from 'universal-cookie';
 
 const Login = () => {
 
@@ -44,6 +45,9 @@ const Login = () => {
       } else {
         localStorage.setItem('user', JSON.stringify(content.user));
         localStorage.setItem('token', JSON.stringify(content.accessToken));
+        const cookies = new Cookies();
+        cookies.set('user', {id: content.user.id});
+        console.log(cookies.cookies);
 
         Router
           .push('/')

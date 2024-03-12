@@ -1,50 +1,59 @@
- import Head from 'next/head';
-// import { CustomerListResults } from '../components/customer/customer-list-results';
-import { MisionesListResults } from '../components/mision/mision-list-results';
-import { MisionesListToolbar } from '../components/mision/mision-list-toolbar';
+import Head from 'next/head';
 import { DashboardLayout } from '../components/dashboard-layout';
 import {
   Box,
   Container,
-  Button,
   Card,
   CardContent,
-  TextField,
-  InputAdornment,
-  SvgIcon, Typography
+  Typography
 } from '@mui/material';
 import CustomizedSteppers from '../components/step-content';
-const Page = () => (
-  <>
-    <Head>
-      <title>
-        crear misiones | Material Kit
-      </title>
-    </Head>
-    <Box
-      component="main"
-      sx={{
-        flexGrow: 1,
-        py: 8
-      }}
-    >
-      <Container maxWidth={false}>
-      <Typography
-        sx={{ m: 1 }}
-        variant="h4"
-      >
-        Crear Misión
-      </Typography>
-<Card>
-  <CardContent>
-    {<CustomizedSteppers activeStep={2} ></CustomizedSteppers>}
-  </CardContent>
-</Card>
+import { useRouter } from 'next/router';
 
-      </Container>
-    </Box>
-  </>
-);
+const Page = (step) => {
+  const router = useRouter();
+  let misionCreated = null;
+  let paso = 0
+  if (router.query.item) {
+    const item = router.query.item ? JSON.parse(router.query.item) : null;
+    misionCreated = {'misionId': item.id, 'modeloId': item.modeloId};
+    paso = item.paso
+  }
+
+  return (
+
+    <>
+      <Head>
+        <title>
+          crear misiones | Material Kit
+        </title>
+      </Head>
+      <Box
+        component="main"
+        sx={{
+          flexGrow: 1,
+          py: 8
+        }}
+      >
+        <Container maxWidth={false}>
+          <Typography
+            sx={{ m: 1 }}
+            variant="h4"
+          >
+            Crear Misión
+          </Typography>
+          <Card>
+            <CardContent>
+              {<CustomizedSteppers activeStep={paso} mision={misionCreated} ></CustomizedSteppers>}
+            </CardContent>
+          </Card>
+
+        </Container>
+      </Box>
+    </>
+  )
+
+}
 
 Page.getLayout = (page) => (
   <DashboardLayout>

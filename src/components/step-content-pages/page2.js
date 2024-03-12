@@ -33,8 +33,6 @@ function Page2Content({ selectedProductId, setSelectedProductId, formMision, set
   },[misionCreated]); 
 
 
-  
-  
 
   const handleCardClick = (productId) => {
     setSelectedProductId(productId);
@@ -90,15 +88,20 @@ function Page2Content({ selectedProductId, setSelectedProductId, formMision, set
           <Button onClick={async () => {
             if (form.modeloId > 0) {
               try {
+              if(stepBack >0){
+                const res = await axios.patch('http://127.0.0.1:8000/api/misiones', )
+              }else{
+
                 form.paso = 2;
                 form.modeloId
                 const response = await axios.post('http://127.0.0.1:8000/api/misiones', form);
                 await setMisionCreated(response.data.data)
-
+                
                 setMessage('mision creada, continue con el proceso para activarla');
                 setTimeout(() => { setMessage('') }, 5000);
-
-                 setShowNextButton(true)
+                
+              }
+                setShowNextButton(true)
               } catch (err) {
                 console.error(err)
               }

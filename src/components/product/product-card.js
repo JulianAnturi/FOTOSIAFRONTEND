@@ -27,7 +27,7 @@ export const ProductCard = ({ product, onClick, ...rest }) => (
       >
         <Avatar
           alt="Product"
-          src={product.media}
+          src='https://ieeecs-media.computer.org/wp-media/2023/06/26123911/Training-Data-in-ML-Projects.jpg'
           variant="square"
         />
       </Box>
@@ -37,14 +37,14 @@ export const ProductCard = ({ product, onClick, ...rest }) => (
         gutterBottom
         variant="h5"
       >
-        {product.title}
+        {product.nombre}
       </Typography>
       <Typography
         align="center"
         color="textPrimary"
         variant="body1"
       >
-        {product.description}
+        {product.descripcion}
       </Typography>
     </CardContent>
     <Box sx={{ flexGrow: 1 }} />
