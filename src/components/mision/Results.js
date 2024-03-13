@@ -183,7 +183,7 @@ export const Results = ({ urlFetch, tableHead, tableBody, modalKeys, modalValues
                   <h4>{item[mappedArrays[0].value]}</h4>
                 </Typography>
                 {mappedArrays.slice(1).map(({ key, value }) => {
-                  console.log(key, value)
+                  // console.log(key, value)
                   const itemValue = key === "Estado" ? formatStatus(item[value]) : item[value];
                   return (
                     <Typography variant="body2" color="text.secondary" key={key}>
