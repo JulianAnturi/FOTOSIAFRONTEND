@@ -76,6 +76,11 @@ export function ImagenCard() {
         favorite(imageId);
     }
 
+    const handleVerMasClick = (id) => {
+        localStorage.setItem("id-Im", id)        
+        window.open(`/detalles`, '_blank');
+    };
+
     return (
         <>
             <Grid container spacing={2} key='gridContainer' >
@@ -179,7 +184,7 @@ export function ImagenCard() {
                                     </ListItemIcon>
                                     <ListItemText>
                                         <Typography variant='body1'>
-                                    <b>Fecha final: </b>{image.fechaFinal}
+                                            <b>Fecha final: </b>{image.fechaFinal}
                                         </Typography>
                                     </ListItemText>
                                 </ListItem>
@@ -189,7 +194,7 @@ export function ImagenCard() {
                                     </ListItemIcon>
                                     <ListItemText>
                                         <Typography variant='body1'>
-                                    <b>Días activos: </b>{image.dias}
+                                            <b>Días activos: </b>{image.dias}
                                         </Typography>
                                     </ListItemText>
                                 </ListItem>
@@ -199,7 +204,7 @@ export function ImagenCard() {
                                     </ListItemIcon>
                                     <ListItemText>
                                         <Typography variant='body1'>
-                                    <b>Cliente: </b>{image.nombreCliente}
+                                            <b>Cliente: </b>{image.nombreCliente}
                                         </Typography>
                                     </ListItemText>
                                 </ListItem>
@@ -209,7 +214,7 @@ export function ImagenCard() {
                                     </ListItemIcon>
                                     <ListItemText>
                                         <Typography variant='body1'>
-                                    <b>Vendedor: </b>{image.nombreVendedor}
+                                            <b>Vendedor: </b>{image.nombreVendedor}
                                         </Typography>
                                     </ListItemText>
                                 </ListItem>
@@ -219,7 +224,7 @@ export function ImagenCard() {
                                     </ListItemIcon>
                                     <ListItemText>
                                         <Typography variant='body1'>
-                                    <b>Semanas: </b>{image.semanas}
+                                            <b>Semanas: </b>{image.semanas}
                                         </Typography>
                                     </ListItemText>
                                 </ListItem>
@@ -229,7 +234,14 @@ export function ImagenCard() {
                             <Button size="small" variant='contained' color="error" onClick={handleClose}>
                                 cerrar
                             </Button>
-
+                            <Button
+                                size="small"
+                                variant="contained"
+                                color="error"
+                                onClick={() => handleVerMasClick(image.id)} // Pasar el id al hacer clic en el botón
+                            >
+                                Ver más
+                            </Button>
                         </CardActions>
                     </Card>
                 </Box>
