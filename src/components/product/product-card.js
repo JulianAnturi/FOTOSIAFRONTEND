@@ -1,12 +1,20 @@
 import PropTypes from 'prop-types';
-import { Avatar, Box, Card, CardContent, Divider, Grid, Typography } from '@mui/material';
+import { Avatar, Box,  Divider, Grid } from '@mui/material';
 import { Clock as ClockIcon } from '../../icons/clock';
 import { Download as DownloadIcon } from '../../icons/download';
+// import * as React from 'react';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import CardMedia from '@mui/material/CardMedia';
+import Typography from '@mui/material/Typography';
+import { Button, CardActionArea, CardActions } from '@mui/material';
 
 export const ProductCard = ({ product, onClick, ...rest }) => (
-  <Card 
-    sx={{
-      display: 'flex',
+  <>
+    <Card sx={{ maxWidth: 345,
+    
+    display: 'flex',
+    gap: 2,
       flexDirection: 'column',
       height: '100%',
       '&:hover': {
@@ -14,42 +22,30 @@ export const ProductCard = ({ product, onClick, ...rest }) => (
       },
       ...rest.sx
     }}
-    onClick={() => onClick && onClick(product.id)} // Llama a onClick si se proporciona
-
-  >
-    <CardContent>
-      <Box
-        sx={{
-          display: 'flex',
-          justifyContent: 'center',
-          pb: 3
-        }}
-      >
-        <Avatar
-          alt="Product"
-          src='https://ieeecs-media.computer.org/wp-media/2023/06/26123911/Training-Data-in-ML-Projects.jpg'
-          variant="square"
+    onClick={() => onClick && onClick(product.id)}>
+       <CardActionArea>
+        <CardMedia
+          component="img"
+          height="140"
+          image={'http://127.0.0.1:8000/storage/' + product.image}
+          alt={product.descriptionImage}
         />
-      </Box>
-      <Typography
-        align="center"
-        color="textPrimary"
-        gutterBottom
-        variant="h5"
-      >
-        {product.nombre}
-      </Typography>
-      <Typography
-        align="center"
-        color="textPrimary"
-        variant="body1"
-      >
-        {product.descripcion}
-      </Typography>
-    </CardContent>
-    <Box sx={{ flexGrow: 1 }} />
-  
-  </Card>
+        <CardContent>
+          <Typography gutterBottom variant="h5" component="div">
+            {product.nombre}
+          </Typography>
+          <Typography variant="body2" color="text.secondary">
+            {product.descripcion}
+          </Typography>
+        </CardContent>
+      </CardActionArea>
+      <CardActions>
+        Ultima Actualización: {product.updated_at.slice(0,-17)}
+      </CardActions> 
+    
+    </Card>
+
+  </>
 );
 
 ProductCard.propTypes = {

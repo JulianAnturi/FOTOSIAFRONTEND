@@ -14,11 +14,10 @@ import {
   SvgIcon, Typography
 } from '@mui/material';
 import { fetchServer } from '../utils/FetchServer';
-import { InputText } from '../components/forms/InputText';
-import CustomizedSteppers from '../components/step-content';
 import React, { useEffect, useState } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
+import { API } from '../config/links';
 
 
 
@@ -36,14 +35,14 @@ const Page = () => {
   useEffect(() => {
     const obtenerModelos = async () => {
       try {
-        const models = await fetchServer('GET', 'http://127.0.0.1:8000/api/modelos');
+        const models = await fetchServer('GET', `${API}modelos`);
         setModelos(models);
         // Aquí puedes hacer lo que necesites con models
       } catch (error) {
         console.error("Error al obtener los modelos: ", error);
       }
       try {
-        const products = await fetchServer('GET', 'http://127.0.0.1:8000/api/productos');
+        const products = await fetchServer('GET', `${API}productos`);
         setProductos(products);
         console.log(products)
         console.log(productos)
@@ -63,14 +62,14 @@ const Page = () => {
     }, [formData]);
   
     const createResource = ()=>{
-      fetchServer('POST', 'http://127.0.0.1:8000/api/etiquetas', formData)
+      fetchServer('POST', `${API}etiquetas`, formData)
     }
    */
   const submit = async (e) => {
     try {
 
       e.preventDefault();
-      const response = await fetch('http://127.0.0.1:8000/api/etiquetas', {
+      const response = await fetch(`${API}etiquetas`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
