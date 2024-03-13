@@ -2,24 +2,24 @@ import { useEffect } from 'react';
 import NextLink from 'next/link';
 import { useRouter } from 'next/router';
 import PropTypes from 'prop-types';
-import { Box, Button, Divider, Drawer, Typography, useMediaQuery } from '@mui/material';
-import OpenInNewIcon from '@mui/icons-material/OpenInNew';
+import { Box, Button, Divider, Drawer, TextField, Typography, useMediaQuery } from '@mui/material';
+// import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import { ChartBar as ChartBarIcon } from '../icons/chart-bar';
 import BusinessIcon from '@mui/icons-material/Business';
-import { Cog as CogIcon } from '../icons/cog';
-import { Lock as LockIcon } from '../icons/lock';
+// import { Cog as CogIcon } from '../icons/cog';
+// import { Lock as LockIcon } from '../icons/lock';
 import { Selector as SelectorIcon } from '../icons/selector';
-import { ShoppingBag as ShoppingBagIcon } from '../icons/shopping-bag';
-import { User as UserIcon } from '../icons/user';
-import { UserAdd as UserAddIcon } from '../icons/user-add';
-import { Users as UsersIcon } from '../icons/users';
-import { XCircle as XCircleIcon } from '../icons/x-circle';
+// import { ShoppingBag as ShoppingBagIcon } from '../icons/shopping-bag';
+// import { User as UserIcon } from '../icons/user';
+// import { UserAdd as UserAddIcon } from '../icons/user-add';
+// import { Users as UsersIcon } from '../icons/users';
+// import { XCircle as XCircleIcon } from '../icons/x-circle';
 import { Logo } from './logo';
 import { NavItem } from './nav-item';
 import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedIn';
 import SellIcon from '@mui/icons-material/Sell';
 import ImageIcon from '@mui/icons-material/Image';
-import ModelTrainingIcon  from '@mui/icons-material/ModelTraining';
+import ModelTrainingIcon from '@mui/icons-material/ModelTraining';
 const items = [
   {
     href: '/',
@@ -27,10 +27,15 @@ const items = [
     title: 'Dashboard'
   },
   {
-    href: '/customers',
-    icon: (<UsersIcon fontSize="small" />),
-    title: 'Customers'
+    href: '/imagenes',
+    icon: (<ImageIcon fontSize="small" />),
+    title: 'Imagenes'
   },
+  // {
+  //   href: '/customers',
+  //   icon: (<UsersIcon fontSize="small" />),
+  //   title: 'Customers'
+  // },
   {
     href: '/empresas',
     icon: (<BusinessIcon fontSize="small" />),
@@ -46,41 +51,36 @@ const items = [
     icon: (<SellIcon fontSize="small" />),
     title: 'Etiquetas'
   },
-   {
-    href: '/products',
-    icon: (<ShoppingBagIcon fontSize="small" />),
-    title: 'Products'
-  },
-  {
-    href: '/account',
-    icon: (<UserIcon fontSize="small" />),
-    title: 'Account'
-  },
-  {
-    href: '/settings',
-    icon: (<CogIcon fontSize="small" />),
-    title: 'Settings'
-  }, 
-  {
-    href: '/login',
-    icon: (<LockIcon fontSize="small" />),
-    title: 'Login'
-  },
-  {
-    href: '/register',
-    icon: (<UserAddIcon fontSize="small" />),
-    title: 'Register'
-  },
+  //  {
+  //   href: '/products',
+  //   icon: (<ShoppingBagIcon fontSize="small" />),
+  //   title: 'Products'
+  // },
+  // {
+  //   href: '/account',
+  //   icon: (<UserIcon fontSize="small" />),
+  //   title: 'Account'
+  // },
+  // {
+  //   href: '/settings',
+  //   icon: (<CogIcon fontSize="small" />),
+  //   title: 'Settings'
+  // }, 
+  // {
+  //   href: '/login',
+  //   icon: (<LockIcon fontSize="small" />),
+  //   title: 'Login'
+  // },
+  // {
+  //   href: '/register',
+  //   icon: (<UserAddIcon fontSize="small" />),
+  //   title: 'Register'
+  // },
   {
     href: '/modelos',
     icon: (<ModelTrainingIcon fontSize="small" />),
     title: 'Modelos'
-  },
-  {
-    href: '/imagenes',
-    icon: (<ImageIcon fontSize="small" />),
-    title: 'Imagenes'
-  }  
+  }
 ];
 
 export const DashboardSidebar = (props) => {
@@ -128,6 +128,9 @@ export const DashboardSidebar = (props) => {
                 }}
               />
 
+              {/* <tipogr>
+                hola
+              </TextField> */}
             </NextLink>
           </Box>
           <Box sx={{ px: 2 }}>
@@ -150,7 +153,7 @@ export const DashboardSidebar = (props) => {
                 >
                   BitSoluciones
                 </Typography>
-               {/*  <Typography
+                {/*  <Typography
                   color="neutral.400"
                   variant="body2"
                 >
