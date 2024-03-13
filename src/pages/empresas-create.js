@@ -1,7 +1,5 @@
 import Head from 'next/head';
 // import { CustomerListResults } from '../components/customer/customer-list-results';
-import { MisionesListResults } from '../components/mision/mision-list-results';
-import { MisionesListToolbar } from '../components/mision/mision-list-toolbar';
 import { DashboardLayout } from '../components/dashboard-layout';
 import {
   Box,
@@ -15,7 +13,6 @@ import {
 } from '@mui/material';
 
 import { fetchServer } from '../utils/FetchServer';
-import { InputText } from '../components/forms/InputText';
 import CustomizedSteppers from '../components/step-content';
 import React, { useEffect, useState } from 'react';
 import { useFormik } from 'formik';

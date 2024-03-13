@@ -4,6 +4,9 @@ import PropTypes from 'prop-types';
 import { Box, MenuItem, MenuList, Popover, Typography } from '@mui/material';
 import { AuthContext } from '../contexts/auth-context';
 import { auth } from '../lib/auth';
+import { API, X_API_KEY } from '../config/links';
+import axios from 'axios';
+
 
 export const AccountPopover = (props) => {
   const { anchorEl, onClose, open, ...other } = props;
@@ -11,17 +14,11 @@ export const AccountPopover = (props) => {
 
   const handleSignOut = async () => {
     onClose?.();
+    console.log(process.env);
 
     try {
-      // This can be call inside AuthProvider component, but we do it here for simplicity
-      const response = fetch('http://127.0.0.1:8000/api/logout',{
-        method:'GET',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-        }
-      });
-      console.log(response);
+     const response = await  axios.get(`${API}logout`)
+    console.log(response);
 
       // Update Auth Context state
       // authContext.signOut();
