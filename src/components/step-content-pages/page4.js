@@ -36,12 +36,12 @@ const formatObjectToSend = (initialValues, mergedObj) => {
                 result[key] = initialValues[key];
             };
         }
-        if (key.startsWith('explicacion')) {
+/*         if (key.startsWith('explicacion')) {
             //comprueba que el objeto mergedObj contenga la explicacion 
             if (!result.hasOwnProperty(key) || result[key] === undefined) {
                 result[key] = initialValues[key];
             };
-        }
+        } */
         if (key.startsWith('cantidad')) {
             //comprueba que el objeto mergedObj contenga la explicacion 
             if (!result.hasOwnProperty(key) || result[key] === undefined) {
@@ -94,7 +94,7 @@ const EtiquetaRow = ({ formik, item, index }) => {
                     variant="outlined"
                 />
             </TableCell>
-            <TableCell>
+{/*             <TableCell>
                 <TextField
                     fullWidth
                     label="Explicación"
@@ -105,7 +105,7 @@ const EtiquetaRow = ({ formik, item, index }) => {
                     value={formik.values[`explicacion${index}`]}
                     variant="outlined"
                 />
-            </TableCell>
+            </TableCell> */}
         </TableRow>
     )
 };
@@ -128,15 +128,15 @@ export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage })
             // console.log(acc);
             return acc;
         }, {});
-        initialValues.explicacionT = cumplimiento;
-        initialValues.explicacionF = incumplimiento;    
-
+/*         explicacionT = cumplimiento;
+        explicacionF = incumplimiento;  */   
         const formik = useFormik({
             initialValues: initialValues,
             onSubmit: values => {
                 // Código para manejar la presentación de formulario
             },
         });
+        console.log('dataFormik',formik);
 
         return (
             <>
@@ -157,7 +157,6 @@ export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage })
                                         <TableCell sx={{color: 'white', backgroundColor: '#ffffff'}}>Etiquetas</TableCell>
                                         <TableCell sx={{color: 'white', backgroundColor: '#ffffff'}}>Lógica</TableCell>
                                         <TableCell sx={{color: 'white', backgroundColor: '#ffffff'}}>Cantidad</TableCell>
-                                        <TableCell sx={{color: 'white', backgroundColor: '#ffffff'}}>Explicación</TableCell>
                                     </TableRow>
                                 </TableHead>
 
@@ -214,7 +213,9 @@ export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage })
                             onClick={async (e) => {
                                 let values = formik.values
                                 // values.misionId = misionId
-                                // console.log('values ',values)
+                                values.explicacionF = incumplimiento
+                                values.explicacionT = cumplimiento
+                                console.log('values ',values)
 
                                 // console.log(mergedObj);
                                 // console.log('ObjectFormated ', ObjectFormated);
