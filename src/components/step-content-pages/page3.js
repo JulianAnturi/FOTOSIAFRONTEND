@@ -90,20 +90,19 @@ export function Page3Content({ setEtiquetas, showMessage, setEtiquetasLogica, se
             <Container maxWidth={false}>
                 <Box sx={{ pt: 3 }} key="etiquetas">
                     {etiquetas && etiquetas.length > 0 && (
-                        etiquetas.map((item, index) => (
-                            <div key={index}>
+                        etiquetas.map((item) => (
+                            <div key={item.id}>
                                 <input
                                     type="checkbox"
                                     checked={etiquetasSeleccionadas.includes(item.id)}
                                     onChange={handleCheckboxChange}
-                                    name={`etiqueta${index + 1}`}
+                                    name={`etiqueta${item.id}`}
                                     value={item.id}
                                 />
                                 {item.nombre}
                             </div>
                         ))
                     )}
-
                 </Box>
                 <Box
                     sx={{
