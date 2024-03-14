@@ -240,6 +240,7 @@ const detalles = (props) => {
                         <tr>
                           <th>Producto</th>
                           <th>Cantidad</th>
+                          <th>Participación</th>
                           <th>Seleccionar</th>
                         </tr>
                       </thead>
@@ -248,6 +249,7 @@ const detalles = (props) => {
                           <tr key={i}>
                             <td className="text-center" style={{color: 'black'}}>{c.nombre}</td>
                             <td className="text-center" style={{color: 'black'}}>{c.count}</td>
+                            <td className="text-center" style={{color: 'black'}}>{c.participacion}</td>
                             {/* <td className="text-center">
                               {((c.count * 100) / handleTotal()).toFixed(1) + " %"}
                             </td> */}
