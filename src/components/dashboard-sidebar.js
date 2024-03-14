@@ -111,27 +111,26 @@ export const DashboardSidebar = (props) => {
         sx={{
           display: 'flex',
           flexDirection: 'column',
-          height: '100%'
+          height: '100%',
+          backgroundColor: '#4608AD'
         }}
       >
         <div>
-          <Box sx={{ p: 3 }}>
+          <Box sx={{ p: 3, position: 'relative' }}>
             <NextLink
               href="/"
               passHref
             >
-
               <Logo
                 sx={{
                   height: 42,
                   width: 42
                 }}
               />
-
-              {/* <tipogr>
-                hola
-              </TextField> */}
             </NextLink>
+            <Typography sx={{ fontSize: 15, textDecoration: 'none', position: 'absolute', left: '80px', top: '35px' }}>
+              Ai Fotos
+            </Typography>
           </Box>
           <Box sx={{ px: 2 }}>
             <Box
@@ -151,13 +150,14 @@ export const DashboardSidebar = (props) => {
                   color="inherit"
                   variant="subtitle1"
                 >
-                  BitSoluciones
+                  Polar
                 </Typography>
-                {/*  <Typography
+{/* 
+                <Typography
                   color="neutral.400"
                   variant="body2"
                 >
-                  Your tier
+                  Postobon
                   {' '}
                   : Premium
                 </Typography> */}
@@ -174,7 +174,7 @@ export const DashboardSidebar = (props) => {
         </div>
         <Divider
           sx={{
-            borderColor: '#2D3748',
+            borderColor: '#985aff',
             my: 3
           }}
         />
