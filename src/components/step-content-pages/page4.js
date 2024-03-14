@@ -24,27 +24,27 @@ import { keys } from '@mui/system';
 
 //funcion combine Objects before to send 
 
-const formatObjectToSend =(initialValues, mergedObj) =>{
+const formatObjectToSend = (initialValues, mergedObj) => {
     //con esta linea se crea una copia para no modificar el objeto 
-    const result = {... mergedObj}
+    const result = { ...mergedObj }
 
     //iterando sobre las claves del initialValue
-    Object.keys(initialValues).forEach(key =>{
-        if(key.startsWith('logica')){
+    Object.keys(initialValues).forEach(key => {
+        if (key.startsWith('logica')) {
             //comprueba que el objeto mergedObj contenga la logica 
-            if(!result.hasOwnProperty(key) || result[key] === undefined ){
+            if (!result.hasOwnProperty(key) || result[key] === undefined) {
                 result[key] = initialValues[key];
             };
         }
-        if(key.startsWith('explicacion')){
+        if (key.startsWith('explicacion')) {
             //comprueba que el objeto mergedObj contenga la explicacion 
-            if(!result.hasOwnProperty(key) || result[key] === undefined ){
+            if (!result.hasOwnProperty(key) || result[key] === undefined) {
                 result[key] = initialValues[key];
             };
         }
-        if(key.startsWith('cantidad')){
+        if (key.startsWith('cantidad')) {
             //comprueba que el objeto mergedObj contenga la explicacion 
-            if(!result.hasOwnProperty(key) || result[key] === undefined ){
+            if (!result.hasOwnProperty(key) || result[key] === undefined) {
                 result[key] = initialValues[key];
             };
         }
@@ -53,7 +53,7 @@ const formatObjectToSend =(initialValues, mergedObj) =>{
 }
 
 // Fuera del componente, declara un componente o función que reciba formik y item como props
-const EtiquetaRow = ({ formik, item, index}) => {
+const EtiquetaRow = ({ formik, item, index }) => {
 
     return (
 
@@ -116,15 +116,20 @@ const EtiquetaRow = ({ formik, item, index}) => {
 
 export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage }) {
     const [datos, setDatos] = useState(0)
+    const [cumplimiento, setCumplimiento] = useState('');
+    const [incumplimiento, setIncumplimiento] = useState('');
+    const [error, setError] = useState(false);
+
     if (etiquetasLogica) {
         const initialValues = etiquetasLogica.reduce((acc, item, index) => {
             acc[`logica${index}`] = 1; // Valor inicial para lógica
             acc[`cantidad${index}`] = 0; // Valor inicial para cantidad
-            acc[`explicacion${index}`] = ''; // Valor inicial para explicación
+            // acc[`explicacion${index}`] = ''; // Valor inicial para explicación
             // console.log(acc);
             return acc;
         }, {});
-        // initialValues.explicacion = '';
+        initialValues.explicacionT = cumplimiento;
+        initialValues.explicacionF = incumplimiento;    
 
         const formik = useFormik({
             initialValues: initialValues,
@@ -172,46 +177,89 @@ export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage })
                             }}
                         >
                         </Box>
+                        <Container sx={{ margin: 3, display: 'flex', justifyContent: 'center', flexDirection: 'column' }}>
+                            <Typography sx={{ textAlign: 'center' }} >
+                                Agrega el texto de cumplimiento y de incumplimiento de imagen
+                            </Typography>
+                            <Box
+                                sx={{
+                                    display: 'flex',
+                                    justifyContent: 'space-evenly',
+                                    pt: 3
+                                }}
+                            >
+                                <TextField
+                                    id="outlined-basic"
+                                    label="Cumplimiento"
+                                    variant="outlined"
+                                    sx={{ width: '40%' }}
+                                    value={cumplimiento}
+                                    onChange={(e) => setCumplimiento(e.target.value)}
+                                    error={error && !cumplimiento}
+                                    helperText={error && !cumplimiento ? 'Campo requerido' : ''}
+                                />
+                                <TextField
+                                    id="outlined-basic"
+                                    label="Incumplimiento"
+                                    variant="outlined"
+                                    sx={{ width: '40%' }}
+                                    value={incumplimiento}
+                                    onChange={(e) => setIncumplimiento(e.target.value)}
+                                    error={error && !incumplimiento}
+                                    helperText={error && !incumplimiento ? 'Campo requerido' : ''}
+                                />
+                            </Box>
+                        </Container>
                         <Button
                             onClick={async (e) => {
                                 let values = formik.values
                                 // values.misionId = misionId
                                 // console.log('values ',values)
-                                
+
                                 // console.log(mergedObj);
                                 // console.log('ObjectFormated ', ObjectFormated);
-                                
+
                                 const returnedTarget = Object.assign(values, detallesMisiones);
                                 console.log(returnedTarget)
                                 const { 0: firstPart, ...rest } = returnedTarget;
                                 const mergedObj = { ...firstPart, ...rest };
                                 const ObjectFormated = formatObjectToSend(initialValues, mergedObj);
 
-                                 console.log('hit this', ObjectFormated);
+                                console.log('hit this', ObjectFormated);
                                 console.log('mergeObj', mergedObj)
+                                console.log(cumplimiento, incumplimiento);
                                 e.preventDefault()
-                                 try {
+                                if (!cumplimiento || !incumplimiento) {
+                                    setError(true);
+                                    return;
+                                }
+                        
+                                // Reiniciar los estados de los TextField y el estado de error
+                                setCumplimiento('');
+                                setIncumplimiento('');
+                                setError(false);
+                                try {
                                     console.log(detallesMisiones)
                                     const response = await axios.post('http://127.0.0.1:8000/api/detalle-misiones-log', ObjectFormated);
                                     // showMessage(response.data.mensaje)
+                                    console.log(response);
                                     if (response.data.mensaje) {
                                         Router.push('/misiones');
                                     }
 
                                 } catch (err) {
                                     console.log(err)
-                                } 
+                                }
 
                             }}
                             variant='contained'
-
                             color='success'>
                             <SendIcon />
                             enviar
                         </Button>
-                    </form>
+                    </form >
 
-                </Container>
+                </Container >
             </>
         );
     } else {

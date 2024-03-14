@@ -46,8 +46,8 @@ const detalles = (props) => {
       let mydict = {};
 
       cs.forEach((c) => {
-        if (typeof mydict[c.className] === "undefined")
-          mydict[c.className] =
+        if (typeof mydict[c.classname] === "undefined")
+          mydict[c.classname] =
             "#" + Math.floor(Math.random() * 16777215).toString(16);
       });
 
@@ -57,18 +57,18 @@ const detalles = (props) => {
       image.onload = function () {
         ctx.drawImage(image, 0, 0);
         cs.forEach((c) => {
-          const ymin = c.ymin;
-          const ymax = c.ymax;
-          const xmin = c.xmin;
-          const xmax = c.xmax;
+          const yMin = c.yMin;
+          const yMax = c.yMax;
+          const xMin = c.xMin;
+          const xMax = c.xMax;
           ctx.beginPath();
           ctx.lineWidth = "5";
-          ctx.strokeStyle = mydict[c.className];
-          ctx.rect(xmin, ymin, xmax - xmin, ymax - ymin);
+          ctx.strokeStyle = mydict[c.classname];
+          ctx.rect(xMin, yMin, xMax - xMin, yMax - yMin);
           //ctx.setLineDash([2, 5, 5, 15]);
-          ctx.fillStyle = mydict[c.className];
+          ctx.fillStyle = mydict[c.classname];
           ctx.font = "bold 10pt sans-serif";
-          ctx.fillText(c.className, xmin, ymin - 2);
+          ctx.fillText(c.classname, xMin, yMin - 2);
           ctx.stroke();
         });
       }
@@ -84,11 +84,11 @@ const detalles = (props) => {
       let data = await response.data
       console.log(data);
       const newlist = data.filter(
-        (x) => x.id == "TAPAS" || x.id == "PRECIOS" || x.id == "ARBOL"
+        (x) => x.nombre == "TAPAS" || x.nombre == "PRECIOS" || x.nombre == "ARBOL"
       );
       setNewList(newlist);
       data = data.filter(
-        (x) => x.id != "TAPAS" && x.id != "PRECIOS" && x.id != "ARBOL"
+        (x) => x.nombre != "TAPAS" && x.nombre != "PRECIOS" && x.nombre != "ARBOL"
       );
       data = data.map((d) => {
         return {
@@ -104,7 +104,7 @@ const detalles = (props) => {
 
   const deleteObject = (c) => {
     let newCs = cs;
-    newCs = newCs.filter((x) => x.className != c.id);
+    newCs = newCs.filter((x) => x.classname != c.nombre);
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
     let image = new Image();
@@ -113,26 +113,26 @@ const detalles = (props) => {
     let mydict = {};
 
     newCs.forEach((c) => {
-      if (typeof mydict[c.className] === "undefined")
-        mydict[c.className] =
+      if (typeof mydict[c.classname] === "undefined")
+        mydict[c.classname] =
           "#" + Math.floor(Math.random() * 16777215).toString(16);
     });
 
     image.onload = function () {
       ctx.drawImage(image, 0, 0);
       newCs.forEach((c) => {
-        const ymin = c.ymin;
-        const ymax = c.ymax;
-        const xmin = c.xmin;
-        const xmax = c.xmax;
+        const yMin = c.yMin;
+        const yMax = c.yMax;
+        const xMin = c.xMin;
+        const xMax = c.xMax;
         ctx.beginPath();
         ctx.lineWidth = "5";
-        ctx.strokeStyle = mydict[c.className];
-        ctx.rect(xmin, ymin, xmax - xmin, ymax - ymin);
+        ctx.strokeStyle = mydict[c.classname];
+        ctx.rect(xMin, yMin, xMax - xMin, yMax - yMin);
         //ctx.setLineDash([2, 5, 5, 15]);
-        ctx.fillStyle = mydict[c.className];
+        ctx.fillStyle = mydict[c.classname];
         ctx.font = "bold 17pt sans-serif";
-        ctx.fillText(c.className, xmin, ymin - 2);
+        ctx.fillText(c.classname, xMin, yMin - 2);
         ctx.stroke();
       });
     };
@@ -141,7 +141,7 @@ const detalles = (props) => {
 
   const drawObject = (c) => {
     let newCs = cs;
-    let recovery = backup.filter((x) => x.className == c.id);
+    let recovery = backup.filter((x) => x.classname == c.nombre);
     recovery.forEach((x) => {
       newCs.push(x);
     });
@@ -154,26 +154,26 @@ const detalles = (props) => {
     let mydict = {};
 
     newCs.forEach((c) => {
-      if (typeof mydict[c.className] === "undefined")
-        mydict[c.className] =
+      if (typeof mydict[c.classname] === "undefined")
+        mydict[c.classname] =
           "#" + Math.floor(Math.random() * 16777215).toString(16);
     });
 
     image.onload = function () {
       ctx.drawImage(image, 0, 0);
       newCs.forEach((c) => {
-        const ymin = c.ymin;
-        const ymax = c.ymax;
-        const xmin = c.xmin;
-        const xmax = c.xmax;
+        const yMin = c.yMin;
+        const yMax = c.yMax;
+        const xMin = c.xMin;
+        const xMax = c.xMax;
         ctx.beginPath();
         ctx.lineWidth = "5";
-        ctx.strokeStyle = mydict[c.className];
-        ctx.rect(xmin, ymin, xmax - xmin, ymax - ymin);
+        ctx.strokeStyle = mydict[c.classname];
+        ctx.rect(xMin, yMin, xMax - xMin, yMax - yMin);
         //ctx.setLineDash([2, 5, 5, 15]);
-        ctx.fillStyle = mydict[c.className];
+        ctx.fillStyle = mydict[c.classname];
         ctx.font = "bold 17pt sans-serif";
-        ctx.fillText(c.className, xmin, ymin - 2);
+        ctx.fillText(c.classname, xMin, yMin - 2);
         ctx.stroke();
       });
     };
@@ -218,10 +218,9 @@ const detalles = (props) => {
               <div className="canvas-container">
                 <canvas
                   id="myCanvas"
-                  width="1024"
-                  height="1024"
+                  width="640"
+                  height="640"
                   ref={canvasRef}
-                  {...props}
                 />
               </div>
             </div>
@@ -247,11 +246,11 @@ const detalles = (props) => {
                       <tbody>
                         {coordinates.map((c, i) => (
                           <tr key={i}>
-                            <td className="text-center">{c.id}</td>
-                            <td className="text-center">{c.count}</td>
-                            <td className="text-center">
+                            <td className="text-center" style={{color: 'black'}}>{c.nombre}</td>
+                            <td className="text-center" style={{color: 'black'}}>{c.count}</td>
+                            {/* <td className="text-center">
                               {((c.count * 100) / handleTotal()).toFixed(1) + " %"}
-                            </td>
+                            </td> */}
                             <td className="text-center">
                               <input
                                 type="checkbox"
@@ -259,7 +258,7 @@ const detalles = (props) => {
                                 onClick={(e) => {
                                   let change = e.target.checked;
                                   coordinates.map((co) => {
-                                    if (co.id == c.id) {
+                                    if (co.nombre == c.nombre) {
                                       co.select = e.target.checked;
                                     }
                                     return co;
@@ -346,7 +345,7 @@ const detalles = (props) => {
                   </div>
                 </div>
 
-                <div className="content-veredict-text" style={{marginTop: 30}}>
+                <div className="content-veredict-text" style={{ marginTop: 30 }}>
                   <h4>Información detallada</h4>
                   <div >
                     <div id="content-card-options" >
@@ -377,36 +376,14 @@ const detalles = (props) => {
                       <div className="content-veredict">
                         <div className="row">
                           <div className="content-details">
-                            {/* {edit ? (
-                            <>
-                              <div class="form-group">
-                                <textarea
-                                  class="form-control rounded-0"
-                                  id="exampleFormControlTextarea1"
-                                  cols="25"
-                                  rows="1"
-                                  defaultValue={image.length > 0 ? image[0].explanation : 'Sin explicación'}
-                                  onChange={(e) => setExplanation(e.target.value)}
-                                ></textarea>
-                              </div>
-                            </>
-                          ) : (
-                            <p>
-                              {" "}
-                              {image.explanation}
-                            </p>
-                          )} */}
                             <div className="content-btn">
-                              {/* {edit ? (
-                              <div className="">
-                                <button onClick={updateExplanation} className="btn btn-primary"> Guardar </button> 
-                               <button onClick={() => { setEdit(false); }} className="btn btn-primary">Cancelar</button> 
-                              </div>
-                            ) : (
-                              <div className="">
-                                <button onClick={() => { setEdit(true); setExplanation(image.explanation); }} className="btn btn-primary btn-edit">Editar</button>
-                              </div>
-                            )} */}
+                              <p className="font-negrilla">
+                                Explicación
+                              </p>
+                              <span className='font-normal_2'>{image.explicacion === null ||
+                                image.explicacion === '' ||
+                                image.explicacion === ' ' ? "No tiene registo" : image.explicacion}
+                              </span>
                             </div>
                           </div>
                         </div>
