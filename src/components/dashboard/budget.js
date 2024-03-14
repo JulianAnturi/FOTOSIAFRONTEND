@@ -19,13 +19,13 @@ export const Budget = (props) => (
             gutterBottom
             variant="overline"
           >
-            BUDGET
+            Imagenes Procesadas
           </Typography>
           <Typography
             color="textPrimary"
             variant="h4"
           >
-            $24k
+            2400
           </Typography>
         </Grid>
         <Grid item>
