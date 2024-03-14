@@ -15,7 +15,7 @@ export const ImagenFiltros = () => {
           <SearchBar url='http://127.0.0.1:8000/api/imagenes' data="nombre" />
         </Grid>
         <Grid item xs={12} sm={6}>
-          <SearchBar url='http://127.0.0.1:8000/api/imagenes' data="misionId" />
+          <SearchBar url='http://127.0.0.1:8000/api/imagenes' data="misionId"  />
         </Grid>
       </Grid>
       <Grid container spacing={1} item xs={12} md={4} alignItems="center" justifyContent="center">

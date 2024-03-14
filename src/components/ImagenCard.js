@@ -50,17 +50,32 @@ export function ImagenCard() {
     const [data, setData] = useState([]);
     const [user, setUser] = useState({})
     const [image, setImage] = useState({})
+    const id_ms = parseInt(localStorage.getItem("id_ms"))
+    const [url, seturl] = useState('http://127.0.0.1:8000/api/image-cards');
+
 
     useEffect(() => {
         const userFromStorage = JSON.parse(localStorage.getItem('user'));
+
+
+        // if (id_ms != 0 || id_ms != null || id_ms != undefined) {
+        //     seturl(`http://127.0.0.1:8000/api/imagen-by-mision/${id_ms}`)
+        // } 
+
         setUser(userFromStorage);
         const fetchData = async (url) => {
             const response = await axios.get(url)
             setFetched(true)
             setData(response.data)
         }
-        fetchData('http://127.0.0.1:8000/api/image-cards');
-    }, [faved])
+
+        if (url) {
+            console.log(url);
+            fetchData(url);
+        }
+
+    }, [faved, id_ms, url])
+
 
     const handleExpandClick = () => {
         setExpanded(!expanded);
@@ -77,7 +92,7 @@ export function ImagenCard() {
     }
 
     const handleVerMasClick = (id) => {
-        localStorage.setItem("id-Im", id)        
+        localStorage.setItem("id-Im", id)
         window.open(`/detalles`, '_blank');
     };
 
