@@ -18,6 +18,7 @@ import React, { useEffect, useState } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { API } from '../config/links';
+import axios from 'axios';
 
 
 
@@ -36,22 +37,17 @@ const Page = () => {
 
   useEffect(() => {
     const obtenerModelos = async () => {
-      try {
-        const models = await fetchServer('GET', `${API}modelos`);
-        setModelos(models);
-        // Aquí puedes hacer lo que necesites con models
-      } catch (error) {
-        console.error("Error al obtener los modelos: ", error);
-      }
-      try {
-        const products = await fetchServer('GET', `${API}productos`);
-        setProductos(products);
-        console.log(products)
-        console.log(productos)
-        // Aquí puedes hacer lo que necesites con products
-      } catch (error) {
-        console.error("Error al obtener los productos: ", error);
-      }
+      /*       try { */
+      const models = await axios.get('http://127.0.0.1:8000/api/modelos');
+      setModelos(models.data);
+      // Aquí puedes hacer lo que necesites con models
+
+      const products = await axios.get('http://127.0.0.1:8000/api/productos');
+      setProductos(products.data);
+      // Aquí puedes hacer lo que necesites con products
+      /*       } catch (error) {
+        console.error("Error al obtener los modelos o  productos: ", error);
+      } */
     };
     obtenerModelos();
 
@@ -85,7 +81,7 @@ const Page = () => {
 
 
       });
-      
+
       const content = await response.json();
       setMessage(content.message)
       setTimeout(() => { setMessage('') }, 5000)
@@ -99,7 +95,7 @@ const Page = () => {
     } catch (error) {
       console.log(error)
       throw error
-    } 
+    }
     console.log('clicked')
   }
   const formik = useFormik({
@@ -126,19 +122,12 @@ const Page = () => {
     }),
   });
 
-
-  // let  handleFormChange=(newValues)=>{
-
-  // }
-
-
-
   return (
 
     <>
       <Head>
         <title>
-          Crear Etiquetas | Material Kit
+          Crear Etiquetas
         </title>
       </Head>
       <Box
@@ -159,63 +148,37 @@ const Page = () => {
             <CardContent>
               {/* <form > */}
 
-                <TextField
-                  error={Boolean(formik.touched.nombre && formik.errors.nombre)}
-                  fullWidth
-                  helperText={formik.touched.nombre && formik.errors.nombre}
-                  label="Nombre de etiqueta"
-                  margin="normal"
-                  name="nombre"
-                  onBlur={formik.handleBlur}
-                  onChange={formik.handleChange}
-                  onInput={e => setNombre(e.target.value)}
-                  // value={formik.values.nombre}
-                  // value="Francisco"
-                  variant="outlined"
-                  required
-                />
-                <div className='m-2'>
+              <TextField
+                error={Boolean(formik.touched.nombre && formik.errors.nombre)}
+                fullWidth
+                helperText={formik.touched.nombre && formik.errors.nombre}
+                label="Nombre de etiqueta"
+                margin="normal"
+                name="nombre"
+                onBlur={formik.handleBlur}
+                onChange={formik.handleChange}
+                onInput={e => setNombre(e.target.value)}
+                // value={formik.values.nombre}
+                // value="Francisco"
+                variant="outlined"
+                required
+              />
+              <div className='m-2'>
 
                 {modelos && modelos.length > 0 && (
                   <TextField
-                  fullWidth
-                  label="Modelo"
-                  name="modeloId"
-                  onChange={e => setModeloId(e.target.value)}
-                  required
-                  select
-                  SelectProps={{ native: true }}
-                  // value={values.modeloId}
-                  variant="outlined"
-                  >
-                    <option></option>
-                    {modelos.map((option) => (
-                      <option
-                        key={option.nombre}
-                        value={option.id}
-                        >
-                        {option.nombre}
-                      </option>
-                    ))}
-                  </TextField>
-
-)}
-</div>
-
-                {productos && productos.length > 0 && (
-                  <TextField
-                  fullWidth
-                  label="Producto"
-                    name="productoId"
-                    onChange={e =>{setProductoId(e.target.value)}}
+                    fullWidth
+                    label="Modelo"
+                    name="modeloId"
+                    onChange={e => setModeloId(e.target.value)}
                     required
                     select
                     SelectProps={{ native: true }}
-                    // value={values.productoId}
+                    // value={values.modeloId}
                     variant="outlined"
                   >
                     <option></option>
-                    {productos.map((option) => (
+                    {modelos.map((option) => (
                       <option
                         key={option.nombre}
                         value={option.id}
@@ -226,13 +189,39 @@ const Page = () => {
                   </TextField>
 
                 )}
-                <Button
-                  color="primary"
-                  variant="contained"
-                  onClick={submit}
+              </div>
+
+              {productos && productos.length > 0 && (
+                <TextField
+                  fullWidth
+                  label="Producto"
+                  name="productoId"
+                  onChange={e => { setProductoId(e.target.value) }}
+                  required
+                  select
+                  SelectProps={{ native: true }}
+                  // value={values.productoId}
+                  variant="outlined"
                 >
-                  Crear etiqueta
-                </Button>
+                  <option></option>
+                  {productos.map((option) => (
+                    <option
+                      key={option.nombre}
+                      value={option.id}
+                    >
+                      {option.nombre}
+                    </option>
+                  ))}
+                </TextField>
+
+              )}
+              <Button
+                color="primary"
+                variant="contained"
+                onClick={submit}
+              >
+                Crear etiqueta
+              </Button>
               {/* </form> */}
 
             </CardContent>
@@ -240,8 +229,8 @@ const Page = () => {
 
         </Container>
         {message && (
-                <Alert severity="success">{message}</Alert>
-              )}
+          <Alert severity="success">{message}</Alert>
+        )}
       </Box>
     </>
   )
