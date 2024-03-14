@@ -77,7 +77,7 @@ export function ImagenCard() {
     }
 
     const handleVerMasClick = (id) => {
-        localStorage.setItem("id-Im", id)        
+        localStorage.setItem("id-Im", id)
         window.open(`/detalles`, '_blank');
     };
 
@@ -231,16 +231,15 @@ export function ImagenCard() {
                             </CardContent>
                         </CardActionArea>
                         <CardActions>
-                            <Button size="small" variant='contained' color="error" onClick={handleClose}>
-                                cerrar
-                            </Button>
+
                             <Button
                                 size="small"
                                 variant="contained"
-                                color="error"
-                                onClick={() => handleVerMasClick(image.id)} // Pasar el id al hacer clic en el botón
-                            >
-                                Ver más
+                                color="primary"
+                                onClick={() => handleVerMasClick(image.id)}>Ver más
+                            </Button>
+                            <Button size="small" variant='contained' color="error" onClick={handleClose}>
+                                cerrar
                             </Button>
                         </CardActions>
                     </Card>
