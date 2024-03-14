@@ -11,7 +11,7 @@ import {
   CardContent,
   TextField,
   InputAdornment,
-  SvgIcon, Typography
+  SvgIcon, Typography, Alert
 } from '@mui/material';
 import { fetchServer } from '../utils/FetchServer';
 import React, { useEffect, useState } from 'react';
@@ -31,6 +31,8 @@ const Page = () => {
   const [productos, setProductos] = useState({});
   const [modeloId, setModeloId] = useState('');
   const [productoId, setProductoId] = useState('');
+  const [message, setMessage] = useState('');
+
 
   useEffect(() => {
     const obtenerModelos = async () => {
@@ -81,9 +83,12 @@ const Page = () => {
           productoId
         })
 
+
       });
+      
       const content = await response.json();
-      console.log(content)
+      setMessage(content.message)
+      setTimeout(() => { setMessage('') }, 5000)
       if (response.status !== 200) {
         // setErrores(Object.values(content.errors).flat());
       } else {
@@ -234,6 +239,9 @@ const Page = () => {
           </Card>
 
         </Container>
+        {message && (
+                <Alert severity="success">{message}</Alert>
+              )}
       </Box>
     </>
   )

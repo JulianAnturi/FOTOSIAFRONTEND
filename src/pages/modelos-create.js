@@ -3,6 +3,7 @@ import Head from 'next/head';
 import { MisionesListResults } from '../components/mision/mision-list-results';
 import { MisionesListToolbar } from '../components/mision/mision-list-toolbar';
 import { DashboardLayout } from '../components/dashboard-layout';
+
 import {
   Box,
   Container,
@@ -14,17 +15,17 @@ import {
   SvgIcon, Typography
 } from '@mui/material';
 import { fetchServer } from '../utils/FetchServer';
-import { InputText } from '../components/forms/InputText';
 import CustomizedSteppers from '../components/step-content';
 import React, { useEffect, useState } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
-
-
+import { Router } from 'next/router';
+import Alert from '@mui/material/Alert';
 
 
 const Page = () => {
 
+  const [message, setMessage] = useState('');
 
   const [nombre, setNombre] = useState('');
   const [errores, setErrores] = useState('');
@@ -51,12 +52,11 @@ const Page = () => {
       });
       const content = await response.json();
       console.log(content)
+      setMessage(content.message)
+      setTimeout(() => { setMessage('') }, 5000)
       if (response.status !== 200) {
         // setErrores(Object.values(content.errors).flat());
       } else {
-        Router
-          .push('/modelos')
-          .catch(console.error);
       }
     } catch (error) {
       console.log(error)
@@ -157,8 +157,16 @@ const Page = () => {
                   Crear modelo
                 </Button>
               </form>
-
+        <br/>
+        <br/>
+              {message && (
+                <Alert severity="success">{message}</Alert>
+              )}
             </CardContent>
+            {/*             {error && (
+              <Alert severity="error">{error}</Alert>
+            )} */}
+
           </Card>
 
         </Container>
