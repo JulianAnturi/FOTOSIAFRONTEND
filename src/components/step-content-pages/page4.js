@@ -153,11 +153,11 @@ export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage })
                             <Table>
 
                                 <TableHead>
-                                    <TableRow>
-                                        <TableCell>Etiquetas</TableCell>
-                                        <TableCell>Lógica</TableCell>
-                                        <TableCell>Cantidad</TableCell>
-                                        <TableCell>Explicación</TableCell>
+                                    <TableRow >
+                                        <TableCell sx={{color: 'white', backgroundColor: '#ffffff'}}>Etiquetas</TableCell>
+                                        <TableCell sx={{color: 'white', backgroundColor: '#ffffff'}}>Lógica</TableCell>
+                                        <TableCell sx={{color: 'white', backgroundColor: '#ffffff'}}>Cantidad</TableCell>
+                                        <TableCell sx={{color: 'white', backgroundColor: '#ffffff'}}>Explicación</TableCell>
                                     </TableRow>
                                 </TableHead>
 

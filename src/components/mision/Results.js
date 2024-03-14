@@ -111,10 +111,10 @@ export const Results = ({ urlFetch, tableHead, tableBody, modalKeys, modalValues
                 {message}
               </Alert></Stack>}
             <Table>
-              <TableHead>
-                <TableRow>
+              <TableHead >
+                <TableRow >
                   {tableHead.map(item => (
-                    <TableCell key={item}>
+                    <TableCell key={item} sx={{color: 'white', backgroundColor: '#ffffff'}} >
                       {item}
                     </TableCell>
                   ))}
