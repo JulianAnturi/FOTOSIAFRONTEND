@@ -240,7 +240,7 @@ const detalles = (props) => {
                         <tr>
                           <th>Producto</th>
                           <th>Cantidad</th>
-                          <th>Participasción</th>
+                          <th>Participación</th>
                           <th>Seleccionar</th>
                         </tr>
                       </thead>

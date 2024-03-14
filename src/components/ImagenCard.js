@@ -23,7 +23,7 @@ import PersonIcon from '@mui/icons-material/Person';
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import DateRangeIcon from '@mui/icons-material/DateRange';
 import { ListItem, ListItemIcon, ListItemText } from '@mui/material';
-export function ImagenCard() {
+export function ImagenCard({ fetche }) {
 
     function toCapitalCase(str) {
         return str.charAt(0).toUpperCase() + str.slice(1);
@@ -50,17 +50,14 @@ export function ImagenCard() {
     const [data, setData] = useState([]);
     const [user, setUser] = useState({})
     const [image, setImage] = useState({})
-    const id_ms = parseInt(localStorage.getItem("id_ms"))
     const [url, seturl] = useState('http://127.0.0.1:8000/api/image-cards');
 
 
     useEffect(() => {
         const userFromStorage = JSON.parse(localStorage.getItem('user'));
-
-
-        // if (id_ms != 0 || id_ms != null || id_ms != undefined) {
-        //     seturl(`http://127.0.0.1:8000/api/imagen-by-mision/${id_ms}`)
-        // } 
+        if (fetche > 0) {
+            seturl(`http://127.0.0.1:8000/api/image-by-mision/${fetche}`)
+        }
 
         setUser(userFromStorage);
         const fetchData = async (url) => {
@@ -71,10 +68,10 @@ export function ImagenCard() {
 
         if (url) {
             console.log(url);
-            fetchData(url);
+            fetchData(url); 
         }
 
-    }, [faved, id_ms, url])
+    }, [faved, fetche, url])
 
 
     const handleExpandClick = () => {
