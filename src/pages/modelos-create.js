@@ -3,7 +3,7 @@ import Head from 'next/head';
 import { MisionesListResults } from '../components/mision/mision-list-results';
 import { MisionesListToolbar } from '../components/mision/mision-list-toolbar';
 import { DashboardLayout } from '../components/dashboard-layout';
-
+import Alerta from '../components/alert';
 import {
   Box,
   Container,
@@ -20,7 +20,6 @@ import React, { useEffect, useState } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { Router } from 'next/router';
-import Alert from '@mui/material/Alert';
 
 
 const Page = () => {
@@ -28,7 +27,7 @@ const Page = () => {
   const [message, setMessage] = useState('');
 
   const [nombre, setNombre] = useState('');
-  const [errores, setErrores] = useState('');
+  const [error, setError] = useState('');
   const [descripcion, setDescripcion] = useState({});
 
 
@@ -157,15 +156,11 @@ const Page = () => {
                   Crear modelo
                 </Button>
               </form>
-        <br/>
-        <br/>
-              {message && (
-                <Alert severity="success">{message}</Alert>
-              )}
+              <br />
+              <br />
+              <Alerta message={message} setMessage={setMessage} error={error} setError={setError}  />
             </CardContent>
-            {/*             {error && (
-              <Alert severity="error">{error}</Alert>
-            )} */}
+
 
           </Card>
 

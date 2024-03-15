@@ -33,7 +33,9 @@ const detalles = (props) => {
     try {
       const response = await axios.get(`http://127.0.0.1:8000/api/imagenes-detalles/${id_im}`)
       const data = await response.data
+
       setImage(data);
+      console.log(image)
       const img = data;
       const cs = img.coordinates;
       const canvas = canvasRef.current;
