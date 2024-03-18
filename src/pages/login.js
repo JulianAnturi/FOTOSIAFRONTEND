@@ -7,18 +7,20 @@ import { Box, Button, Container, Grid, Link, TextField, Typography } from '@mui/
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { Facebook as FacebookIcon } from '../icons/facebook';
 import { Google as GoogleIcon } from '../icons/google';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Cookies from 'universal-cookie';
-
+import Alerta from '../components/alert'
 const Login = () => {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [errores, setErrores] = useState('');
+  const [error, setError] = useState('');
+
   const submit = async (e) => {
     e.preventDefault();
     try {
 
+      
       const response = await fetch('http://127.0.0.1:8000/api/login', {
         method: 'POST',
         headers: {
@@ -29,18 +31,20 @@ const Login = () => {
           email,
           password,
         })
+        
 
       });
       const content = await response.json();
-
+      
       
       if (response.status !== 200) {
         if (content.errors) {
           // Si existe, usa sus valores
-          setErrores(Object.values(content.errors).flat());
+          // setError(Object.values(content.errors).flat());
+          setError('ups, algo salio mal')
         } else {
           // Si no existe, puedes usar content.message o establecer un mensaje genérico
-          setErrores([content.message || "Ocurrió un error durante el inicio de sesión"]);
+          setError('Algo salió mal, compruebe el correo o la contraseña');
         }
       } else {
         localStorage.setItem('user', JSON.stringify(content.user));
@@ -55,6 +59,7 @@ const Login = () => {
       }
     } catch (error) {
       console.log(error)
+      setError('algo no salió bien, contacta con soporte')
       throw error
     }
 
@@ -62,19 +67,19 @@ const Login = () => {
 
   const formik = useFormik({
     initialValues: {
-      email: 'demo@devias.io',
-      password: 'Password123'
+      email: '',
+      password: ''
     },
     validationSchema: Yup.object({
       email: Yup
         .string()
-        .email('Must be a valid email')
+        .email('Ingresa un email valido')
         .max(255)
-        .required('Email is required'),
+        .required('El correo electrónico es requerido'),
       password: Yup
         .string()
         .max(255)
-        .required('Password is required')
+        .required('La contraseña es requerida')
     }),
     onSubmit: () => {
       Router
@@ -238,11 +243,10 @@ const Login = () => {
               </NextLink>
             </Typography>
           </form>
-          {errores && errores.length > 0 && (
+          {error && (
+            
             <div>
-              {errores.map((error, index) => (
-                <p key={index} style={{ color: 'red' }}>{error}</p>
-              ))}
+              <Alerta message="" setMessage="" error={error} setError={setError}  />
             </div>
           )}
         </Container>
