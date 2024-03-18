@@ -287,64 +287,66 @@ const detalles = (props) => {
 
                 <div className="content-text-information-client">
                   <div>
-                    <h4>Infromación del cliente</h4>
+                    <h4>Información del cliente</h4>
                     <div className="content-information-client">
-                      <Card className="content-text-card" sx={{ border: 'solid 2px #a975ff' }}>
-                        <p className="font-negrilla">
-                          Mision:
-                          {/* <span className="font-normal">{image.mision.nombre}</span> */}
-                        </p>
-                        <p className="font-negrilla">
-                          Hora Captura:{" "}
-                          <span className="font-normal_2">
-                            {moment(image.fechaCaptura).format("h:mm a")}
-                          </span>
-                        </p>
-                        <p className="font-negrilla">
-                          Fecha Captura:{" "}
-                          <span className="font-normal">
-                            <span className="font-normal_2">{moment(image.fechaCaptura).format("D/MM/YYYY")}</span>
-                          </span>
-                        </p>
-                        <p className="font-negrilla">
-                          Procesado por IA:{" "}
-                          <span className="font-normal_2">
-                            {image.procesado ? "Procesado" : "Sin Procesar"}
-                          </span>
-                        </p>
-                        <p className="font-negrilla">
-                          Hora Procesada IA:{" "}
-                          <span className="font-normal_2">
-                            {moment(image.fechaProcesado).format("h:mm a")}
-                          </span>
-                        </p>
-                        <p className="font-negrilla">
-                          Fecha Procesada IA:{" "}
-                          <span className="font-normal_2">
-                            {moment(image.fechaProcesado).format("D/MM/YYYY")}
-                          </span>
-                        </p>
-                        <p className="font-negrilla">
-                          Vendedor:
-                          <span className="font-normal_2">{image.nombreVendedor}</span>
-                        </p>
-                        <p className="font-negrilla">
-                          Regional:
-                          <span className="font-normal_2">{image.nombreBodega}</span>
-                        </p>
-                        <p className="font-negrilla">
-                          Codigo de bodega:{" "}
-                          <span className="font-normal_2">{image.codBodega}</span>
-                        </p>
-                        <p className="font-negrilla">
-                          Codigo Cliente:{" "}
-                          <span className="font-normal_2">{image.clienteId}</span>
-                        </p>
-                        <p className="font-negrilla">
-                          Nombre Cliente:{" "}
-                          <span className="font-normal_2  ">{image.nombreCliente}</span>
-                        </p>
-                      </Card>
+                      <div className='border-card'>
+                        <Card sx={{padding: '10px'}} >
+                          <p className="font-negrilla">
+                            Mision:
+                            {/* <span className="font-normal">{image.mision.nombre}</span> */}
+                          </p>
+                          <p className="font-negrilla">
+                            Hora Captura:{" "}
+                            <span className="font-normal_2">
+                              {moment(image.fechaCaptura).format("h:mm a")}
+                            </span>
+                          </p>
+                          <p className="font-negrilla">
+                            Fecha Captura:{" "}
+                            <span className="font-normal">
+                              <span className="font-normal_2">{moment(image.fechaCaptura).format("D/MM/YYYY")}</span>
+                            </span>
+                          </p>
+                          <p className="font-negrilla">
+                            Procesado por IA:{" "}
+                            <span className="font-normal_2">
+                              {image.procesado ? "Procesado" : "Sin Procesar"}
+                            </span>
+                          </p>
+                          <p className="font-negrilla">
+                            Hora Procesada IA:{" "}
+                            <span className="font-normal_2">
+                              {moment(image.fechaProcesado).format("h:mm a")}
+                            </span>
+                          </p>
+                          <p className="font-negrilla">
+                            Fecha Procesada IA:{" "}
+                            <span className="font-normal_2">
+                              {moment(image.fechaProcesado).format("D/MM/YYYY")}
+                            </span>
+                          </p>
+                          <p className="font-negrilla">
+                            Vendedor:
+                            <span className="font-normal_2">{image.nombreVendedor}</span>
+                          </p>
+                          <p className="font-negrilla">
+                            Regional:
+                            <span className="font-normal_2">{image.nombreBodega}</span>
+                          </p>
+                          <p className="font-negrilla">
+                            Codigo de bodega:{" "}
+                            <span className="font-normal_2">{image.codBodega}</span>
+                          </p>
+                          <p className="font-negrilla">
+                            Codigo Cliente:{" "}
+                            <span className="font-normal_2">{image.clienteId}</span>
+                          </p>
+                          <p className="font-negrilla">
+                            Nombre Cliente:{" "}
+                            <span className="font-normal_2  ">{image.nombreCliente}</span>
+                          </p>
+                        </Card>
+                      </div>
                     </div>
                   </div>
                 </div>
