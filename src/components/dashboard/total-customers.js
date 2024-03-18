@@ -16,13 +16,13 @@ export const TotalCustomers = (props) => (
             gutterBottom
             variant="overline"
           >
-            TOTAL CUSTOMERS
+            Clientes    totales
           </Typography>
           <Typography
             color="textPrimary"
             variant="h4"
           >
-            1,6k
+            450
           </Typography>
         </Grid>
         <Grid item>
@@ -33,6 +33,7 @@ export const TotalCustomers = (props) => (
               width: 56
             }}
           >
+        
             <PeopleIcon />
           </Avatar>
         </Grid>

@@ -152,45 +152,52 @@ export const theme = createTheme({
       disabled: 'rgba(55, 65, 81, 0.26)'
     },
     background: {
-      default: '#F9FAFC',
-      paper: '#F0EBF9'
+      default: '#f2f2f2',
+      paper: '#fff',
+            // paper: '#F0EBF9'
     },
     divider: '#E6E8F0',
     primary: {
-      main: '#460BAD',
-      light: '#828DF8',
+      main: '#0033a1',
+      light: 'rgba(255,255,255, 0.08)',
       dark: '#3832A0',
-      contrastText: '#F0EBF9'
+      contrastText: '#fff',
+            // contrastText: '#F0EBF9'
     },
     secondary: {
       main: '#9E9E9E',
       light: '#3FC79A',
       dark: '#0B815A',
-      contrastText: '#F0EBF9'
+      contrastText: '#fff',
+            // contrastText: '#F0EBF9'
     },
     success: {
       main: '#14B8A6',
       light: '#43C6B7',
       dark: '#0E8074',
-      contrastText: '#F0EBF9'
+      contrastText: '#fff',
+            // contrastText: '#F0EBF9'
     },
     info: {
       main: '#2196F3',
       light: '#64B6F7',
       dark: '#0B79D0',
-      contrastText: '#F0EBF9'
+      contrastText: '#fff',
+            // contrastText: '#F0EBF9'
     },
     warning: {
       main: '#FFB020',
       light: '#FFBF4C',
       dark: '#B27B16',
-      contrastText: '#F0EBF9'
+      contrastText: '#fff',
+            // contrastText: '#F0EBF9'
     },
     error: {
       main: '#D14343',
       light: '#DA6868',
       dark: '#922E2E',
-      contrastText: '#F0EBF9'
+      contrastText: '#fff',
+            // contrastText: '#F0EBF9'
     },
     text: {
       primary: '#4A4A4A',

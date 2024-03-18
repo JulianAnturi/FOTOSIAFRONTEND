@@ -18,7 +18,7 @@ export const TasksProgress = (props) => (
             gutterBottom
             variant="overline"
           >
-            TASKS PROGRESS
+            MISIONES PROCESADAS
           </Typography>
           <Typography
             color="textPrimary"

@@ -20,6 +20,8 @@ import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedIn';
 import SellIcon from '@mui/icons-material/Sell';
 import ImageIcon from '@mui/icons-material/Image';
 import ModelTrainingIcon from '@mui/icons-material/ModelTraining';
+import {theme} from '../theme/index'
+
 const items = [
   {
     href: '/',
@@ -84,8 +86,14 @@ const items = [
 ];
 
 export const DashboardSidebar = (props) => {
+  const colors = theme.palette;
+  console.log(colors.primary);
+  const primary = colors.primary.main;
+  const primaryLigth = colors.primary.light;
+
   const { open, onClose } = props;
   const router = useRouter();
+  const hover = 'rgba(255, 255, 255, 0.04)'
   const lgUp = useMediaQuery((theme) => theme.breakpoints.up('lg'), {
     defaultMatches: true,
     noSsr: false
@@ -112,7 +120,7 @@ export const DashboardSidebar = (props) => {
           display: 'flex',
           flexDirection: 'column',
           height: '100%',
-          backgroundColor: '#4608AD'
+          backgroundColor: primary
         }}
       >
         <div>
@@ -136,8 +144,7 @@ export const DashboardSidebar = (props) => {
             <Box
               sx={{
                 alignItems: 'center',
-                backgroundColor: 'rgba(255, 255, 255, 0.04)',
-                cursor: 'pointer',
+                backgroundColor: primaryLigth,
                 display: 'flex',
                 justifyContent: 'space-between',
                 px: 3,
@@ -162,19 +169,11 @@ export const DashboardSidebar = (props) => {
                   : Premium
                 </Typography> */}
               </div>
-              <SelectorIcon
-                sx={{
-                  color: 'neutral.500',
-                  width: 14,
-                  height: 14
-                }}
-              />
             </Box>
           </Box>
         </div>
         <Divider
           sx={{
-            borderColor: '#985aff',
             my: 3
           }}
         />
