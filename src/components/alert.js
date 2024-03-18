@@ -4,19 +4,29 @@ import {useEffect} from "react";
 const Alerta = ({message , setMessage , error, setError}) => {
     
     useEffect(()=>{
-        if (message) {const timer = setTimeout((data)=>{setMessage(''),5000;  return clearTimeout(timer) })}
-        if (error) {const timer =  setTimeout((data)=>{setError(''),5000; return clearTimeout(timer)})}
-    },[])
-    
-    return (
 
-        <>
+        const timer = (method) => {
+            const timeoutId = setTimeout(() => {
+              method(); // Invocar la función pasada como argumento
+            }, 5000);
+            return timeoutId; // Devolver el identificador del temporizador
+          };
+          const messageTimerId = message ? timer(() => setMessage("")) : null;
+          const errorTimerId = error ? timer(() => setError("")) : null;
+          if (!message) clearTimeout(messageTimerId);
+          if (!error) clearTimeout(errorTimerId);
+
+  }, [message, setMessage, error, setError]);
+  
+  return (
+      
+      <>
             {message && (
                 <Alert severity="success">{message}</Alert>
             )}
             {error && (
                 <Alert severity="error">{error}</Alert>
-            )}
+                )}
         </>
     );
 }
