@@ -45,46 +45,45 @@ export function ImagenCard({ fetche }) {
     };
     const [open, setOpen] = useState(false);
     const [expanded, setExpanded] = useState(false);
-    const [fetched, setFetched] = useState(false);
     const [faved, setFaved] = useState(0);
     const [data, setData] = useState([]);
     const [user, setUser] = useState({})
     const [image, setImage] = useState({})
-    const [url, seturl] = useState('http://127.0.0.1:8000/api/image-cards');
-
-
+    const [fetched, setFetched] = useState(false);
+    
     useEffect(() => {
         const userFromStorage = JSON.parse(localStorage.getItem('user'));
-        if (fetche > 0) {
-            seturl(`http://127.0.0.1:8000/api/image-by-mision/${fetche}`)
-        }
-
         setUser(userFromStorage);
         const fetchData = async (url) => {
-            const response = await axios.get(url)
-            setFetched(true)
+            const response = await axios.get(`http://127.0.0.1:8000/api/image-cards`)
+            console.log('first', response);
             setData(response.data)
         }
-
-        if (url) {
-            console.log(url);
-            fetchData(url); 
+        fetchData();
+        
+    }, [])
+    
+    useEffect(() => {
+        const fetchData = async () => {
+            const res = await axios.get(`http://127.0.0.1:8000/api/image-by-mision/${fetche}`)
+            console.log('feche', res);
+            setData(res.data.data);
+            console.log('hola fetched')
         }
-
-    }, [faved, fetche, url])
-
+        if (fetche > 0) {
+            fetchData();
+        }
+    }, [fetche])
+    
 
     const handleExpandClick = () => {
         setExpanded(!expanded);
     };
     const favorite = async (imageId) => {
-        let response = await axios.post('http://127.0.0.1:8000/api/favorites', { 'userId': user.id, 'imageId': imageId });
+        let response = await axios.post(`${url}favorites`, { 'userId': user.id, 'imageId': imageId });
         setFaved((count) => count + 1);
     }
     function handleFavoriteClick(imageId) {
-        console.log(imageId + '===' + user.id)
-        setTimeout(() => {
-        }, 1000)
         favorite(imageId);
     }
 
