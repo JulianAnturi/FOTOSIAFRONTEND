@@ -23,7 +23,20 @@ import PersonIcon from '@mui/icons-material/Person';
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import DateRangeIcon from '@mui/icons-material/DateRange';
 import { ListItem, ListItemIcon, ListItemText } from '@mui/material';
+import MyPagination from '../components/pagination'
+
 export function ImagenCard({ fetche }) {
+
+    const [open, setOpen] = useState(false);
+    const [expanded, setExpanded] = useState(false);
+    const [faved, setFaved] = useState(0);
+    const [data, setData] = useState([]);
+    const [user, setUser] = useState({})
+    const [image, setImage] = useState({})
+    const [fetched, setFetched] = useState(false);
+    const [currentPage, setCurrentPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(0);
+    
 
     function toCapitalCase(str) {
         return str.charAt(0).toUpperCase() + str.slice(1);
@@ -43,13 +56,7 @@ export function ImagenCard({ fetche }) {
         borderStyle: 0,
         minWidth: 420,
     };
-    const [open, setOpen] = useState(false);
-    const [expanded, setExpanded] = useState(false);
-    const [faved, setFaved] = useState(0);
-    const [data, setData] = useState([]);
-    const [user, setUser] = useState({})
-    const [image, setImage] = useState({})
-    const [fetched, setFetched] = useState(false);
+
     
     useEffect(() => {
         const userFromStorage = JSON.parse(localStorage.getItem('user'));
@@ -65,22 +72,31 @@ export function ImagenCard({ fetche }) {
     
     useEffect(() => {
         const fetchData = async () => {
-            const res = await axios.get(`http://127.0.0.1:8000/api/image-by-mision/${fetche}`)
-            console.log('feche', res);
+            const res = await axios.get(`http://127.0.0.1:8000/api/image-by-mision/${fetche}?page=${currentPage}`)
+            console.log('feche', res.data);
             setData(res.data.data);
-            console.log('hola fetched')
+            setCurrentPage(res.data.current_page)
+            setTotalPages(res.data.last_page)
         }
         if (fetche > 0) {
             fetchData();
+
         }
-    }, [fetche])
+    }, [fetche,currentPage])
+
+
+
+    const handlePageChange = (page) => {
+        setCurrentPage(page);
+        
+      };
     
 
     const handleExpandClick = () => {
         setExpanded(!expanded);
     };
     const favorite = async (imageId) => {
-        let response = await axios.post(`${url}favorites`, { 'userId': user.id, 'imageId': imageId });
+        let response = await axios.post('http://127.0.0.1:8000/api/favorites', { 'userId': user.id, 'imageId': imageId });
         setFaved((count) => count + 1);
     }
     function handleFavoriteClick(imageId) {
@@ -156,6 +172,9 @@ export function ImagenCard({ fetche }) {
                     )
                 })}
             </Grid>
+            {fetche > 0  && (
+                <MyPagination  currentPage={currentPage} totalPages={totalPages} onPageChange={handlePageChange} />
+            )}
             <Modal
                 open={open}
                 onClose={handleClose}
