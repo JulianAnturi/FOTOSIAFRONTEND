@@ -6,6 +6,8 @@ import { AuthContext } from '../contexts/auth-context';
 import { auth } from '../lib/auth';
 import { API, X_API_KEY } from '../config/links';
 import axios from 'axios';
+import Cookies from 'universal-cookie';
+
 
 
 export const AccountPopover = (props) => {
@@ -13,20 +15,24 @@ export const AccountPopover = (props) => {
   const authContext = useContext(AuthContext);
 
   const handleSignOut = async () => {
-    onClose?.();
-    console.log(process.env);
 
     try {
-     const response = await  axios.get(`${API}logout`)
-    console.log(response);
+      const response = await axios.get(`${API}logout`)
+      console.log(response);
+      localStorage.removeItem('user');
+      const cookies = new Cookies(); 
+
+      cookies.remove('user');
+      
+      // remove('user');
 
       // Update Auth Context state
       // authContext.signOut();
 
       // // Redirect to sign-in page
-      // Router
-      //   .push('/sign-in')
-      //   .catch(console.error);
+      Router
+        .push('/login')
+        .catch(console.error);
     } catch (err) {
       console.error(err);
     }
