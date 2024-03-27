@@ -1,19 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import NextLink from 'next/link';
 import { useRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import { Box, Button, Divider, Drawer, TextField, Typography, useMediaQuery } from '@mui/material';
-// import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import { ChartBar as ChartBarIcon } from '../icons/chart-bar';
 import BusinessIcon from '@mui/icons-material/Business';
-// import { Cog as CogIcon } from '../icons/cog';
-// import { Lock as LockIcon } from '../icons/lock';
 import { Selector as SelectorIcon } from '../icons/selector';
-// import { ShoppingBag as ShoppingBagIcon } from '../icons/shopping-bag';
-// import { User as UserIcon } from '../icons/user';
-// import { UserAdd as UserAddIcon } from '../icons/user-add';
-// import { Users as UsersIcon } from '../icons/users';
-// import { XCircle as XCircleIcon } from '../icons/x-circle';
 import { Logo } from './logo';
 import { NavItem } from './nav-item';
 import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedIn';
@@ -21,6 +13,8 @@ import SellIcon from '@mui/icons-material/Sell';
 import ImageIcon from '@mui/icons-material/Image';
 import ModelTrainingIcon from '@mui/icons-material/ModelTraining';
 import {theme} from '../theme/index'
+import axios from 'axios';
+
 
 const items = [
   {
@@ -86,8 +80,8 @@ const items = [
 ];
 
 export const DashboardSidebar = (props) => {
+  const [empresa, setEmpresa] = useState();
   const colors = theme.palette;
-  console.log(colors.primary);
   const primary = colors.primary.main;
   const primaryLigth = colors.primary.light;
 
@@ -99,6 +93,18 @@ export const DashboardSidebar = (props) => {
     noSsr: false
   });
 
+  useEffect(()=>{
+    const empresa = JSON.parse(localStorage.getItem('user'));
+    const empresaId = empresa.empresaId;
+    console.log(empresa.empresaId);
+    const fetchEmpresa = async () =>{
+      const res = await axios.get(`http://127.0.0.1:8000/api/empresas/${empresaId}`);
+      console.log(res.data.nombre);
+      setEmpresa(res.data.nombre);
+
+    }
+    fetchEmpresa();
+  },[]);
   useEffect(
     () => {
       if (!router.isReady) {
@@ -157,7 +163,7 @@ export const DashboardSidebar = (props) => {
                   color="inherit"
                   variant="subtitle1"
                 >
-                  Polar
+                  {empresa}
                 </Typography>
 {/* 
                 <Typography
