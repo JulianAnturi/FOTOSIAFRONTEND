@@ -11,7 +11,7 @@ const Page = () => {
     <>
       <Head>
         <title>
-          Imagenes | Material Kit
+          Imagenes
         </title>
       </Head>
       <Box
