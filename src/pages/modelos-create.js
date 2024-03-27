@@ -22,7 +22,6 @@ import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { Router } from 'next/router';
 
-
 const Page = () => {
 
   const [message, setMessage] = useState('');
@@ -31,10 +30,14 @@ const Page = () => {
   const [error, setError] = useState('');
   const [descripcion, setDescripcion] = useState({});
   const [image, setImage] = useState(null);
-
-
+  const [userId, setUserId] = useState(null);
 
   const submit = async (e) => {
+    const formData = {
+      'nombre': nombre,
+      'descripcion': descripcion,
+      'userId': userId
+    }
     try {
 
       e.preventDefault();
@@ -53,7 +56,6 @@ const Page = () => {
 
       });
       const content = await response.json();
-      console.log(content)
       setTimeout(() => { setMessage('') }, 5000)
       if (response.status !== 200) {
         // setErrores(Object.values(content.errors).flat());
@@ -110,7 +112,6 @@ const Page = () => {
           <Card>
             <CardContent>
               <form >
-
                 <TextField
                   error={Boolean(formik.touched.nombre && formik.errors.nombre)}
                   fullWidth
@@ -141,10 +142,7 @@ const Page = () => {
                   variant="outlined"
                   required
                 />
-
                 <FileInput setImage={setImage} />
-
-
                 <Button
                   color="primary"
                   variant="contained"
@@ -157,10 +155,7 @@ const Page = () => {
               <br />
               <Alerta message={message} setMessage={setMessage} error={error} setError={setError}  />
             </CardContent>
-
-
           </Card>
-
         </Container>
       </Box>
     </>
