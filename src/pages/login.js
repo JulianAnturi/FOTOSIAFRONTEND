@@ -51,14 +51,12 @@ const Login = () => {
         localStorage.setItem('token', JSON.stringify(content.accessToken));
         const cookies = new Cookies();
         cookies.set('user', {id: content.user.id});
-        console.log(cookies.cookies);
 
         Router
           .push('/')
           .catch(console.error);
       }
     } catch (error) {
-      console.log(error)
       setError('algo no salió bien, contacta con soporte')
       throw error
     }
