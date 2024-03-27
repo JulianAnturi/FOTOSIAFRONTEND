@@ -35,14 +35,22 @@ export function ImagenCard({ fetche }) {
     const [image, setImage] = useState({})
     const [fetched, setFetched] = useState(false);
     const [currentPage, setCurrentPage] = useState(1);
+    const [paginaActual, setpaginaActual] = useState(1);
     const [totalPages, setTotalPages] = useState(0);
-    
+    const [query1, setCurretQuery1] = useState(0);
+    const [query2, setCurretQuery2] = useState(0);
+    const [limit, setLimit] = useState(18);
+
+    const handlePageChange = (page) => {
+        setCurrentPage(page);
+
+    };
 
     function toCapitalCase(str) {
         return str.charAt(0).toUpperCase() + str.slice(1);
     }
     const handleClose = () => setOpen(false);
-    const handleOpen = (state, item) => { console.log(item); setImage(item); setOpen(true) };
+    const handleOpen = (state, item) => {  setImage(item); setOpen(true) };
     const style = {
         position: 'absolute',
         top: '50%',
@@ -57,40 +65,39 @@ export function ImagenCard({ fetche }) {
         minWidth: 420,
     };
 
-    
+
     useEffect(() => {
         const userFromStorage = JSON.parse(localStorage.getItem('user'));
         setUser(userFromStorage);
-        const fetchData = async (url) => {
-            const response = await axios.get(`http://127.0.0.1:8000/api/image-cards`)
-            console.log('first', response);
-            setData(response.data)
+        const fetchData = async () => {
+            const response = await axios.get(`http://127.0.0.1:8000/api/image-cards?limit=9&page=${currentPage}`);
+            setData(response.data.data);
+            setCurrentPage(response.data.current_page);
+            setTotalPages(response.data.last_page);
         }
-        fetchData();
-        
-    }, [])
-    
+        if (fetche == 0) {
+            fetchData();
+        }
+
+    }, [fetche, currentPage])
+
     useEffect(() => {
         const fetchData = async () => {
             const res = await axios.get(`http://127.0.0.1:8000/api/image-by-mision/${fetche}?page=${currentPage}`)
-            console.log('feche', res.data);
+           
             setData(res.data.data);
             setCurrentPage(res.data.current_page)
             setTotalPages(res.data.last_page)
         }
         if (fetche > 0) {
             fetchData();
-
         }
-    }, [fetche,currentPage])
+    }, [fetche, currentPage])
 
 
 
-    const handlePageChange = (page) => {
-        setCurrentPage(page);
-        
-      };
-    
+
+
 
     const handleExpandClick = () => {
         setExpanded(!expanded);
@@ -172,8 +179,11 @@ export function ImagenCard({ fetche }) {
                     )
                 })}
             </Grid>
-            {fetche > 0  && (
+            {data.length > 0  && (
                 <MyPagination  currentPage={currentPage} totalPages={totalPages} onPageChange={handlePageChange} />
+            )}
+            {data.length == 0 &&(
+                <div>No hay datos...</div> 
             )}
             <Modal
                 open={open}
