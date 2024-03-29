@@ -4,28 +4,16 @@ import Alert from '@mui/material/Alert';
 import Stack from '@mui/material/Stack';
 import CardContent from '@mui/material/CardContent';
 import InfoIcon from '@mui/icons-material/Info';
-import {
-  Box,
-  Card,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TablePagination,
-  TableRow,
-  Typography,
-  Button,
-  CardActionArea, CardActions
-} from '@mui/material';
+import { Box, Card, Table, TableBody, TableCell, TableHead, TableRow, Typography, Button, CardActionArea, CardActions } from '@mui/material';
 import Modal from '@mui/material/Modal';
 import axios from 'axios';
 import fetchServer from '../../utils/FetchServer'
 import formatStatus from '../../utils/formatStatus';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { useRouter } from 'next/router';
-import { width } from '@mui/system';
 import CancelIcon from '@mui/icons-material/Cancel';
 import MyPagination from '../pagination';
+
 
 export const Results = ({ urlFetch, tableHead, tableBody, modalKeys, modalValues, setPage, setLimit, page, limit }) => {
   const router = useRouter();
@@ -98,15 +86,10 @@ export const Results = ({ urlFetch, tableHead, tableBody, modalKeys, modalValues
 
   const handleLimitChange = async (event) => {
     setLimit(event.target.value);
-    // const res = await axios.get(`http://127.0.0.1:8000/api/misiones?page=${page}&limit=${event.target.value}`);
-    /* setData(res.data.data);
-    setCurrentPage(res.data.current_page)
-    setTotalPages(res.data.last_page) */
   };
 
   const handlePageChange = (e) => {
     setPage(e);
-
   };
 
   const RenderTableBody = () => {
@@ -118,7 +101,7 @@ export const Results = ({ urlFetch, tableHead, tableBody, modalKeys, modalValues
               return (
                 <TableCell key={item.id + column}>
                   {column === 'estadoId' || column == 'estado'
-                    ? formatStatus(item[column])                    : item[column]}
+                    ? formatStatus(item[column]): item[column]}
                 </TableCell>
               )
             })}
@@ -146,7 +129,6 @@ export const Results = ({ urlFetch, tableHead, tableBody, modalKeys, modalValues
           </TableRow>
         ))}
       </TableBody>
-          
     )
   }
 
@@ -175,15 +157,7 @@ export const Results = ({ urlFetch, tableHead, tableBody, modalKeys, modalValues
             </Table>
           </Box>
         </PerfectScrollbar>
-{/*         <TablePagination
-          component="div"
-          count={totalPages * 3} // Asumiendo que la API devuelve 3 misiones por página
-          page={page}
-          onPageChange={handlePageChange}
-          rowsPerPage={limit}
-          rowsPerPageOptions={[]} 
-          labelRowsPerPage="Filas por página"
-          />  */}
+
           <MyPagination
           currentPage={page}
           totalPages={totalPages}
@@ -191,18 +165,6 @@ export const Results = ({ urlFetch, tableHead, tableBody, modalKeys, modalValues
           setLimit = {setLimit}
           limit = {limit}
            />
-      {/*     component="div"
-          //10 of 10 total paginas 
-          count={totalPages}
-          //cambia la pagina 
-          onPageChange={handlePageChange}
-          //limite
-          onRowsPerPageChange={handleLimitChange}
-          page={page + 1}
-          // page="1"
-          rowsPerPage={limit}
-          rowsPerPageOptions={[5, 10, 25]}
-           */}
       </Card>
 
       <Modal
@@ -242,7 +204,6 @@ export const Results = ({ urlFetch, tableHead, tableBody, modalKeys, modalValues
               <Button size="small" variant='text' color="error" onClick={handleClose}>
                 <CancelIcon />
               </Button>
-
             </CardActions>
           </Card>
         </Box>
