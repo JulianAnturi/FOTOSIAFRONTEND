@@ -1,29 +1,29 @@
 import * as Yup from 'yup';
-import * as React from 'react';
+import {useEffect} from 'react';
 import { Button, Typography, TextField, RadioGroup, FormControlLabel, Radio, Checkbox } from '@mui/material';
 import { useFormik } from 'formik';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
 import { DatePicker } from '@mui/x-date-pickers';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
+import { API } from '../../config/links';
 import SendIcon from '@mui/icons-material/Send';
+import axios from 'axios';
 const radioGroupStyles = {
   display: 'flex',
   flexDirection: 'row',
   flexWrap: 'wrap',
 };
-
 const radioValues = [2, 5, 8, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75];
-
-const Page1Content = ({ formMision, setFormMision, setShowNextButton, message, showNextButton, setMessage }) => {
+const Page1Content = ({ formMision, setFormMision, setShowNextButton, message, showNextButton, setMessage, stepBack }) => {
 
   const formik = useFormik({
     initialValues: {
-      nombre: 'reconocimiento facial ',
-      descripcion: 'este modelo puede reconocer rostros ',
+      nombre: '',
+      descripcion: '',
       fechaInicial: '',
       fechaFinal: '',
       dias: '',
-      image: 0,
+      image: false,
       semanas: '2'
     },
     validationSchema: Yup.object({
@@ -35,11 +35,19 @@ const Page1Content = ({ formMision, setFormMision, setShowNextButton, message, s
       semanas: Yup.number('el campo semanas debe ser núnmerico').min(1, 'El valor mínimo es 1').required('por favor seleccione una cantidad de semanas valida')
     }),
   });
+
+  useEffect(() => {
+    if (stepBack > 0) {
+      const mision = JSON.parse(localStorage.getItem('misionItem'));
+      if (mision) {
+        formik.resetForm({ values: mision });
+      }
+    }
+  }, []);
   const handleShowNextButton = async (e) => {
     const user = JSON.parse(localStorage.getItem('user'));
-    console.log(user)
     let response = await formik.validateForm();
-    
+
     if (Object.keys(response).length === 0) {
       let nombre = formik.values.nombre;
       let descripcion = formik.values.descripcion;
@@ -51,12 +59,8 @@ const Page1Content = ({ formMision, setFormMision, setShowNextButton, message, s
       let fechaFinal = formik.values.fechaFinal
       // let userId = localStorage.getItem(user)
       await setFormMision(prevState => ({ ...prevState, 'nombre': nombre, 'descripcion': descripcion, 'image': image, 'dias': dias, 'Obligatorio': Obligatorio, 'semanas': semanas, 'fechaInicial': fechaInicial, 'fechaFinal': fechaFinal, 'userId': user.id }))
-      // console.log(formMision)
-      // setFormMision(prevState => ({ ...prevState, userId::11, estado:2, Obligatorio: null   }))
       setShowNextButton(true)
     }
-    
-    
   };
 
   return <div>
@@ -80,7 +84,6 @@ const Page1Content = ({ formMision, setFormMision, setShowNextButton, message, s
         value={formik.values.nombre}
         variant="outlined"
       />
-
 
       <TextField
         error={Boolean(formik.touched.descripcion && formik.errors.descripcion)}
