@@ -3,17 +3,25 @@ import { Button, Typography, Container, Box, Table, TableBody, TableCell, TableH
 import axios from 'axios';
 import { useEffect, useState } from 'react';
 import { object } from 'prop-types';
+import { API } from '../../config/links';
 
-export function Page3Content({ setEtiquetas, showMessage, setEtiquetasLogica, setDetallesMisiones, etiquetasSeleccionadas, setEtiquetasSeleccionadas, setShowNextButton, setMisionCreated, setError, etiquetas, showNextButton, misionCreated }) {
+export function Page3Content({ setEtiquetas, showMessage, setEtiquetasLogica, setDetallesMisiones, etiquetasSeleccionadas, setEtiquetasSeleccionadas, setShowNextButton, setMisionCreated, setError, etiquetas, showNextButton, stepBack, misionCreated }) {
 
     const [fetched, setFetched] = useState(0)
 
+    useEffect(()=>{
+        const stepBackAPI = async()=>{
+            const res = await axios.post(`${API}misiones/${stepBack}/${misionCreated.misionId}`);
+        }
+        if(stepBack > 1)
+        stepBackAPI();
+    },[]);
 
     useEffect(() => {
-        console.log(misionCreated.modeloId)
-        if(misionCreated.modeloId > 0){
+        if (misionCreated.modeloId > 0) {
             getEtiquetas(misionCreated.modeloId)
         }
+        
     }, [misionCreated]);
 
     useEffect(() => {
@@ -40,10 +48,8 @@ export function Page3Content({ setEtiquetas, showMessage, setEtiquetasLogica, se
     // trae las etiquetas disponibles del modelo selecionado
     const getEtiquetas = async (modelo) => {
         try {
-            console.log(modelo)
-                const etiquetasdata = await axios.get(`http://127.0.0.1:8000/api/etiquetas/modelo/${modelo}`);
-                console.log(etiquetasdata)
-                setEtiquetas(etiquetasdata.data);
+            const etiquetasdata = await axios.get(`http://127.0.0.1:8000/api/etiquetas/modelo/${modelo}`);
+            setEtiquetas(etiquetasdata.data);
         } catch (err) {
             console.error('error al obtener los datos', err);
         }
@@ -72,13 +78,13 @@ export function Page3Content({ setEtiquetas, showMessage, setEtiquetasLogica, se
                 // Añadir los objetos filtrados al tercer objeto
                 tercerObjeto[`etiquetas${idAFiltrar}`] = objetosFiltrados;
             }
-
             setEtiquetasLogica(tercerObjeto);
 
             return nuevasEtiquetasSeleccionadas
         });
     };
 
+    ;
     return (
         <>
             <Typography
@@ -113,6 +119,9 @@ export function Page3Content({ setEtiquetas, showMessage, setEtiquetasLogica, se
 
                 >
                 </Box>
+                {showNextButton && (
+                    <Button onClick={() => setShowNextButton(false)}>mostrar enviar </Button>
+                )}
 
                 {!showNextButton && (
 
@@ -120,10 +129,10 @@ export function Page3Content({ setEtiquetas, showMessage, setEtiquetasLogica, se
                         e.preventDefault()
                         try {
                             if (etiquetasSeleccionadas.length > 0) {
-                                console.log(misionCreated);
-                                const response = await axios.post('http://127.0.0.1:8000/api/detalle-misiones', misionCreated);
+                                const url = `${API}`
+
+                                const response = await axios.post(`${API}detalle-misiones`, misionCreated);
                                 let misionIde = response.data.detallesmisiones;
-                                console.log(response)
                                 showMessage(response.data.message)
                                 let detalleMisionesDatos = {
                                     'misionId': misionIde[0].misionId,
@@ -132,22 +141,21 @@ export function Page3Content({ setEtiquetas, showMessage, setEtiquetasLogica, se
                                 misionIde.forEach((elemento, indice) => {
                                     detalleMisionesDatos["detalleMision" + indice] = elemento.id.toString();
                                 });
-                                console.log('misionIde', misionIde);
-                                console.log('detalleMisionesDatos', detalleMisionesDatos);
                                 // setDetallesMisiones(detalleMisionesDatos)
-                                console.log('detalleMisiones ', detalleMisionesDatos);
-                                const res = await axios.get(`http://127.0.0.1:8000/api/mision-created/${misionCreated.misionId}`);
+                                const res = await axios.get(`${API}mision-created/${misionCreated.misionId}`);
+                                setEtiquetasLogica(res.data[2]);
+                                setShowNextButton(true);
+                                setDetallesMisiones(res.data[1]);
 
-                                setEtiquetasLogica(res.data[2])
-                                setDetallesMisiones(res.data[1])
-                                setShowNextButton(true)
                             } else {
-                                setError('por favor seleccione al menos una etiqueta')
-                                setTimeout(() => { setError('') }, 5000)
+                                setError('por favor seleccione al menos una etiqueta');
+                                setTimeout(() => { setError('') }, 5000);
                             }
 
+
+
                         } catch (err) {
-                            console.log(err)
+                            console.error(err)
                         }
 
                     }}
