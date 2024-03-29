@@ -9,6 +9,7 @@ import InputLabel from '@mui/material/InputLabel';
 import MenuItem from '@mui/material/MenuItem';
 import FormControl from '@mui/material/FormControl';
 import Select from '@mui/material/Select';
+import { parse } from 'date-fns';
 
 /**
  * 
@@ -20,12 +21,11 @@ import Select from '@mui/material/Select';
  * @returns 
  */
 export default function MyPagination({ currentPage, totalPages, onPageChange, limit,setLimit }) {
-  console.log('limit', limit);
+  let paginasTotal = parseInt(totalPages)
   const handlePageChange = (e, page) => {
     onPageChange(page);
   }
   const handleLimitChange = (event) => {
-    console.log(event.target.value);
     setLimit(event.target.value);
   };
   return (
@@ -38,7 +38,7 @@ export default function MyPagination({ currentPage, totalPages, onPageChange, li
   >
      <Pagination
       style={{ justifyContent: 'flex-end', backgroundColor: '' }}
-      count={totalPages}
+      count={paginasTotal}
       page={currentPage}
       onChange={handlePageChange}
       renderItem={(item) => (
