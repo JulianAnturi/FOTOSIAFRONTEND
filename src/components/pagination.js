@@ -21,7 +21,7 @@ import { parse } from 'date-fns';
  * @returns 
  */
 export default function MyPagination({ currentPage, totalPages, onPageChange, limit,setLimit }) {
-  let paginasTotal = parseInt(totalPages)
+
   const handlePageChange = (e, page) => {
     onPageChange(page);
   }
@@ -38,7 +38,7 @@ export default function MyPagination({ currentPage, totalPages, onPageChange, li
   >
      <Pagination
       style={{ justifyContent: 'flex-end', backgroundColor: '' }}
-      count={paginasTotal}
+      count={Math.floor(totalPages)}
       page={currentPage}
       onChange={handlePageChange}
       renderItem={(item) => (
@@ -46,7 +46,7 @@ export default function MyPagination({ currentPage, totalPages, onPageChange, li
           style={{ alignSelf: 'end', backgroundColor: currentPage === item.page ? '#dddd': 'white' }}
           {...item}
           icon={<ArrowBackIcon />}
-          nextIcon={<ArrowForwardIcon />}
+          nexticon={<ArrowForwardIcon />}
         />
       )}
     /> 
