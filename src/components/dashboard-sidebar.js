@@ -1,4 +1,7 @@
 import { useEffect, useState } from 'react';
+import SettingsIcon from '@mui/icons-material/Settings'; // Añade este import para el icono de configuración
+// import ChartBarIcon from '@mui/icons-material/ChartBarIcon';
+// import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedInIcon';
 import NextLink from 'next/link';
 import { useRouter } from 'next/router';
 import PropTypes from 'prop-types';
@@ -8,7 +11,7 @@ import BusinessIcon from '@mui/icons-material/Business';
 import { Selector as SelectorIcon } from '../icons/selector';
 import { Logo } from './logo';
 import { NavItem } from './nav-item';
-import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedIn';
+ import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedIn';
 import SellIcon from '@mui/icons-material/Sell';
 import ImageIcon from '@mui/icons-material/Image';
 import ModelTrainingIcon from '@mui/icons-material/ModelTraining';
@@ -23,60 +26,37 @@ const items = [
     title: 'Dashboard'
   },
   {
-    href: '/imagenes',
-    icon: (<ImageIcon fontSize="small" />),
-    title: 'Imagenes'
-  },
-  // {
-  //   href: '/customers',
-  //   icon: (<UsersIcon fontSize="small" />),
-  //   title: 'Customers'
-  // },
-  {
-    href: '/empresas',
-    icon: (<BusinessIcon fontSize="small" />),
-    title: 'Empresas'
-  },
-  {
     href: '/misiones',
     icon: (<AssignmentTurnedInIcon fontSize="small" />),
     title: 'Misiones'
   },
   {
-    href: '/etiquetas',
-    icon: (<SellIcon fontSize="small" />),
-    title: 'Etiquetas'
+    href: '/imagenes',
+    icon: (<ImageIcon fontSize="small" />),
+    title: 'Imagenes'
   },
-  //  {
-  //   href: '/products',
-  //   icon: (<ShoppingBagIcon fontSize="small" />),
-  //   title: 'Products'
-  // },
-  // {
-  //   href: '/account',
-  //   icon: (<UserIcon fontSize="small" />),
-  //   title: 'Account'
-  // },
-  // {
-  //   href: '/settings',
-  //   icon: (<CogIcon fontSize="small" />),
-  //   title: 'Settings'
-  // }, 
-  // {
-  //   href: '/login',
-  //   icon: (<LockIcon fontSize="small" />),
-  //   title: 'Login'
-  // },
-  // {
-  //   href: '/register',
-  //   icon: (<UserAddIcon fontSize="small" />),
-  //   title: 'Register'
-  // },
+
   {
-    href: '/modelos',
-    icon: (<ModelTrainingIcon fontSize="small" />),
-    title: 'Modelos'
-  }
+    icon: (<SettingsIcon fontSize="small" />),
+    title: 'Configuración',
+    children: [
+      {
+        href: '/empresas',
+        icon: (<BusinessIcon fontSize="small" />),
+        title: 'Empresas'
+      },
+      {
+        href: '/etiquetas',
+        icon: (<SellIcon fontSize="small" />),
+        title: 'Etiquetas'
+      },
+      {
+        href: '/modelos',
+        icon: (<ModelTrainingIcon fontSize="small" />),
+        title: 'Modelos'
+      }
+    ]
+  },
 ];
 
 export const DashboardSidebar = (props) => {
@@ -87,7 +67,6 @@ export const DashboardSidebar = (props) => {
 
   const { open, onClose } = props;
   const router = useRouter();
-  const hover = 'rgba(255, 255, 255, 0.04)'
   const lgUp = useMediaQuery((theme) => theme.breakpoints.up('lg'), {
     defaultMatches: true,
     noSsr: false
@@ -96,10 +75,8 @@ export const DashboardSidebar = (props) => {
   useEffect(()=>{
     const empresa = JSON.parse(localStorage.getItem('user'));
     const empresaId = empresa.empresaId;
-    console.log(empresa.empresaId);
     const fetchEmpresa = async () =>{
       const res = await axios.get(`http://127.0.0.1:8000/api/empresas/${empresaId}`);
-      console.log(res.data.nombre);
       setEmpresa(res.data.nombre);
 
     }
@@ -162,6 +139,7 @@ export const DashboardSidebar = (props) => {
                 <Typography
                   color="inherit"
                   variant="subtitle1"
+                  sx={{textTransform: 'capitalize'}}
                 >
                   {empresa}
                 </Typography>
@@ -186,10 +164,13 @@ export const DashboardSidebar = (props) => {
         <Box sx={{ flexGrow: 1 }}>
           {items.map((item) => (
             <NavItem
-              key={item.title}
-              icon={item.icon}
-              href={item.href}
-              title={item.title}
+            
+            key={item.title}
+            icon={item.icon}
+            href={item.href}
+            title={item.title}
+            children={item.children}
+            
             />
           ))}
         </Box>
@@ -206,7 +187,7 @@ export const DashboardSidebar = (props) => {
         open
         PaperProps={{
           sx: {
-            backgroundColor: 'neutral.900',
+            backgroundColor: '#000',
             color: '#FFFFFF',
             width: 280
           }
