@@ -34,7 +34,7 @@ export default function CustomizedSteppers({ activeStep, mision }) {
   //formMision tambien interactua con la pagina 2
   const [selectedProductId, setSelectedProductId] = useState(null);
   const [step, setStep] = useState(0);
-  const [etiquetas, setEtiquetas] = useState({});
+  const [etiquetas, setEtiquetas] = useState([]);
   const [showNextButton, setShowNextButton] = useState(false);
   const [misionCreated, setMisionCreated] = useState({});
   const [etiquetasSeleccionadas, setEtiquetasSeleccionadas] = useState([]);
@@ -88,7 +88,6 @@ export default function CustomizedSteppers({ activeStep, mision }) {
           ))}
         </Stepper>
         {step === 0 && <Page1Content
-          formMision={formMision}
           setFormMision={setFormMision}
           showNextButton={showNextButton}
           setShowNextButton={handleShowNextButtonChange}
@@ -136,6 +135,7 @@ export default function CustomizedSteppers({ activeStep, mision }) {
           setEtiquetasLogica={setEtiquetasLogica}
           setStepBack={setStepBack}
           stepBack={stepBack}
+          etiquetas={etiquetas}
         />}
         {error && (
           <Alert severity="error">{error}</Alert>
