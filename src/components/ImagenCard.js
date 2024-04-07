@@ -1,4 +1,3 @@
-import { styled } from '@mui/material/styles';
 import Card from '@mui/material/Card';
 import CardHeader from '@mui/material/CardHeader';
 import CardMedia from '@mui/material/CardMedia';
@@ -24,6 +23,7 @@ import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import DateRangeIcon from '@mui/icons-material/DateRange';
 import { ListItem, ListItemIcon, ListItemText } from '@mui/material';
 import MyPagination from '../components/pagination'
+import { API } from '../config/links';
 
 export function ImagenCard({ fetche }) {
 
@@ -39,7 +39,7 @@ export function ImagenCard({ fetche }) {
     const [totalPages, setTotalPages] = useState(0);
     const [query1, setCurretQuery1] = useState(0);
     const [query2, setCurretQuery2] = useState(0);
-    const [limit, setLimit] = useState(18);
+    const [limit, setLimit] = useState(9);
 
     const handlePageChange = (page) => {
         setCurrentPage(page);
@@ -50,7 +50,7 @@ export function ImagenCard({ fetche }) {
         return str.charAt(0).toUpperCase() + str.slice(1);
     }
     const handleClose = () => setOpen(false);
-    const handleOpen = (state, item) => {  setImage(item); setOpen(true) };
+    const handleOpen = (state, item) => { setImage(item); setOpen(true) };
     const style = {
         position: 'absolute',
         top: '50%',
@@ -70,7 +70,7 @@ export function ImagenCard({ fetche }) {
         const userFromStorage = JSON.parse(localStorage.getItem('user'));
         setUser(userFromStorage);
         const fetchData = async () => {
-            const response = await axios.get(`http://127.0.0.1:8000/api/image-cards?limit=9&page=${currentPage}`);
+            const response = await axios.get(`${API}image-cards?limit=${limit}&page=${currentPage}`);
             setData(response.data.data);
             setCurrentPage(response.data.current_page);
             setTotalPages(response.data.last_page);
@@ -83,8 +83,8 @@ export function ImagenCard({ fetche }) {
 
     useEffect(() => {
         const fetchData = async () => {
-            const res = await axios.get(`http://127.0.0.1:8000/api/image-by-mision/${fetche}?page=${currentPage}`)
-           
+            const res = await axios.get(`${API}image-by-mision/${fetche}?page=${currentPage}`)
+
             setData(res.data.data);
             setCurrentPage(res.data.current_page)
             setTotalPages(res.data.last_page)
@@ -94,16 +94,11 @@ export function ImagenCard({ fetche }) {
         }
     }, [fetche, currentPage])
 
-
-
-
-
-
     const handleExpandClick = () => {
         setExpanded(!expanded);
     };
     const favorite = async (imageId) => {
-        let response = await axios.post('http://127.0.0.1:8000/api/favorites', { 'userId': user.id, 'imageId': imageId });
+        let response = await axios.post(`${API}favorites`, { 'userId': user.id, 'imageId': imageId });
         setFaved((count) => count + 1);
     }
     function handleFavoriteClick(imageId) {
@@ -129,7 +124,7 @@ export function ImagenCard({ fetche }) {
                     }
                     return (
                         <Grid item xs={12} sm={6} md={4} key={item.id} >
-                            <Card sx={{ maxWidth: 345 }} >
+                            <Card sx={{ maxWidth: 345, textTransform: 'capitalize'}} >
                                 <CardHeader
                                     avatar={
                                         <Avatar sx={{ ...color }} aria-label="recipe">
