@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Button, Typography, Container, Box, Table, TableBody, TextField, TableCell, TableHead, TableRow } from '@mui/material';
+import { Button, Typography, Container, Box, Table, TableBody, TextField, TableCell, TableHead, TableRow, Grid } from '@mui/material';
 import axios from 'axios';
 import { useEffect, useState } from 'react';
 import { API } from '../../config/links';
@@ -8,7 +8,7 @@ import Checkbox from '@mui/material/Checkbox';
 // import { Filtro } from '../Filtro';
 import Axios from '../../config/axios';
 
-export function Page3Content({ setEtiquetas, eitquetas, showMessage, setEtiquetasLogica, setDetallesMisiones, etiquetasSeleccionadas, setEtiquetasSeleccionadas, setShowNextButton, setMisionCreated, setError, etiquetas, showNextButton, stepBack, misionCreated }) {
+export function Page3Content({ setEtiquetas, showMessage, setEtiquetasLogica, setDetallesMisiones, etiquetasSeleccionadas, setEtiquetasSeleccionadas, setShowNextButton, setMisionCreated, setError, etiquetas, showNextButton, stepBack, misionCreated }) {
 
     const [fetched, setFetched] = useState(0)
     const [url, setUrl] = useState('');
@@ -57,8 +57,8 @@ export function Page3Content({ setEtiquetas, eitquetas, showMessage, setEtiqueta
     };
 
     const etiquetasFiltradas = etiquetas.filter((etiqueta) =>
-    etiqueta.nombre.toLowerCase().includes(filtro.toLowerCase())
-  );
+        etiqueta.nombre.toLowerCase().includes(filtro.toLowerCase())
+    );
 
 
 
@@ -124,32 +124,26 @@ export function Page3Content({ setEtiquetas, eitquetas, showMessage, setEtiqueta
                         <Filtro url={"etiquetas/modelo/" + misionCreated.modeloId} data="nombre" fetche={fetched} SetFetche={setFetched} label="Selecciona una Etiqueta" />
                     } */}
                     {etiquetasFiltradas && etiquetasFiltradas.length > 0 && (
-                        etiquetasFiltradas.map((item) => (
-                            <div key={item.id}>
-                                {/*                               <input
-                                    type="checkbox"
-                                    checked={etiquetasSeleccionadas.includes(item.id)}
-                                    onChange={handleCheckboxChange}
-                                    name={`etiqueta${item.id}`}
-                                    value={item.id}
-                                {item.nombre}
-                                /> */}
-
-                                {<FormControlLabel sx={{ textTransform: 'capitalize' }}
-                                    control={
-                                        <Checkbox
-                                            checked={etiquetasSeleccionadas.includes(item.id)}
-                                            onChange={handleCheckboxChange}
-                                            name={`etiqueta${item.id}`}
-                                            value={item.id}
-                                        />
-                                    }
-                                    label={item.nombre}
-                                />}
-
-                            </div>
-                        ))
+                        <Grid container spacing={2}>
+                            {etiquetasFiltradas.map((item) => (
+                                <Grid item xs={12} sm={6} md={4} key={item.id}>
+                                    <FormControlLabel
+                                        sx={{ textTransform: 'capitalize' }}
+                                        control={
+                                            <Checkbox
+                                                checked={etiquetasSeleccionadas.includes(item.id)}
+                                                onChange={handleCheckboxChange}
+                                                name={`etiqueta${item.id}`}
+                                                value={item.id}
+                                            />
+                                        }
+                                        label={item.nombre}
+                                    />
+                                </Grid>
+                            ))}
+                        </Grid>
                     )}
+
                 </Box>
                 <Box
                     sx={{
@@ -160,9 +154,9 @@ export function Page3Content({ setEtiquetas, eitquetas, showMessage, setEtiqueta
 
                 >
                 </Box>
-                {showNextButton && (
+{/*                 {showNextButton && (
                     <Button onClick={() => setShowNextButton(false)}>mostrar enviar </Button>
-                )}
+                )} */}
 
                 {!showNextButton && (
 
@@ -174,6 +168,7 @@ export function Page3Content({ setEtiquetas, eitquetas, showMessage, setEtiqueta
 
                                 const response = await axios.post(`${API}detalle-misiones`, misionCreated);
                                 let misionIde = response.data.detallesmisiones;
+                                console.log(response);
                                 showMessage(response.data.message)
                                 let detalleMisionesDatos = {
                                     'misionId': misionIde[0].misionId,
@@ -184,10 +179,10 @@ export function Page3Content({ setEtiquetas, eitquetas, showMessage, setEtiqueta
                                 });
                                 // setDetallesMisiones(detalleMisionesDatos)
                                 const res = await axios.get(`${API}mision-created/${misionCreated.misionId}`);
+                                console.log(res);
                                 setEtiquetasLogica(res.data[2]);
                                 setShowNextButton(true);
                                 setDetallesMisiones(res.data[1]);
-
                             } else {
                                 setError('por favor seleccione al menos una etiqueta');
                                 setTimeout(() => { setError('') }, 5000);

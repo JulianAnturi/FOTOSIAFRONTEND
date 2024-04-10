@@ -4,6 +4,8 @@ import { useFormik } from 'formik';
 import axios from 'axios';
 import SendIcon from '@mui/icons-material/Send';
 import Router from 'next/router';
+import Axios from '../../config/axios';
+import Alerta from '../alert';
 
 
 //funcion combine Objects before to send 
@@ -33,6 +35,21 @@ const formatObjectToSend = (initialValues, mergedObj) => {
 
 // Fuera del componente, declara un componente o función que reciba formik y item como props
 const EtiquetaRow = ({ formik, item, index }) => {
+    // Estado para controlar la visibilidad del campo Cantidad
+    const [mostrarCantidad, setMostrarCantidad] = useState(true);
+
+    // Manejador del cambio en el campo Lógica
+    const handleLogicaChange = (event) => {
+        const { name, value } = event.target;
+        formik.handleChange(event);
+
+        // Actualiza la visibilidad basado en el valor seleccionado
+        if (value > 5) {
+            setMostrarCantidad(false);
+        } else {
+            setMostrarCantidad(true);
+        }
+    };
 
     return (
         <>
@@ -47,7 +64,7 @@ const EtiquetaRow = ({ formik, item, index }) => {
                         required
                         select
                         SelectProps={{ native: true }}
-                        onChange={formik.handleChange}
+                        onChange={handleLogicaChange} // Usa el manejador personalizado
                         value={formik.values[`logica${index}`]}
                         variant="outlined"
                     >
@@ -59,31 +76,33 @@ const EtiquetaRow = ({ formik, item, index }) => {
                         <option value="6">Verdadero</option>
                         <option value="7">Falso</option>
                         <option value="8">Esquemas</option>
-                        <option value="9">Contar entrepaños</option>
                     </TextField>
                 </TableCell>
-                <TableCell>
-                    <TextField
-                        fullWidth
-                        label="Cantidad"
-                        name={`cantidad${index}`}
-                        type="number"
-                        onChange={formik.handleChange}
-                        value={formik.values[`cantidad${index}`]}
-                        variant="outlined"
-                    />
-                </TableCell>
+
+                {mostrarCantidad && (
+                    <TableCell>
+                        <TextField
+                            fullWidth
+                            label="Cantidad"
+                            name={`cantidad${index}`}
+                            type="number"
+                            onChange={formik.handleChange}
+                            value={formik.values[`cantidad${index}`]}
+                            variant="outlined"
+                        />
+                    </TableCell>
+                )}
 
             </TableRow>
         </>
-    )
+    );
 };
 
 // Dentro de tu componente principal
 
 
 
-export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage }) {
+export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage, misionCreated }) {
     const [datos, setDatos] = useState(0)
     const [cumplimiento, setCumplimiento] = useState('');
     const [incumplimiento, setIncumplimiento] = useState('');
@@ -116,16 +135,15 @@ export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage })
                             <Table>
 
                                 <TableHead>
-                                    <TableRow >
-                                        <TableCell sx={{ color: 'white', backgroundColor: '#ffffff' }}>Etiquetas</TableCell>
-                                        <TableCell sx={{ color: 'white', backgroundColor: '#ffffff' }}>Lógica</TableCell>
-                                        <TableCell sx={{ color: 'white', backgroundColor: '#ffffff' }}>Cantidad</TableCell>
+                                    <TableRow sx={{ textTransform: 'capitalize' }} >
+                                        <TableCell sx={{ color: 'white', backgroundColor: '#ffffff' }}> <Typography variant='body2' sx={{ textTransform: 'capitalize' }} >Etiquetas</Typography></TableCell>
+                                        <TableCell sx={{ color: 'white', backgroundColor: '#ffffff' }}> <Typography variant='body2' sx={{ textTransform: 'capitalize' }} >Lógica</Typography></TableCell>
+                                        <TableCell sx={{ color: 'white', backgroundColor: '#ffffff' }}> <Typography variant='body2' sx={{ textTransform: 'capitalize' }} >Cantidad</Typography></TableCell>
                                     </TableRow>
                                 </TableHead>
 
                                 <TableBody>
                                     {etiquetasLogica.map((item, index) => (
-
                                         <EtiquetaRow key={index} formik={formik} item={item} index={index} contador={() => setDatos(prev => prev + 1)} />
                                     ))}
                                 </TableBody>
@@ -194,9 +212,12 @@ export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage })
                                 setIncumplimiento('');
                                 setError(false);
                                 try {
-                                    const response = await axios.post('http://127.0.0.1:8000/api/detalle-misiones-log', ObjectFormated);
-                                    // showMessage(response.data.mensaje)
+                                    ObjectFormated.misionId = misionCreated.misionId;
+                                    const response = await Axios.post('detalle-misiones-log',ObjectFormated);
+
+                                    showMessage(response.data.mensaje)
                                     if (response.data.mensaje) {
+
                                         Router.push('/misiones');
                                     }
 
@@ -208,7 +229,7 @@ export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage })
                             variant='contained'
                             color='success'>
                             <SendIcon />
-                            enviar
+                            Terminar
                         </Button>
                     </form >
                 </Container >

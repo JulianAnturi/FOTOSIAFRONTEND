@@ -74,6 +74,7 @@ function Page2Content({ selectedProductId, setSelectedProductId, formMision, set
                     minWidth: 340,
                     cursor: 'pointer',
                     border: selectedProductId === product.id ? '2px solid #460BAD' : 'none',
+                    
                   }} />
               </Grid>
             ))}
@@ -83,7 +84,8 @@ function Page2Content({ selectedProductId, setSelectedProductId, formMision, set
           sx={{
             display: 'flex',
             justifyContent: 'center',
-            pt: 3
+            pt: 3,
+            textTransform: 'capitalize'
           }}
         >
         </Box>
@@ -107,7 +109,7 @@ function Page2Content({ selectedProductId, setSelectedProductId, formMision, set
               } else {
                 try {
                   const response = await axios.post(url, form);
-                  await setMisionCreated(response.data.data)
+                  setMisionCreated(response.data.data)
                     ok('creada');
                   setShowNextButton(true)
                 } catch (err) {
