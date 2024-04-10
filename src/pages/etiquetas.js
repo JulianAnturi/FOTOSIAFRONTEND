@@ -4,7 +4,7 @@ import { Box, Container } from '@mui/material';
 
 import { Toolbar } from '../components/Toolbar';
 import { DashboardLayout } from '../components/dashboard-layout';
-import { Results } from '../components/mision/results';
+import { Results } from '../components/mision/Results';
 import { useState } from 'react';
 
 
@@ -39,8 +39,7 @@ const Page = () => {
           urlButton="/etiquetas-create" />
         <Box sx={{ mt: 3 }}>
           <Results
-            title='Empresa'
-            urlFetch="http://127.0.0.1:8000/api/etiquetas"
+            endpoint='etiquetas'
             tableHead={tableHead}
             modalKeys={modalKeys}
             tableBody={tableBody}

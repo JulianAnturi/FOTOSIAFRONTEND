@@ -4,7 +4,7 @@ import { Box, Container } from '@mui/material';
 
 import { Toolbar } from '../components/Toolbar';
 import { DashboardLayout } from '../components/dashboard-layout';
-import { Results } from '../components/mision/results';
+import { Results } from '../components/mision/Results';
 import { useState } from 'react';
 
 
@@ -13,13 +13,10 @@ const tableBody = ["nombre", "descripcion"]
 const modalKeys = ["Nombre", "descripcion",]
 const modalValues = ["nombre", "descripcion",]
 
-// console.log(tableBody)
-
 const Page = () => {
   const [data, setData] = useState({});
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(5);
-  const urlFetch = `http://127.0.0.1:8000/api/modelos`;
   return (
 
     <>
@@ -42,8 +39,7 @@ const Page = () => {
             urlButton="/modelos-create" />
           <Box sx={{ mt: 3 }}>
             <Results
-              title='Empresa'
-              urlFetch={urlFetch}
+              endpoint='modelos'
               tableHead={tableHead}
               modalKeys={modalKeys}
               tableBody={tableBody}

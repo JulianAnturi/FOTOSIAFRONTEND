@@ -7,6 +7,7 @@ import { Box, Button, Card, Container, Grid, Link, Modal, Table, TextField, Typo
 import { useEffect, useRef, useState } from 'react';
 import axios from 'axios';
 import moment from 'moment/moment';
+import { API } from '../config/links';
 
 
 const detalles = (props) => {
@@ -31,7 +32,7 @@ const detalles = (props) => {
 
   const getImage = async () => {
     try {
-      const response = await axios.get(`http://127.0.0.1:8000/api/imagenes-detalles/${id_im}`)
+      const response = await axios.get(`${API}imagenes-detalles/${id_im}`)
       const data = await response.data
 
       setImage(data);
@@ -82,7 +83,7 @@ const detalles = (props) => {
 
   const getCoordinates = async () => {
     try {
-      const response = await axios.get(`http://127.0.0.1:8000/api/coordenadas/${id_im}`)
+      const response = await axios.get(`${API}coordenadas/${id_im}`)
       let data = await response.data
       console.log(data);
       const newlist = data.filter(

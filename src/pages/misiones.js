@@ -1,10 +1,8 @@
 import Head from 'next/head';
 import { Box, Container } from '@mui/material';
-// import { CustomerListResults } from '../components/customer/customer-list-results';
-import { MisionesListResults } from '../components/mision/mision-list-results';
 import { Toolbar } from '../components/Toolbar';
 import { DashboardLayout } from '../components/dashboard-layout';
-import { Results } from '../components/mision/results';
+import { Results } from '../components/mision/Results';
 import { useState } from 'react';
 
 
@@ -14,10 +12,8 @@ const modalKeys = ["Nombre", "Descripcion", "fecha inicial", "fecha final", "Sem
 const modalValues = ["nombre", "descripcion", "fechaInicial", "fechaFinal", "semanas", "estado"]
 
 const Page = () => {
-  const [data, setData] = useState({});
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(5);
-  const urlFetch = `http://127.0.0.1:8000/api/misiones`;
   return (
 
     <>
@@ -40,16 +36,15 @@ const Page = () => {
             urlButton="/misiones-create" />
           <Box sx={{ mt: 3 }}>
             <Results
-                title='misiones'
-                urlFetch={urlFetch}
-                tableHead={tableHead}
-                modalKeys={modalKeys}
-                tableBody={tableBody}
-                modalValues={modalValues}
-                setPage={setPage}
-                page={page}
-                limit={limit}
-                setLimit={setLimit}
+              endpoint='misiones'
+              tableHead={tableHead}
+              tableBody={tableBody}
+              modalKeys={modalKeys}
+              modalValues={modalValues}
+              setPage={setPage}
+              page={page}
+              limit={limit}
+              setLimit={setLimit}
             />
           </Box>
         </Container>
