@@ -4,6 +4,7 @@ import SettingsIcon from '@mui/icons-material/Settings';
 import GroupAddIcon from '@mui/icons-material/GroupAdd';
 import VideoLabelIcon from '@mui/icons-material/VideoLabel';
 import StepConnector, { stepConnectorClasses } from '@mui/material/StepConnector';
+import FunctionsIcon from '@mui/icons-material/Functions';
 import PropTypes from 'prop-types';
 
 export function QontoStepIcon(props) {
@@ -109,6 +110,7 @@ export function ColorlibStepIcon(props) {
         1: <SettingsIcon />,
         2: <GroupAddIcon />,
         3: <VideoLabelIcon />,
+        4: <FunctionsIcon/>
     };
 
     return (

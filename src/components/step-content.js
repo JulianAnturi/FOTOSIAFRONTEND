@@ -74,6 +74,7 @@ export default function CustomizedSteppers({ activeStep, mision }) {
       if(stepBack == 0)
       setStep(step)
     }
+
   }, [stepBack])
 
 
@@ -136,6 +137,7 @@ export default function CustomizedSteppers({ activeStep, mision }) {
           setStepBack={setStepBack}
           stepBack={stepBack}
           etiquetas={etiquetas}
+          misionCreated={misionCreated}
         />}
         {error && (
           <Alert severity="error">{error}</Alert>

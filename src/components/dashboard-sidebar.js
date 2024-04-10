@@ -8,51 +8,59 @@ import PropTypes from 'prop-types';
 import { Box, Button, Divider, Drawer, TextField, Typography, useMediaQuery } from '@mui/material';
 import { ChartBar as ChartBarIcon } from '../icons/chart-bar';
 import BusinessIcon from '@mui/icons-material/Business';
-import { Selector as SelectorIcon } from '../icons/selector';
 import { Logo } from './logo';
 import { NavItem } from './nav-item';
- import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedIn';
+import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedIn';
 import SellIcon from '@mui/icons-material/Sell';
 import ImageIcon from '@mui/icons-material/Image';
 import ModelTrainingIcon from '@mui/icons-material/ModelTraining';
-import {theme} from '../theme/index'
-import axios from 'axios';
+import { theme } from '../theme/index'
+import Axios from '../config/axios';
+import Joyride, { STATUS } from 'react-joyride'
+import Alerta from './alert';
 
 
 const items = [
   {
     href: '/',
     icon: (<ChartBarIcon fontSize="small" />),
-    title: 'Dashboard'
+    title: 'Dashboard',
+    id: 'dashboard'
   },
   {
     href: '/misiones',
     icon: (<AssignmentTurnedInIcon fontSize="small" />),
-    title: 'Misiones'
+    title: 'Misiones',
+    id: 'misiones',
   },
   {
     href: '/imagenes',
     icon: (<ImageIcon fontSize="small" />),
-    title: 'Imagenes'
+    title: 'Imagenes',
+    id: 'imagenes',
   },
 
   {
     icon: (<SettingsIcon fontSize="small" />),
     title: 'Configuración',
+    id: 'configuracion',
     children: [
       {
         href: '/empresas',
         icon: (<BusinessIcon fontSize="small" />),
+        id: 'empresas',
         title: 'Empresas'
       },
       {
         href: '/etiquetas',
         icon: (<SellIcon fontSize="small" />),
+        id: 'etiquetas',
         title: 'Etiquetas'
       },
       {
         href: '/modelos',
         icon: (<ModelTrainingIcon fontSize="small" />),
+        id: 'modelos',
         title: 'Modelos'
       }
     ]
@@ -60,6 +68,60 @@ const items = [
 ];
 
 export const DashboardSidebar = (props) => {
+  const [{ run, steps }, setState] = useState({
+    run: true,
+    steps: [
+      {
+        content:<div> <h2>Bienvenido a FotosAI!</h2><p>En esta aplicación trabajamos para reconocer los productos de tu empresa  </p> </div>,
+        locale: { skip: <strong>Saltar</strong> },
+        placement: 'center',
+        target: 'body'
+      },
+      {
+        content: <div><h2>Dashboard</h2><p>Aquí podrás encontrar todas las estadísticas que tu empresa lleva a cabo. </p> </div>,
+        locale: { skip: <strong>Saltar</strong> },
+        placement: 'right',
+        target: '#dashboard'
+      },
+      {
+        content:  <div><h2>Misiones</h2><p>Aquí podrás encontrar las todas las misiones y crearlas. </p> </div>,
+        locale: { skip: <strong>Saltar</strong> },
+        placement: 'right',
+        target: '#misiones'
+      },
+      {
+        content: <div><h2>Imagenes</h2><p>Aquí podrás encontrar el estatus de tus imagenes, el veredicto y la misión a la que pertenece. </p> </div>,
+        locale: { skip: <strong>Saltar</strong> },
+        placement: 'right',
+        target: '#imagenes'
+      },
+      {
+        content: <div><h2>Configuración</h2><p>Estas son las configuraciones administrativas</p> </div>,
+        locale: { skip: <strong>Saltar</strong> },
+        placement: 'right',
+        target: '#configuracion'
+      },
+/*       {
+        content: <div><h2>empresas</h2><p>Aquí podrás encontrar todas las empresas</p> </div>,
+        locale: { skip: <strong>Saltar</strong> },
+        placement: 'right',
+        target: '#empresas'
+      },
+      {
+        content: <div><h2>etiquetas</h2><p>Aquí podrás encontrar todas las etiquetas </p> </div>,
+        locale: { skip: <strong>Saltar</strong> },
+        placement: 'right',
+        target: '#etiquetas'
+      },
+      {
+        content: <div><h2>modelos</h2><p>Aquí podrás encontrar todas los modelos </p> </div>,
+        locale: { skip: <strong>Saltar</strong> },
+        placement: 'right',
+        target: '#modelos'
+      },
+ */
+    ],
+  });
   const [empresa, setEmpresa] = useState();
   const colors = theme.palette;
   const primary = colors.primary.main;
@@ -72,16 +134,17 @@ export const DashboardSidebar = (props) => {
     noSsr: false
   });
 
-  useEffect(()=>{
+  useEffect(() => {
     const empresa = JSON.parse(localStorage.getItem('user'));
     const empresaId = empresa.empresaId;
-    const fetchEmpresa = async () =>{
-      const res = await axios.get(`http://127.0.0.1:8000/api/empresas/${empresaId}`);
+    const fetchEmpresa = async () => {
+      const res = await Axios.get('empresas/' + empresaId);
       setEmpresa(res.data.nombre);
 
     }
     fetchEmpresa();
-  },[]);
+    window.onload = () => { const dashboard = document.getElementById('dashboard'); console.log(dashboard); }
+  }, []);
   useEffect(
     () => {
       if (!router.isReady) {
@@ -107,6 +170,23 @@ export const DashboardSidebar = (props) => {
         }}
       >
         <div>
+          <Joyride
+            styles={{
+              options: {
+                zIndex: 10000, // Asegúrate de que este valor es más alto que cualquier otro z-index en tu app
+              },
+              buttonClose: {backgroundColor: '#000'}
+            }}
+            continuous
+            callback={(data) => {console.log(data); }}
+            run={run}
+            steps={steps}
+            hideCloseButton
+            scrollToFirstStep
+            showSkipButton
+            showProgress
+            locale={{ next: 'Siguiente', back: 'Atras', close: 'Cerrar', last: 'cerrar'}}
+          ></Joyride>
           <Box sx={{ p: 3, position: 'relative' }}>
             <NextLink
               href="/"
@@ -139,11 +219,11 @@ export const DashboardSidebar = (props) => {
                 <Typography
                   color="inherit"
                   variant="subtitle1"
-                  sx={{textTransform: 'capitalize'}}
+                  sx={{ textTransform: 'capitalize' }}
                 >
                   {empresa}
                 </Typography>
-{/* 
+                {/* 
                 <Typography
                   color="neutral.400"
                   variant="body2"
@@ -163,15 +243,14 @@ export const DashboardSidebar = (props) => {
         />
         <Box sx={{ flexGrow: 1 }}>
           {items.map((item) => (
-            <NavItem
-            
-            key={item.title}
-            icon={item.icon}
-            href={item.href}
-            title={item.title}
-            children={item.children}
-            
-            />
+            <div key={item.id} id={item.id}>
+              <NavItem
+                icon={item.icon}
+                href={item.href}
+                title={item.title}
+                children={item.children}
+              />
+            </div>
           ))}
         </Box>
         <Divider sx={{ borderColor: '#2D3748' }} />

@@ -84,35 +84,35 @@ export const NavItem = ({ href, icon, title, children }) => {
   if (children) {
     return (
       <div>
-         <Button
-        id="config-button"
-        sx={buttonStyle}
-        aria-controls={open ? 'config-menu' : undefined}
-        aria-haspopup="true"
-        aria-expanded={open ? 'true' : undefined}
-        onClick={handleClick}
-        startIcon={icon}
-        endIcon={<ExpandMoreIcon />}
-      >
-        {title}
-      </Button>
-   
-        <Menu 
+        <Button
+          id="config-button"
+          sx={buttonStyle}
+          aria-controls={open ? 'config-menu' : undefined}
+          aria-haspopup="true"
+          aria-expanded={open ? 'true' : undefined}
+          onClick={handleClick}
+          startIcon={icon}
+          endIcon={<ExpandMoreIcon />}
+        >
+          {title}
+        </Button>
+
+        <Menu
           id="config-menu"
           anchorEl={anchorEL}
           open={open}
-          
+
           onClose={handleClose}
           MenuListProps={{
             'aria-labelledby': 'config-button',
           }}
 
-          PaperProps={{sx:{buttonStyle, backgroundColor: '#0033A1'}}}
+          PaperProps={{ sx: { buttonStyle, backgroundColor: '#0033A1' } }}
         >
           {children.map((child) => {
 
             return (
-              <ListItem disableGutters  key={icon} sx={{ width: '100wv'}}>
+              <ListItem disableGutters key={icon} sx={{ width: '100wv' }}>
                 <ConfigMenuButton key={child.href} href={child.href} title={child.title} icon={child.icon}  ></ConfigMenuButton>
               </ListItem>
             )
@@ -125,50 +125,18 @@ export const NavItem = ({ href, icon, title, children }) => {
     )
   }
 
-
   return (
     <ListItem
       disableGutters
       sx={listStyles}
     >
       {href ? (
-          <NextLink href={href} passHref legacyBehavior sx={listStyles}>
-            <ConfigMenuButton key={icon} href={href} title={title} icon={icon} sx={listStyles} ></ConfigMenuButton>
-          </NextLink>
-
-        // <ConfigMenuButton href={href} icon={icon}  title={title}/>
-        // {/* <NextLink href={href} passHref legacyBehavior>
-        //   <Button
-        //     component="a"
-        //     startIcon={icon}
-        //     disableRipple
-        //     sx={{
-        //       backgroundColor: active && 'rgba(255,255,255, 0.08)',
-        //       borderRadius: 1,
-        //       color: active ? 'secondary.main' : 'neutral.300',
-        //       fontWeight: active && 'fontWeightBold',
-        //       justifyContent: 'flex-start',
-        //       px: 3,
-        //       textAlign: 'left',
-        //       textTransform: 'none',
-        //       width: '100%',
-        //       '& .MuiButton-startIcon': {
-        //         color: active ? 'secondary.main' : 'neutral.400'
-        //       },
-        //       '&:hover': {
-        //         backgroundColor: 'rgba(255,255,255, 0.08)'
-        //       }
-        //     }}
-        //   >
-        //     <Box sx={{ flexGrow: 1 }}>
-        //       {title}
-        //     </Box>
-        //   </Button>
-        // </NextLink> */}
+        <NextLink href={href} passHref legacyBehavior sx={listStyles}>
+          <ConfigMenuButton key={icon} href={href} title={title} icon={icon} sx={listStyles} ></ConfigMenuButton>
+        </NextLink>
       ) : (
-        // Renderizamos solo el Button si href no existe
         <Button
-        key={icon}
+          key={icon}
           startIcon={icon}
           disableRipple
           sx={{
