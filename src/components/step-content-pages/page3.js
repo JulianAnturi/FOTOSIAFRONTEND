@@ -154,28 +154,24 @@ export function Page3Content({ setEtiquetas, showMessage, setEtiquetasLogica, se
 
                 >
                 </Box>
-{/*                 {showNextButton && (
-                    <Button onClick={() => setShowNextButton(false)}>mostrar enviar </Button>
-                )} */}
+
 
                 {!showNextButton && (
 
                     <Button onClick={async (e) => {
-                        console.log('clicked');
                         e.preventDefault()
                         try {
                             if (etiquetasSeleccionadas.length > 0) {
 
                                 const response = await axios.post(`${API}detalle-misiones`, misionCreated);
                                 let misionIde = response.data.detallesmisiones;
-                                console.log(response);
                                 showMessage(response.data.message)
                                 let detalleMisionesDatos = {
                                     'misionId': misionIde[0].misionId,
                                 }
 
                                 misionIde.forEach((elemento, indice) => {
-                                    detalleMisionesDatos["detalleMision" + indice] = elemento.id.toString();
+                                     detalleMisionesDatos["detalleMision" + indice] = elemento.id;
                                 });
                                 // setDetallesMisiones(detalleMisionesDatos)
                                 const res = await axios.get(`${API}mision-created/${misionCreated.misionId}`);
