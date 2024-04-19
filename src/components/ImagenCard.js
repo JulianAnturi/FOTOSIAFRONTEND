@@ -133,8 +133,8 @@ export function ImagenCard({ fetche }) {
                                         </Avatar>
                                     }
                                     action={
-                                        <IconButton aria-label="settings">
-                                            <InfoIcon onClick={() => handleOpen(true, item)} />
+                                        <IconButton aria-label="settings" onClick={() => handleOpen(true, item)}>
+                                            <InfoIcon  />
                                         </IconButton>
                                     }
                                     title={item.nombre}

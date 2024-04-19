@@ -19,7 +19,7 @@ import Axios from '../config/axios';
 import Joyride, { STATUS } from 'react-joyride'
 import Alerta from './alert';
 
-
+console.log('variables cargadas', process.env);
 const items = [
   {
     href: '/',
