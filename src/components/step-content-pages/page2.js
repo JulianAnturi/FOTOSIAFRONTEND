@@ -101,9 +101,7 @@ function Page2Content({ selectedProductId, setSelectedProductId, formMision, set
               if (stepBack > 0) {
                 
                 const res = await  axios.post(`${url}/${stepBack}/${misionCreated.misionId}`, form);
-                const created = res.data.data
-                const misionCreada = {'misionId': created.id,'modeloId': created.modeloId}
-                setMisionCreated(misionCreada);
+
                   ok('actualizada');
                   // setStepBack(0); 
               } else {
