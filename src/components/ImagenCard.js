@@ -24,6 +24,7 @@ import DateRangeIcon from '@mui/icons-material/DateRange';
 import { ListItem, ListItemIcon, ListItemText } from '@mui/material';
 import MyPagination from '../components/pagination'
 import { API } from '../config/links';
+import FeedIcon from '@mui/icons-material/Feed';
 
 export function ImagenCard({ fetche }) {
 
@@ -124,7 +125,7 @@ export function ImagenCard({ fetche }) {
                     }
                     return (
                         <Grid item xs={12} sm={6} md={4} key={item.id} >
-                            <Card sx={{ maxWidth: 345, textTransform: 'capitalize'}} >
+                            <Card sx={{ maxWidth: 345, textTransform: 'capitalize' }} >
                                 <CardHeader
                                     avatar={
                                         <Avatar sx={{ ...color }} aria-label="recipe">
@@ -167,6 +168,12 @@ export function ImagenCard({ fetche }) {
                                             <FavoriteIcon />
                                         )}
                                     </IconButton>
+                                    <Button
+                                        size="small"
+                                        variant="text"
+                                        color="primary"
+                                        onClick={() => handleVerMasClick(item.id)}><FeedIcon />
+                                    </Button>
 
                                 </CardActions>
                             </Card>
@@ -174,11 +181,11 @@ export function ImagenCard({ fetche }) {
                     )
                 })}
             </Grid>
-            {data.length > 0  && (
-                <MyPagination  currentPage={currentPage} totalPages={totalPages} onPageChange={handlePageChange} />
+            {data.length > 0 && (
+                <MyPagination currentPage={currentPage} totalPages={totalPages} onPageChange={handlePageChange} />
             )}
-            {data.length == 0 &&(
-                <div>No hay datos...</div> 
+            {data.length == 0 && (
+                <div>No hay datos...</div>
             )}
             <Modal
                 open={open}

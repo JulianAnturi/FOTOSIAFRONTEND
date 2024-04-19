@@ -1,7 +1,7 @@
 import Head from 'next/head';
 import { Box, Card, Container } from '@mui/material';
 import { DashboardLayout } from '../components/dashboard-layout';
-import { ImagenCard } from '../components/imagenCard';
+import { ImagenCard } from '../components/ImagenCard';
 import { Filtro } from '../components/Filtro';
 import { useState } from 'react';
 

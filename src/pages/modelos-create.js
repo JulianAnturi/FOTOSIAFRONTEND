@@ -21,6 +21,7 @@ import React, { useEffect, useState } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { Router } from 'next/router';
+import { API } from '../config/links';
 
 const Page = () => {
 
@@ -41,7 +42,7 @@ const Page = () => {
     try {
 
       e.preventDefault();
-      const response = await fetch('http://127.0.0.1:8000/api/modelos', {
+      const response = await fetch(`${API}modelos`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

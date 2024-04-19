@@ -2,7 +2,7 @@ import { useState, axios, useEffect } from 'react';
 import PerfectScrollbar from 'react-perfect-scrollbar';
 import PropTypes from 'prop-types';
 import { format } from 'date-fns';
-
+import { API } from '../../config/links';
 import {
   Avatar,
   Box,
@@ -27,7 +27,7 @@ export const MisionesListResults = ({ ...rest }) => {
 
   useEffect(() => {
     async function fetchData() {
-      const response = await fetch('http://127.0.0.1:8000/api/misiones');
+      const response = await fetch(`${API}misiones`);
       const data = await response.json();
 
       setMision(data);

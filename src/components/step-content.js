@@ -12,6 +12,7 @@ import { Page3Content } from '../components/step-content-pages/page3'
 import { Page4Content } from './step-content-pages/page4';
 import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import { ColorlibConnector, ColorlibStepIcon } from '../components/step-content-pages/stylesContet'
+import { API } from '../config/links';
 
 const steps = ['Mision', 'Modelo', 'Etiquetas', 'Lógica'];
 export default function CustomizedSteppers({ activeStep, mision }) {
@@ -64,7 +65,7 @@ export default function CustomizedSteppers({ activeStep, mision }) {
     let step = parseInt(activeStep);
     if (step > 0) {
       const continueMision = async (misionId) => {
-        const res = await axios.get(`http://127.0.0.1:8000/api/mision-created/${misionId}`);      
+        const res = await axios.get(`${API}mision-created/${misionId}`);      
         setMisionCreated(res.data[0].misionCreated);
         setEtiquetasLogica(res.data[2]);
         setDetallesMisiones(res.data[1]);

@@ -7,9 +7,9 @@ import { useState } from 'react';
 
 
 const tableHead = ["Nit", "Nombre", "Web", "Estado", "Acciones"]
-const tableBody = ["Nit", "nombre", "web", "estadoId"]
+const tableBody = ["Nit", "nombre", "web", "estado"]
 const modalKeys = ["Nombre", "Nit", "Web", "Estado"]
-const modalValues = ["nombre", "Nit", "web", "estadoId"]
+const modalValues = ["nombre", "Nit", "web", "estado"]
 
 const Page = () => {
   const [page, setPage] = useState(1);

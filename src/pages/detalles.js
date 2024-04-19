@@ -36,7 +36,6 @@ const detalles = (props) => {
       const data = await response.data
 
       setImage(data);
-      console.log(image)
       const img = data;
       const cs = img.coordinates;
       const canvas = canvasRef.current;
@@ -53,7 +52,6 @@ const detalles = (props) => {
           mydict[c.classname] =
             "#" + Math.floor(Math.random() * 16777215).toString(16);
       });
-
       setCs(cs);
       setBackup(cs);
 
@@ -293,8 +291,8 @@ const detalles = (props) => {
                       <div className='border-card'>
                         <Card sx={{padding: '10px'}} >
                           <p className="font-negrilla">
-                            Mision:
-                            {/* <span className="font-normal">{image.mision.nombre}</span> */}
+                            Mision:{" "}
+                             <span className="font-normal_2">{image.nombre}</span>
                           </p>
                           <p className="font-negrilla">
                             Hora Captura:{" "}
