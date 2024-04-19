@@ -1,5 +1,5 @@
 {
-  "name": "AI Fotos",
+  "name": "ai_fotos",
   "author": "Bitsoluciones",
   "licence": "MIT",
   "version": "2.0.0",
@@ -8,9 +8,7 @@
     "dev": "next",
     "build": "next build",
     "start": "next start",
-    "export": "next export",
-    "lint": "next lint",
-    "lint-fix": "next lint --fix"
+    "export": "next export"
   },
   "dependencies": {
     "@emotion/cache": "11.10.3",
@@ -42,9 +40,5 @@
     "universal-cookie": "^7.1.0",
     "uuid": "9.0.0",
     "yup": "0.32.11"
-  },
-  "devDependencies": {
-    "eslint": "8.23.1",
-    "eslint-config-next": "12.3.0"
   }
 }
