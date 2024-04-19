@@ -8,7 +8,7 @@ import CardContent from '@mui/material/CardContent';
 import CardMedia from '@mui/material/CardMedia';
 import Typography from '@mui/material/Typography';
 import { Button, CardActionArea, CardActions } from '@mui/material';
-
+import { WEB} from '../../config/links';
 export const ProductCard = ({ product, onClick, ...rest }) => {
   const capitalizeText = { textTransform: 'capitalize'}
   return (
@@ -30,7 +30,7 @@ export const ProductCard = ({ product, onClick, ...rest }) => {
           <CardMedia
             component="img"
             height="140"
-            image={'http://127.0.0.1:8000/storage/' + product.image}
+            image={`${WEB}storage/` + product.image}
             alt={product.descriptionImage}
           />
           <CardContent>
