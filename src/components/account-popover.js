@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import { Box, MenuItem, MenuList, Popover, Typography } from '@mui/material';
 import { AuthContext } from '../contexts/auth-context';
 import { auth } from '../lib/auth';
-import { API, X_API_KEY } from '../config/links';
+import { API } from '../config/links';
 import axios from 'axios';
 import Cookies from 'universal-cookie';
 

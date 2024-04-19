@@ -73,31 +73,26 @@ export const DashboardSidebar = (props) => {
     steps: [
       {
         content:<div> <h2>Bienvenido a FotosAI!</h2><p>En esta aplicación trabajamos para reconocer los productos de tu empresa  </p> </div>,
-        locale: { skip: <strong>Saltar</strong> },
         placement: 'center',
         target: 'body'
       },
       {
         content: <div><h2>Dashboard</h2><p>Aquí podrás encontrar todas las estadísticas que tu empresa lleva a cabo. </p> </div>,
-        locale: { skip: <strong>Saltar</strong> },
         placement: 'right',
         target: '#dashboard'
       },
       {
         content:  <div><h2>Misiones</h2><p>Aquí podrás encontrar las todas las misiones y crearlas. </p> </div>,
-        locale: { skip: <strong>Saltar</strong> },
         placement: 'right',
         target: '#misiones'
       },
       {
         content: <div><h2>Imagenes</h2><p>Aquí podrás encontrar el estatus de tus imagenes, el veredicto y la misión a la que pertenece. </p> </div>,
-        locale: { skip: <strong>Saltar</strong> },
         placement: 'right',
         target: '#imagenes'
       },
       {
         content: <div><h2>Configuración</h2><p>Estas son las configuraciones administrativas</p> </div>,
-        locale: { skip: <strong>Saltar</strong> },
         placement: 'right',
         target: '#configuracion'
       },
@@ -136,29 +131,36 @@ export const DashboardSidebar = (props) => {
 
   useEffect(() => {
     const empresa = JSON.parse(localStorage.getItem('user'));
-    const empresaId = empresa.empresaId;
+    if (!empresa || !empresa.empresaId) return; // Asegúrate de que los datos necesarios están disponibles
+  
     const fetchEmpresa = async () => {
-      const res = await Axios.get('empresas/' + empresaId);
+      const res = await Axios.get(`empresas/${empresa.empresaId}`);
       setEmpresa(res.data.nombre);
-
-    }
+    };
+  
     fetchEmpresa();
-    window.onload = () => { const dashboard = document.getElementById('dashboard'); console.log(dashboard); }
+  
+    const handleLoad = () => {
+      const dashboard = document.getElementById('dashboard');
+      console.log(dashboard);
+    };
+  
+    window.onload = handleLoad;
+  
+    // Limpiar el efecto para remover el manejador onload
+    return () => {
+      window.onload = null;
+    };
   }, []);
-  useEffect(
-    () => {
-      if (!router.isReady) {
-        return;
-      }
 
-      if (open) {
-        onClose?.();
-      }
-    },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [router.asPath]
-  );
-
+  useEffect(() => {
+    if (!router.isReady) return;
+  
+    if (open) {
+      onClose?.(); // Usando el operador opcional para llamar onClose si está definido
+    }
+  }, [router.isReady, open, onClose]); // Incluye todas las dependencias relevantes
+  
   const content = (
     <>
       <Box
@@ -178,15 +180,14 @@ export const DashboardSidebar = (props) => {
               buttonClose: {backgroundColor: '#000'}
             }}
             continuous
-            callback={(data) => {console.log(data); }}
             run={run}
             steps={steps}
             hideCloseButton
             scrollToFirstStep
             showSkipButton
             showProgress
-            locale={{ next: 'Siguiente', back: 'Atras', close: 'Cerrar', last: 'cerrar'}}
-          ></Joyride>
+            locale={{ skip:<strong>Saltar</strong>, next: 'Siguiente', back: 'Atras', close: 'Cerrar', last: 'cerrar'}}
+          />
           <Box sx={{ p: 3, position: 'relative' }}>
             <NextLink
               href="/"
@@ -249,7 +250,7 @@ export const DashboardSidebar = (props) => {
                 href={item.href}
                 title={item.title}
                 children={item.children}
-              />
+                />
             </div>
           ))}
         </Box>
