@@ -21,43 +21,43 @@ import Joyride, { STATUS } from 'react-joyride'
 const items = [
   {
     href: '/',
-    icon: (<ChartBarIcon fontSize="small" />),
+    icon: (<ChartBarIcon viewBox='60' fontSize='lage' />),
     title: 'Dashboard',
     id: 'dashboard'
   },
   {
     href: '/misiones',
-    icon: (<AssignmentTurnedInIcon fontSize="small" />),
+    icon: (<AssignmentTurnedInIcon viewBox='60' fontSize='lage' />),
     title: 'Misiones',
     id: 'misiones',
   },
   {
     href: '/imagenes',
-    icon: (<ImageIcon fontSize="small" />),
+    icon: (<ImageIcon viewBox='120' fontSize='lage' />),
     title: 'Imagenes',
     id: 'imagenes',
   },
 
   {
-    icon: (<SettingsIcon fontSize="small" />),
+    icon: (<SettingsIcon viewBox='120' fontSize='lage' />),
     title: 'Configuración',
     id: 'configuracion',
     children: [
       {
         href: '/empresas',
-        icon: (<BusinessIcon fontSize="small" />),
+        icon: (<BusinessIcon viewBox='60' fontSize='lage' />),
         id: 'empresas',
         title: 'Empresas'
       },
       {
         href: '/etiquetas',
-        icon: (<SellIcon fontSize="small" />),
+        icon: (<SellIcon viewBox='60' fontSize='lage' />),
         id: 'etiquetas',
         title: 'Etiquetas'
       },
       {
         href: '/modelos',
-        icon: (<ModelTrainingIcon fontSize="small" />),
+        icon: (<ModelTrainingIcon viewBox='60' fontSize='lage' />),
         id: 'modelos',
         title: 'Modelos'
       }
@@ -70,7 +70,7 @@ export const DashboardSidebar = (props) => {
     run: true,
     steps: [
       {
-        content:<div> <h2>Bienvenido a FotosAI!</h2><p>En esta aplicación trabajamos para reconocer los productos de tu empresa  </p> </div>,
+        content: <div> <h2>Bienvenido a VisionBit!</h2><p>En esta aplicación trabajamos para reconocer los productos de tu empresa  </p> </div>,
         placement: 'center',
         target: 'body'
       },
@@ -80,7 +80,7 @@ export const DashboardSidebar = (props) => {
         target: '#dashboard'
       },
       {
-        content:  <div><h2>Misiones</h2><p>Aquí podrás encontrar las todas las misiones y crearlas. </p> </div>,
+        content: <div><h2>Misiones</h2><p>Aquí podrás encontrar las todas las misiones y crearlas. </p> </div>,
         placement: 'right',
         target: '#misiones'
       },
@@ -175,7 +175,6 @@ export const DashboardSidebar = (props) => {
               options: {
                 zIndex: 10000, // Asegúrate de que este valor es más alto que cualquier otro z-index en tu app
               },
-              buttonClose: {backgroundColor: '#000'}
             }}
             continuous
             run={run}
@@ -199,8 +198,8 @@ export const DashboardSidebar = (props) => {
                 }}
               />
             </NextLink>
-            <Typography sx={{ fontSize: 20, textDecoration: 'none', position: 'absolute', left: '100px', top: '45px' }}>
-              Fotos IA
+            <Typography sx={{ fontSize: 25, textDecoration: 'none', position: 'absolute', left: '100px', top: '35px' }}>
+              VisionBit
             </Typography>
           </Box>
           <Box sx={{ px: 2 }}>
