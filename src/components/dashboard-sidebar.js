@@ -17,9 +17,7 @@ import ModelTrainingIcon from '@mui/icons-material/ModelTraining';
 import { theme } from '../theme/index'
 import Axios from '../config/axios';
 import Joyride, { STATUS } from 'react-joyride'
-import Alerta from './alert';
 
-console.log('variables cargadas', process.env);
 const items = [
   {
     href: '/',
@@ -195,13 +193,14 @@ export const DashboardSidebar = (props) => {
             >
               <Logo
                 sx={{
-                  height: 42,
-                  width: 42
+                  height: 62,
+                  width: 62,
+                  // backgroundColor: '#000',
                 }}
               />
             </NextLink>
-            <Typography sx={{ fontSize: 15, textDecoration: 'none', position: 'absolute', left: '80px', top: '35px' }}>
-              Ai Fotos
+            <Typography sx={{ fontSize: 20, textDecoration: 'none', position: 'absolute', left: '100px', top: '45px' }}>
+              Fotos IA
             </Typography>
           </Box>
           <Box sx={{ px: 2 }}>
