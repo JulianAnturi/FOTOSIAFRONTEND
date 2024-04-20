@@ -54,8 +54,12 @@ const ConfigMenuButton = ({ href, icon, title }) => {
     </NextLink>
   )
 };
+const isChildActive = (children, pathname) => {
+  return children.some((child) => child.href === pathname);
+};
 
 export const NavItem = ({ href, icon, title, children }) => {
+
   // const { href, icon, title, ...others } = props;
   const [anchorEL, setAnchorEL] = useState(null);
 
@@ -63,8 +67,8 @@ export const NavItem = ({ href, icon, title, children }) => {
   const handleClick = (event) => { setAnchorEL(event.currentTarget) };
   const handleClose = () => { setAnchorEL(null) };
   const router = useRouter();
-  const active = href ? (router.pathname === href) : false;
-
+    const pathname = router.pathname;
+  const active = href ? pathname === href : isChildActive(children || [], pathname);
   const buttonStyle = {
     backgroundColor: active && 'rgba(255,255,255, 0.08)',
     borderRadius: 1,
@@ -83,6 +87,9 @@ export const NavItem = ({ href, icon, title, children }) => {
       backgroundColor: 'rgba(255,255,255, 0.08)'
     }
   }
+
+
+
   if (children) {
     return (
       <div>
