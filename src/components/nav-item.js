@@ -23,15 +23,16 @@ const ConfigMenuButton = ({ href, icon, title }) => {
   const buttonStyle = {
     backgroundColor: active && 'rgba(255,255,255, 0.08)',
     borderRadius: 1,
-    color: active ? 'secondary.main' : 'neutral.300',
+    color: active ? '#fff' : 'neutral.300',
     fontWeight: active && 'fontWeightBold',
     justifyContent: 'flex-start',
     px: 3,
+    fontSize: 16,
     textAlign: 'left',
     textTransform: 'none',
     width: '100%',
     '& .MuiButton-startIcon': {
-      color: active ? 'secondary.main' : 'neutral.400'
+      color: active ? '#fff' : 'neutral.300'
     },
     '&:hover': {
       backgroundColor: 'rgba(255,255,255, 0.08)'
@@ -67,15 +68,16 @@ export const NavItem = ({ href, icon, title, children }) => {
   const buttonStyle = {
     backgroundColor: active && 'rgba(255,255,255, 0.08)',
     borderRadius: 1,
-    color: active ? 'secondary.main' : 'neutral.300',
+    color: active ? '#fff' : 'neutral.300',
     fontWeight: active && 'fontWeightBold',
     justifyContent: 'flex-start',
     px: 3,
     textAlign: 'left',
     textTransform: 'none',
+    fontSize: 16,
     width: '100%',
     '& .MuiButton-startIcon': {
-      color: active ? 'secondary.main' : 'neutral.400'
+      color:active ? '#fff' : 'neutral.300'
     },
     '&:hover': {
       backgroundColor: 'rgba(255,255,255, 0.08)'
