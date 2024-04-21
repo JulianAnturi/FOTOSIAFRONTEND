@@ -31,6 +31,41 @@ const nextConfig = {
       },
     ];
   },
+  async headers() {
+    return [
+      {
+        // Esto aplicará los siguientes encabezados a todas las rutas en su aplicación.
+        source: '/:path*',
+        headers: [
+          {
+            // Permitir el acceso desde cualquier origen.
+            key: 'Access-Control-Allow-Credentials',
+            value: 'true',
+          },
+          {
+            // Permitir encabezados de origen específicos.
+            key: 'Access-Control-Allow-Origin',
+            value: '*',
+          },
+          {
+            // Permitir los siguientes encabezados.
+            key: 'Access-Control-Allow-Headers',
+            value: 'Origin,X-Requested-With,Content-Type,Accept,Authorization',
+          },
+          {
+            // Permitir los siguientes métodos HTTP.
+            key: 'Access-Control-Allow-Methods',
+            value: 'GET,OPTIONS,PATCH,DELETE,POST,PUT',
+          },
+          {
+            // Permitir que el navegador obtenga credenciales de la respuesta.
+            key: 'Access-Control-Allow-Credentials',
+            value: 'true',
+          },
+        ],
+      },
+    ];
+  },
 }
 
 module.exports = nextConfig;
