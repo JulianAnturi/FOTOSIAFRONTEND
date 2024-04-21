@@ -157,7 +157,7 @@ export function ImagenCard({ fetche }) {
                                         {item.userId == user.id && (
                                             <FavoriteIcon
                                                 sx={{
-                                                    color: 'white',
+                                                    color: '#fff',
                                                     bgcolor: 'red',
                                                     borderRadius: '50%',
                                                     padding: '4px'

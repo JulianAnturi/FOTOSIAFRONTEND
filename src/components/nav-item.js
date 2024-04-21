@@ -6,16 +6,12 @@ import { useState, Fragment } from 'react';
 import PopupState, { bindTrigger, bindMenu } from 'material-ui-popup-state';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 
-
-
 const listStyles = {
   display: 'flex',
   mb: 0.5,
   py: 0,
   px: 2
 }
-
-
 
 const ConfigMenuButton = ({ href, icon, title }) => {
   const router = useRouter();
@@ -87,8 +83,6 @@ export const NavItem = ({ href, icon, title, children }) => {
       backgroundColor: 'rgba(255,255,255, 0.08)'
     }
   }
-
-
 
   if (children) {
     return (

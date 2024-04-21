@@ -207,7 +207,7 @@ export const theme = createTheme({
     white:{
       primary: '#fff',
       secondary: '#fff',
-      disabled: 'rgba(255, 255, 255, 0.48)'
+      disabled: '#fff'
     }
   },
   shape: {
