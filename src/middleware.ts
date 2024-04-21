@@ -7,7 +7,7 @@ export function middleware(req: NextRequest) {
   const userCookie = req.cookies.get('user')
 
   // Rutas protegidas
-  const protectedRoutes = ['/misiones', '/misiones-create','/imagenes']
+  const protectedRoutes = ['/','/misiones', '/misiones-create','/imagenes','/empresas','/empresas-create','/modelos','/detalles', '/etiquetas', '/etiquetas-create','/modelos','/modelos-create'];
 
   // Si la ruta actual está en protectedRoutes y no hay cookie 'user', redirigir al login
   if (protectedRoutes.includes(req.nextUrl.pathname) && !userCookie) {
@@ -20,5 +20,6 @@ export function middleware(req: NextRequest) {
 
 // Archivos que requieren el middleware
 export const config = {
-  matcher: ['/misiones', '/misiones-create', '/imagenes'],
+  matcher: ['/','/misiones', '/misiones-create','/imagenes','/empresas','/empresas-create','/modelos','/detalles', '/etiquetas', '/etiquetas-create','/modelos','/modelos-create'],
+
 }
