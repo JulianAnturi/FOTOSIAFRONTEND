@@ -21,43 +21,43 @@ import Joyride, { STATUS } from 'react-joyride'
 const items = [
   {
     href: '/',
-    icon: (<ChartBarIcon viewBox='60' fontSize='lage' />),
+    icon: (<ChartBarIcon  fontSize='lage' />),
     title: 'Dashboard',
     id: 'dashboard'
   },
   {
     href: '/misiones',
-    icon: (<AssignmentTurnedInIcon viewBox='60' fontSize='lage' />),
+    icon: (<AssignmentTurnedInIcon  fontSize='lage' />),
     title: 'Misiones',
     id: 'misiones',
   },
   {
     href: '/imagenes',
-    icon: (<ImageIcon viewBox='120' fontSize='lage' />),
+    icon: (<ImageIcon  fontSize='lage' />),
     title: 'Imagenes',
     id: 'imagenes',
   },
 
   {
-    icon: (<SettingsIcon viewBox='120' fontSize='lage' />),
+    icon: (<SettingsIcon  fontSize='lage' />),
     title: 'Configuración',
     id: 'configuracion',
     children: [
       {
         href: '/empresas',
-        icon: (<BusinessIcon viewBox='60' fontSize='lage' />),
+        icon: (<BusinessIcon  fontSize='lage' />),
         id: 'empresas',
         title: 'Empresas'
       },
       {
         href: '/etiquetas',
-        icon: (<SellIcon viewBox='60' fontSize='lage' />),
+        icon: (<SellIcon  fontSize='lage' />),
         id: 'etiquetas',
         title: 'Etiquetas'
       },
       {
         href: '/modelos',
-        icon: (<ModelTrainingIcon viewBox='60' fontSize='lage' />),
+        icon: (<ModelTrainingIcon  fontSize='lage' />),
         id: 'modelos',
         title: 'Modelos'
       }
