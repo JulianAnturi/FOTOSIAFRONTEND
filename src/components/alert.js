@@ -2,14 +2,17 @@ import { Alert } from "@mui/material";
 import { useEffect } from "react";
 
 /**
- * para usar este componente se debe establecer dos useState en el contenedor padre llamados message y error
- * en el contenedor padre se establecen los mensajes de error y message, mientras que en este componente 
- * solo se encarga de borrar el mensaje para que se borre en una duración de 5 segundos 
+* Abre este enlace presionando ctrl+click sobre la palabra Alerta 
+* setea message y error:
+*  const [message, setMessage] = useState('');
+*  const [error, setError] = useState(''); 
+* copia y pega este codigo en donde necesites la alerta:
+* <Alerta message={message} setMessage={setMessage} error={error} setError={setError}  />
+ * 
  * @param {string} message es un mensaje de éxito
  * @param {method} setMessage se usa para borrar la alerta  
  * @param {string} error es un mensaje de error 
- * @param {method} setError se usa para borrar la alerta   
- * @returns 
+ * @param {method} setError se usa para borrar la alerta      
  */
 const Alerta = ({ message, setMessage, error, setError }) => {
 
