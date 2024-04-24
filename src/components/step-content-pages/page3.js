@@ -93,7 +93,7 @@ export function Page3Content({ setEtiquetas, showMessage, setEtiquetasLogica, se
             for (const idAFiltrar of nuevasEtiquetasSeleccionadas) {
                 // Filtrar el primer objeto usando el id actual
                 const objetosFiltrados = etiquetas.filter(item => item.id === idAFiltrar);
-                // Añadir los objetos filtrados al tercer objeto
+                // Agregar los objetos filtrados al tercer objeto
                 tercerObjeto[`etiquetas${idAFiltrar}`] = objetosFiltrados;
             }
             setEtiquetasLogica(tercerObjeto);

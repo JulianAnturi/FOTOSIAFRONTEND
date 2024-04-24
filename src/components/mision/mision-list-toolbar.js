@@ -40,7 +40,7 @@ export const MisionesListToolbar = (props) => (
           variant="contained"
           onClick={redirectCreate}
         >
-          Añadir misión
+          Agregar misión
         </Button>
       </Box>
     </Box>
