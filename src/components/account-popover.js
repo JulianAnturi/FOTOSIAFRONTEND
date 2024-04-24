@@ -59,14 +59,9 @@ export const AccountPopover = (props) => {
         }}
       >
         <Typography variant="overline">
-          Account
+          Cuenta
         </Typography>
-        <Typography
-          color="text.secondary"
-          variant="body2"
-        >
-          John Doe
-        </Typography>
+     
       </Box>
       <MenuList
         disablePadding
