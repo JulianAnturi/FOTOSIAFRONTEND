@@ -1,5 +1,10 @@
 import { useEffect, useState } from 'react';
 import SettingsIcon from '@mui/icons-material/Settings'; // Añade este import para el icono de configuración
+import ModelTrainingIcon from '@mui/icons-material/ModelTraining';
+import ShoppingBagIcon from '@mui/icons-material/ShoppingBag';
+import BusinessIcon from '@mui/icons-material/Business';
+import SellIcon from '@mui/icons-material/Sell';
+import ImageIcon from '@mui/icons-material/Image';
 // import ChartBarIcon from '@mui/icons-material/ChartBarIcon';
 // import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedInIcon';
 import NextLink from 'next/link';
@@ -7,13 +12,9 @@ import { useRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import { Box, Button, Divider, Drawer, TextField, Typography, useMediaQuery } from '@mui/material';
 import { ChartBar as ChartBarIcon } from '../icons/chart-bar';
-import BusinessIcon from '@mui/icons-material/Business';
 import { Logo } from './logo';
 import { NavItem } from './nav-item';
 import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedIn';
-import SellIcon from '@mui/icons-material/Sell';
-import ImageIcon from '@mui/icons-material/Image';
-import ModelTrainingIcon from '@mui/icons-material/ModelTraining';
 import { theme } from '../theme/index'
 import Axios from '../config/axios';
 import Joyride, { STATUS } from 'react-joyride'
@@ -50,17 +51,23 @@ const items = [
         title: 'Empresas'
       },
       {
+        href: '/modelos',
+        icon: (<ModelTrainingIcon  fontSize='lage' />),
+        id: 'modelos',
+        title: 'Modelos'
+      },
+      {
         href: '/etiquetas',
         icon: (<SellIcon  fontSize='lage' />),
         id: 'etiquetas',
         title: 'Etiquetas'
       },
       {
-        href: '/modelos',
-        icon: (<ModelTrainingIcon  fontSize='lage' />),
-        id: 'modelos',
-        title: 'Modelos'
-      }
+        href: '/productos',
+        icon: (<ShoppingBagIcon  fontSize='lage' />),
+        id: 'productos',
+        title: 'Productos'
+      },
     ]
   },
 ];
