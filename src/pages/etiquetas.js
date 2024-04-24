@@ -4,7 +4,8 @@ import { Box, Container } from '@mui/material';
 
 import { Toolbar } from '../components/Toolbar';
 import { DashboardLayout } from '../components/dashboard-layout';
-import { Results } from '../components/mision/results';
+import { Results } from '../components/mision/Results';
+import { useState } from 'react';
 
 
 const tableHead = ["Nombre", "Acciones"] 
@@ -12,14 +13,16 @@ const tableBody = ["nombre"]
 const modalKeys =["Nombre","producto","modelo","Estado"]
 const modalValues =["nombre","productoId","modeloId","estadoId"]
 
-// console.log(tableBody)
-
-const Page = () => (
+const Page = () => {
   
-  <>
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(5);
+
+  return(
+    <>
     <Head>
       <title>
-        Etiquetas | Material Kit
+        Etiquetas 
       </title>
     </Head>
     <Box
@@ -36,19 +39,25 @@ const Page = () => (
           urlButton="/etiquetas-create" />
         <Box sx={{ mt: 3 }}>
           <Results
-            title='Empresa'
-            urlFetch="http://127.0.0.1:8000/api/etiquetas"
+            endpoint='etiquetas'
             tableHead={tableHead}
             modalKeys={modalKeys}
             tableBody={tableBody}
             modalValues={modalValues}
+            setPage={setPage}
+            page={page}
+            limit={limit}
+            setLimit={setLimit}
           />
         </Box>
       </Container>
     </Box>
   </>
-);
 
+  );
+}
+  
+ 
 Page.getLayout = (page) => (
   <DashboardLayout>
     {page}

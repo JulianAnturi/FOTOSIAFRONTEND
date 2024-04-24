@@ -11,14 +11,12 @@ import {
   InputAdornment,
   SvgIcon, Typography
 } from '@mui/material';
-
+import { API } from '../config/links';
 import { fetchServer } from '../utils/FetchServer';
 import CustomizedSteppers from '../components/step-content';
 import React, { useEffect, useState } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
-
-
 
 
 const Page = () => {
@@ -28,21 +26,12 @@ const Page = () => {
   const [Nit, setNit] = React.useState('');
   const [web, setWeb] = React.useState('');
 
-  /*   const [formData, setFormData] = useState({});
-    
-    useEffect(() => {
-      console.log('formData actualizado:', formData);
-    }, [formData]);
-  
-    const createResource = ()=>{
-      fetchServer('POST', 'http://127.0.0.1:8000/api/empresas', formData)
-    }
-   */
+
   const submit = async (e) => {
     try {
 
       e.preventDefault();
-      const response = await fetch('http://127.0.0.1:8000/api/empresas', {
+      const response = await fetch(`${API}empresas`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

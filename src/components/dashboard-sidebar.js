@@ -1,118 +1,171 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import SettingsIcon from '@mui/icons-material/Settings'; // Añade este import para el icono de configuración
+import ModelTrainingIcon from '@mui/icons-material/ModelTraining';
+import ShoppingBagIcon from '@mui/icons-material/ShoppingBag';
+import BusinessIcon from '@mui/icons-material/Business';
+import SellIcon from '@mui/icons-material/Sell';
+import ImageIcon from '@mui/icons-material/Image';
+// import ChartBarIcon from '@mui/icons-material/ChartBarIcon';
+// import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedInIcon';
 import NextLink from 'next/link';
 import { useRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import { Box, Button, Divider, Drawer, TextField, Typography, useMediaQuery } from '@mui/material';
-// import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import { ChartBar as ChartBarIcon } from '../icons/chart-bar';
-import BusinessIcon from '@mui/icons-material/Business';
-// import { Cog as CogIcon } from '../icons/cog';
-// import { Lock as LockIcon } from '../icons/lock';
-import { Selector as SelectorIcon } from '../icons/selector';
-// import { ShoppingBag as ShoppingBagIcon } from '../icons/shopping-bag';
-// import { User as UserIcon } from '../icons/user';
-// import { UserAdd as UserAddIcon } from '../icons/user-add';
-// import { Users as UsersIcon } from '../icons/users';
-// import { XCircle as XCircleIcon } from '../icons/x-circle';
 import { Logo } from './logo';
 import { NavItem } from './nav-item';
 import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedIn';
-import SellIcon from '@mui/icons-material/Sell';
-import ImageIcon from '@mui/icons-material/Image';
-import ModelTrainingIcon from '@mui/icons-material/ModelTraining';
-import {theme} from '../theme/index'
+import { theme } from '../theme/index'
+import Axios from '../config/axios';
+import Joyride, { STATUS } from 'react-joyride'
 
 const items = [
   {
     href: '/',
-    icon: (<ChartBarIcon fontSize="small" />),
-    title: 'Dashboard'
-  },
-  {
-    href: '/imagenes',
-    icon: (<ImageIcon fontSize="small" />),
-    title: 'Imagenes'
-  },
-  // {
-  //   href: '/customers',
-  //   icon: (<UsersIcon fontSize="small" />),
-  //   title: 'Customers'
-  // },
-  {
-    href: '/empresas',
-    icon: (<BusinessIcon fontSize="small" />),
-    title: 'Empresas'
+    icon: (<ChartBarIcon  fontSize='lage' />),
+    title: 'Dashboard',
+    id: 'dashboard'
   },
   {
     href: '/misiones',
-    icon: (<AssignmentTurnedInIcon fontSize="small" />),
-    title: 'Misiones'
+    icon: (<AssignmentTurnedInIcon  fontSize='lage' />),
+    title: 'Misiones',
+    id: 'misiones',
   },
   {
-    href: '/etiquetas',
-    icon: (<SellIcon fontSize="small" />),
-    title: 'Etiquetas'
+    href: '/imagenes',
+    icon: (<ImageIcon  fontSize='lage' />),
+    title: 'Imagenes',
+    id: 'imagenes',
   },
-  //  {
-  //   href: '/products',
-  //   icon: (<ShoppingBagIcon fontSize="small" />),
-  //   title: 'Products'
-  // },
-  // {
-  //   href: '/account',
-  //   icon: (<UserIcon fontSize="small" />),
-  //   title: 'Account'
-  // },
-  // {
-  //   href: '/settings',
-  //   icon: (<CogIcon fontSize="small" />),
-  //   title: 'Settings'
-  // }, 
-  // {
-  //   href: '/login',
-  //   icon: (<LockIcon fontSize="small" />),
-  //   title: 'Login'
-  // },
-  // {
-  //   href: '/register',
-  //   icon: (<UserAddIcon fontSize="small" />),
-  //   title: 'Register'
-  // },
+
   {
-    href: '/modelos',
-    icon: (<ModelTrainingIcon fontSize="small" />),
-    title: 'Modelos'
-  }
+    icon: (<SettingsIcon  fontSize='lage' />),
+    title: 'Configuración',
+    id: 'configuracion',
+    children: [
+      {
+        href: '/empresas',
+        icon: (<BusinessIcon  fontSize='lage' />),
+        id: 'empresas',
+        title: 'Empresas'
+      },
+      {
+        href: '/modelos',
+        icon: (<ModelTrainingIcon  fontSize='lage' />),
+        id: 'modelos',
+        title: 'Modelos'
+      },
+      {
+        href: '/etiquetas',
+        icon: (<SellIcon  fontSize='lage' />),
+        id: 'etiquetas',
+        title: 'Etiquetas'
+      },
+      {
+        href: '/productos',
+        icon: (<ShoppingBagIcon  fontSize='lage' />),
+        id: 'productos',
+        title: 'Productos'
+      },
+    ]
+  },
 ];
 
 export const DashboardSidebar = (props) => {
+  const [{ run, steps }, setState] = useState({
+    run: true,
+    steps: [
+      {
+        content: <div> <h2>Bienvenido a VisionBit!</h2><p>En esta aplicación trabajamos para reconocer los productos de tu empresa  </p> </div>,
+        placement: 'center',
+        target: 'body'
+      },
+      {
+        content: <div><h2>Dashboard</h2><p>Aquí podrás encontrar todas las estadísticas que tu empresa lleva a cabo. </p> </div>,
+        placement: 'right',
+        target: '#dashboard'
+      },
+      {
+        content: <div><h2>Misiones</h2><p>Aquí podrás encontrar las todas las misiones y crearlas. </p> </div>,
+        placement: 'right',
+        target: '#misiones'
+      },
+      {
+        content: <div><h2>Imagenes</h2><p>Aquí podrás encontrar el estatus de tus imagenes, el veredicto y la misión a la que pertenece. </p> </div>,
+        placement: 'right',
+        target: '#imagenes'
+      },
+      {
+        content: <div><h2>Configuración</h2><p>Estas son las configuraciones administrativas</p> </div>,
+        placement: 'right',
+        target: '#configuracion'
+      },
+/*       {
+        content: <div><h2>empresas</h2><p>Aquí podrás encontrar todas las empresas</p> </div>,
+        locale: { skip: <strong>Saltar</strong> },
+        placement: 'right',
+        target: '#empresas'
+      },
+      {
+        content: <div><h2>etiquetas</h2><p>Aquí podrás encontrar todas las etiquetas </p> </div>,
+        locale: { skip: <strong>Saltar</strong> },
+        placement: 'right',
+        target: '#etiquetas'
+      },
+      {
+        content: <div><h2>modelos</h2><p>Aquí podrás encontrar todas los modelos </p> </div>,
+        locale: { skip: <strong>Saltar</strong> },
+        placement: 'right',
+        target: '#modelos'
+      },
+ */
+    ],
+  });
+  const [empresa, setEmpresa] = useState();
   const colors = theme.palette;
-  console.log(colors.primary);
   const primary = colors.primary.main;
   const primaryLigth = colors.primary.light;
 
   const { open, onClose } = props;
   const router = useRouter();
-  const hover = 'rgba(255, 255, 255, 0.04)'
   const lgUp = useMediaQuery((theme) => theme.breakpoints.up('lg'), {
     defaultMatches: true,
     noSsr: false
   });
 
-  useEffect(
-    () => {
-      if (!router.isReady) {
-        return;
-      }
+  useEffect(() => {
+    const empresa = JSON.parse(localStorage.getItem('user'));
+    if (!empresa || !empresa.empresaId) return; // Asegúrate de que los datos necesarios están disponibles
+  
+    const fetchEmpresa = async () => {
+      const res = await Axios.get(`empresas/${empresa.empresaId}`);
+      setEmpresa(res.data.nombre);
+    };
+  
+    fetchEmpresa();
+  
+    const handleLoad = () => {
+      const dashboard = document.getElementById('dashboard');
+      console.log(dashboard);
+    };
+  
+    window.onload = handleLoad;
+  
+    // Limpiar el efecto para remover el manejador onload
+    return () => {
+      window.onload = null;
+    };
+  }, []);
 
-      if (open) {
-        onClose?.();
-      }
-    },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [router.asPath]
-  );
-
+  useEffect(() => {
+    if (!router.isReady) return;
+  
+    if (open) {
+      onClose?.(); // Usando el operador opcional para llamar onClose si está definido
+    }
+  }, [router.isReady, open, onClose]); // Incluye todas las dependencias relevantes
+  
   const content = (
     <>
       <Box
@@ -124,6 +177,21 @@ export const DashboardSidebar = (props) => {
         }}
       >
         <div>
+          <Joyride
+            styles={{
+              options: {
+                zIndex: 10000, // Asegúrate de que este valor es más alto que cualquier otro z-index en tu app
+              },
+            }}
+            continuous
+            run={run}
+            steps={steps}
+            hideCloseButton
+            scrollToFirstStep
+            showSkipButton
+            showProgress
+            locale={{ skip:<strong>Saltar</strong>, next: 'Siguiente', back: 'Atras', close: 'Cerrar', last: 'cerrar'}}
+          />
           <Box sx={{ p: 3, position: 'relative' }}>
             <NextLink
               href="/"
@@ -131,13 +199,14 @@ export const DashboardSidebar = (props) => {
             >
               <Logo
                 sx={{
-                  height: 42,
-                  width: 42
+                  height: 62,
+                  width: 62,
+                  // backgroundColor: '#000',
                 }}
               />
             </NextLink>
-            <Typography sx={{ fontSize: 15, textDecoration: 'none', position: 'absolute', left: '80px', top: '35px' }}>
-              Ai Fotos
+            <Typography sx={{ fontSize: 25, textDecoration: 'none', position: 'absolute', left: '100px', top: '35px' }}>
+              VisionBit
             </Typography>
           </Box>
           <Box sx={{ px: 2 }}>
@@ -156,10 +225,11 @@ export const DashboardSidebar = (props) => {
                 <Typography
                   color="inherit"
                   variant="subtitle1"
+                  sx={{ textTransform: 'capitalize' }}
                 >
-                  Polar
+                  {empresa}
                 </Typography>
-{/* 
+                {/* 
                 <Typography
                   color="neutral.400"
                   variant="body2"
@@ -179,12 +249,14 @@ export const DashboardSidebar = (props) => {
         />
         <Box sx={{ flexGrow: 1 }}>
           {items.map((item) => (
-            <NavItem
-              key={item.title}
-              icon={item.icon}
-              href={item.href}
-              title={item.title}
-            />
+            <div key={item.id} id={item.id}>
+              <NavItem
+                icon={item.icon}
+                href={item.href}
+                title={item.title}
+                children={item.children}
+                />
+            </div>
           ))}
         </Box>
         <Divider sx={{ borderColor: '#2D3748' }} />
@@ -200,7 +272,7 @@ export const DashboardSidebar = (props) => {
         open
         PaperProps={{
           sx: {
-            backgroundColor: 'neutral.900',
+            backgroundColor: '#000',
             color: '#FFFFFF',
             width: 280
           }

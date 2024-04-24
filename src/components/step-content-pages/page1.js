@@ -1,30 +1,33 @@
 import * as Yup from 'yup';
-import * as React from 'react';
+import { useEffect, useState } from 'react';
 import { Button, Typography, TextField, RadioGroup, FormControlLabel, Radio, Checkbox } from '@mui/material';
-import { useFormik } from 'formik';
+import { Formik, useFormik } from 'formik';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
 import { DatePicker } from '@mui/x-date-pickers';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import SendIcon from '@mui/icons-material/Send';
+
 const radioGroupStyles = {
   display: 'flex',
   flexDirection: 'row',
   flexWrap: 'wrap',
 };
 
-const radioValues = [2, 5, 8, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75];
 
-const Page1Content = ({ formMision, setFormMision, setShowNextButton, message, showNextButton, setMessage }) => {
+const radioValues = ['todos', 2, 5, 8, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60];
+const Page1Content = ({ setFormMision, setShowNextButton, message, showNextButton, setMessage, stepBack }) => {
+  const [dias, setDias] = useState(0);
+  
 
   const formik = useFormik({
     initialValues: {
-      nombre: 'reconocimiento facial ',
-      descripcion: 'este modelo puede reconocer rostros ',
+      nombre: '',
+      descripcion: '',
       fechaInicial: '',
       fechaFinal: '',
       dias: '',
-      image: 0,
-      semanas: '2'
+      image: false,
+      semanas: ''
     },
     validationSchema: Yup.object({
       nombre: Yup.string().max(255).required('El nombre de la misión es requerida'),
@@ -32,14 +35,44 @@ const Page1Content = ({ formMision, setFormMision, setShowNextButton, message, s
       fechaInicial: Yup.string().max(255).required('La fecha inicial es requerida'),
       fechaFinal: Yup.string().max(255).required('La fecha final es requerida'),
       // dias: Yup.required('por favor seleccione una cantidad días valido'),
-      semanas: Yup.number('el campo semanas debe ser núnmerico').min(1, 'El valor mínimo es 1').required('por favor seleccione una cantidad de semanas valida')
+      semanas: Yup.number().min(1, 'La semana final debe ser mayor a la semana inicial').required('por favor llene los campos de fecha inicial y fecha final')
     }),
   });
+
+  const fechasSetter = (value, field) => {
+    formik.setFieldValue(field, value ? value.format('YYYY-MM-DD') : '');
+
+  }
+
+  
+  const semanaSetter = () => {
+    // console.log(formik.values);
+    if (formik.values.fechaInicial && formik.values.fechaFinal) {
+      let inicio = new Date(formik.values.fechaInicial)
+      let final = new Date(formik.values.fechaFinal)
+      const diferencia = final - inicio;
+      setDias(diferencia / (1000*60*60*24)); 
+      formik.values.semanas = Math.ceil(diferencia / (1000 * 60 * 60 * 24 * 7))
+
+    }
+
+  }
+  useEffect(()=>{
+    semanaSetter();
+  },[formik.values.fechaFinal, formik.values.fechaInicial])
+  console.log(formik.values);
+  useEffect(() => {
+    if (stepBack > 0) {
+      const mision = JSON.parse(localStorage.getItem('misionItem'));
+      if (mision) {
+        formik.resetForm({ values: mision });
+      }
+    }
+  }, []);
   const handleShowNextButton = async (e) => {
     const user = JSON.parse(localStorage.getItem('user'));
-    console.log(user)
     let response = await formik.validateForm();
-    
+
     if (Object.keys(response).length === 0) {
       let nombre = formik.values.nombre;
       let descripcion = formik.values.descripcion;
@@ -51,12 +84,8 @@ const Page1Content = ({ formMision, setFormMision, setShowNextButton, message, s
       let fechaFinal = formik.values.fechaFinal
       // let userId = localStorage.getItem(user)
       await setFormMision(prevState => ({ ...prevState, 'nombre': nombre, 'descripcion': descripcion, 'image': image, 'dias': dias, 'Obligatorio': Obligatorio, 'semanas': semanas, 'fechaInicial': fechaInicial, 'fechaFinal': fechaFinal, 'userId': user.id }))
-      // console.log(formMision)
-      // setFormMision(prevState => ({ ...prevState, userId::11, estado:2, Obligatorio: null   }))
       setShowNextButton(true)
     }
-    
-    
   };
 
   return <div>
@@ -68,6 +97,7 @@ const Page1Content = ({ formMision, setFormMision, setShowNextButton, message, s
     </Typography>
     <form onSubmit={formik.handleSubmit}>
       <TextField
+        id='nombre'
         key='nombre'
         error={Boolean(formik.touched.nombre && formik.errors.nombre)}
         fullWidth
@@ -80,7 +110,6 @@ const Page1Content = ({ formMision, setFormMision, setShowNextButton, message, s
         value={formik.values.nombre}
         variant="outlined"
       />
-
 
       <TextField
         error={Boolean(formik.touched.descripcion && formik.errors.descripcion)}
@@ -105,13 +134,14 @@ const Page1Content = ({ formMision, setFormMision, setShowNextButton, message, s
         onChange={formik.handleChange}
         value={formik.values.semanas}
         variant="outlined"
+        disabled
       />
 
       <LocalizationProvider dateAdapter={AdapterDayjs}>
         <DatePicker
           label="Fecha Inicial"
           value={formik.values.fechaInicial}
-          onChange={(value) => formik.setFieldValue('fechaInicial', value ? value.format('YYYY-MM-DD') : '')}
+          onChange={(value) => fechasSetter(value, 'fechaInicial')}
           renderInput={(params) => (
             <TextField
               {...params}
@@ -124,7 +154,7 @@ const Page1Content = ({ formMision, setFormMision, setShowNextButton, message, s
         <DatePicker
           label="Fecha De fin"
           value={formik.values.fechaFinal}
-          onChange={(value) => formik.setFieldValue('fechaFinal', value ? value.format('YYYY-MM-DD') : '')}
+          onChange={(value) => fechasSetter(value, 'fechaFinal')}
           renderInput={(params) => (
             <TextField
               {...params}
@@ -142,14 +172,28 @@ const Page1Content = ({ formMision, setFormMision, setShowNextButton, message, s
         onChange={(e) => formik.setFieldValue('dias', e.target.value)}
         style={radioGroupStyles}
       >
-        {radioValues.map((value) => (
-          <FormControlLabel
-            key={value}
-            value={String(value)} // Convertir a string para asegurar compatibilidad
-            control={<Radio />}
-            label={value}
-          />
-        ))}
+        {radioValues.map((value) => {
+
+          if(value == 'todos'){
+            
+            return (
+              <FormControlLabel
+                key={value}
+                value={String(dias)} // Convertir a string para asegurar compatibilidad
+                control={<Radio />}
+                label={value}
+              />
+            )
+          }
+          return (
+            <FormControlLabel
+              key={value}
+              value={String(value)} // Convertir a string para asegurar compatibilidad
+              control={<Radio />}
+              label={value}
+            />
+          )
+        })}
       </RadioGroup>
 
       <Checkbox

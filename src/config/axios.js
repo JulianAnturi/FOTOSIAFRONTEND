@@ -1,8 +1,8 @@
 import axios from "axios";
-
+import { API } from "./links";
 
 const Axios = axios.create({
-    baseURL: process.env.URL_BASE
+    baseURL:API 
 })
 
 export default Axios;

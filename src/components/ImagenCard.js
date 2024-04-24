@@ -1,4 +1,3 @@
-import { styled } from '@mui/material/styles';
 import Card from '@mui/material/Card';
 import CardHeader from '@mui/material/CardHeader';
 import CardMedia from '@mui/material/CardMedia';
@@ -24,6 +23,8 @@ import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import DateRangeIcon from '@mui/icons-material/DateRange';
 import { ListItem, ListItemIcon, ListItemText } from '@mui/material';
 import MyPagination from '../components/pagination'
+import { API } from '../config/links';
+import FeedIcon from '@mui/icons-material/Feed';
 
 export function ImagenCard({ fetche }) {
 
@@ -35,14 +36,22 @@ export function ImagenCard({ fetche }) {
     const [image, setImage] = useState({})
     const [fetched, setFetched] = useState(false);
     const [currentPage, setCurrentPage] = useState(1);
+    const [paginaActual, setpaginaActual] = useState(1);
     const [totalPages, setTotalPages] = useState(0);
-    
+    const [query1, setCurretQuery1] = useState(0);
+    const [query2, setCurretQuery2] = useState(0);
+    const [limit, setLimit] = useState(9);
+
+    const handlePageChange = (page) => {
+        setCurrentPage(page);
+
+    };
 
     function toCapitalCase(str) {
         return str.charAt(0).toUpperCase() + str.slice(1);
     }
     const handleClose = () => setOpen(false);
-    const handleOpen = (state, item) => { console.log(item); setImage(item); setOpen(true) };
+    const handleOpen = (state, item) => { setImage(item); setOpen(true) };
     const style = {
         position: 'absolute',
         top: '50%',
@@ -57,46 +66,40 @@ export function ImagenCard({ fetche }) {
         minWidth: 420,
     };
 
-    
+
     useEffect(() => {
         const userFromStorage = JSON.parse(localStorage.getItem('user'));
         setUser(userFromStorage);
-        const fetchData = async (url) => {
-            const response = await axios.get(`http://127.0.0.1:8000/api/image-cards`)
-            console.log('first', response);
-            setData(response.data)
+        const fetchData = async () => {
+            const response = await axios.get(`${API}image-cards?limit=${limit}&page=${currentPage}`);
+            setData(response.data.data);
+            setCurrentPage(response.data.current_page);
+            setTotalPages(response.data.last_page);
         }
-        fetchData();
-        
-    }, [])
-    
+        if (fetche == 0) {
+            fetchData();
+        }
+
+    }, [fetche, currentPage])
+
     useEffect(() => {
         const fetchData = async () => {
-            const res = await axios.get(`http://127.0.0.1:8000/api/image-by-mision/${fetche}?page=${currentPage}`)
-            console.log('feche', res.data);
+            const res = await axios.get(`${API}image-by-mision/${fetche}?page=${currentPage}`)
+
             setData(res.data.data);
             setCurrentPage(res.data.current_page)
             setTotalPages(res.data.last_page)
         }
         if (fetche > 0) {
             fetchData();
-
         }
-    }, [fetche,currentPage])
-
-
-
-    const handlePageChange = (page) => {
-        setCurrentPage(page);
-        
-      };
-    
+    }, [fetche, currentPage])
 
     const handleExpandClick = () => {
         setExpanded(!expanded);
     };
     const favorite = async (imageId) => {
-        let response = await axios.post('http://127.0.0.1:8000/api/favorites', { 'userId': user.id, 'imageId': imageId });
+        let response = await axios.post(`${API}favorites`, { 'userId': user.id, 'imageId': imageId });
         setFaved((count) => count + 1);
     }
     function handleFavoriteClick(imageId) {
@@ -122,7 +125,7 @@ export function ImagenCard({ fetche }) {
                     }
                     return (
                         <Grid item xs={12} sm={6} md={4} key={item.id} >
-                            <Card sx={{ maxWidth: 345 }} >
+                            <Card sx={{ maxWidth: 345, textTransform: 'capitalize' }} >
                                 <CardHeader
                                     avatar={
                                         <Avatar sx={{ ...color }} aria-label="recipe">
@@ -130,8 +133,8 @@ export function ImagenCard({ fetche }) {
                                         </Avatar>
                                     }
                                     action={
-                                        <IconButton aria-label="settings">
-                                            <InfoIcon onClick={() => handleOpen(true, item)} />
+                                        <IconButton aria-label="settings" onClick={() => handleOpen(true, item)}>
+                                            <InfoIcon  />
                                         </IconButton>
                                     }
                                     title={item.nombre}
@@ -154,7 +157,7 @@ export function ImagenCard({ fetche }) {
                                         {item.userId == user.id && (
                                             <FavoriteIcon
                                                 sx={{
-                                                    color: 'white',
+                                                    color: '#fff',
                                                     bgcolor: 'red',
                                                     borderRadius: '50%',
                                                     padding: '4px'
@@ -165,6 +168,12 @@ export function ImagenCard({ fetche }) {
                                             <FavoriteIcon />
                                         )}
                                     </IconButton>
+                                    <Button
+                                        size="small"
+                                        variant="text"
+                                        color="primary"
+                                        onClick={() => handleVerMasClick(item.id)}><FeedIcon />
+                                    </Button>
 
                                 </CardActions>
                             </Card>
@@ -172,8 +181,11 @@ export function ImagenCard({ fetche }) {
                     )
                 })}
             </Grid>
-            {fetche > 0  && (
-                <MyPagination  currentPage={currentPage} totalPages={totalPages} onPageChange={handlePageChange} />
+            {data.length > 0 && (
+                <MyPagination currentPage={currentPage} totalPages={totalPages} onPageChange={handlePageChange} />
+            )}
+            {data.length == 0 && (
+                <div>No hay datos...</div>
             )}
             <Modal
                 open={open}

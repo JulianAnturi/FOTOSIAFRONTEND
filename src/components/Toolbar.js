@@ -42,7 +42,7 @@ export const Toolbar = ({title, subtitle, urlButton}) => (
                     variant="contained"
                     onClick={()=>redirectCreate(urlButton)}
                 >
-                <AddIcon/> Añadir {subtitle}
+                <AddIcon/> Agregar {subtitle}
                 </Button>
             </Box>
         </Box>

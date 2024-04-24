@@ -3,6 +3,9 @@ import NextLink from 'next/link';
 import Router from 'next/router';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
+import { API } from '../config/links';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import React, { useState } from 'react';
 import {
   Box,
   Button,
@@ -13,38 +16,41 @@ import {
   TextField,
   Typography
 } from '@mui/material';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import React, { useState } from 'react';
+import Alerta from'../components/alert';
+import Axios from '../config/axios';
 
 const Register = () => {
   // const [error, setError] = useState(null);
   const [errores, setErrores] = useState([]);
+  const [username, setUsername] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [message, setMessage] = useState('');
+
+
 
   const submit = async (e) => {
     try {
 
       e.preventDefault();
-      const response = await fetch('http://127.0.0.1:8000/api/register', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-        },
-        body: JSON.stringify({
-          username,
-          email,
-          password,
-          'empresaId': 1,
-          'regional': 'nowhere',
-          'estado': 1,
-          'telefono': 1233456,
-        })
-
-      });
-      const content = await response.json();
+      // let validation = await formik.validateForm();
+      let form = {
+        username,
+        email,
+        password,
+        'empresaId': 3,
+        'regional': 'nowhere',
+        'estado': 1,
+        'telefono': 1233456
+      };
+      const response = await Axios.post(`register`,form);
+      const content = response
+      console.log(content);
+      setMessage(content.data.mensaje);
 
       if (response.status !== 200) {
-        setErrores(Object.values(content.errors).flat());
+        setError('ups ocurrio un error');
       } else {
         Router
           .push('/')
@@ -170,7 +176,7 @@ const Register = () => {
             margin="normal"
             name="password"
             onBlur={formik.handleBlur}
-            onInput={e => setpassword(e.target.value)}
+            onInput={e => setPassword(e.target.value)}
             type="password"
             // value='12341234'
             variant="outlined"
@@ -239,13 +245,7 @@ const Register = () => {
             </NextLink>
           </Typography>
         </form>
-        {errores && errores.length > 0 && (
-        <div>
-          {errores.map((error, index) => (
-            <p key={index} style={{ color: 'red' }}>{error}</p>
-          ))}
-        </div>
-      )} 
+        <Alerta message={message} setMessage={setMessage} error={error} setError={setError} />
       
       </Container>
     </Box>

@@ -1,6 +1,6 @@
 import { Button, Typography, Container, Box, Grid } from '@mui/material';
 let cookieMisionCreated = {}
-import { API, X_API_KEY } from '../../config/links';
+import { API } from '../../config/links';
 // import { products } from '../../__mocks__/products';
 import { ProductCard } from '../product/product-card';
 import { useEffect, useState } from 'react';
@@ -8,15 +8,14 @@ import axios from 'axios';
 import Alert from '@mui/material/Alert';
 import SendIcon from '@mui/icons-material/Send';
 
-function Page2Content({ selectedProductId, setSelectedProductId, formMision, setFormMision, setShowNextButton, setMisionCreated, misionCreated, showNextButton }) {
+function Page2Content({ selectedProductId, setSelectedProductId, formMision, setFormMision, setShowNextButton, setMisionCreated, misionCreated, showNextButton, setStepBack, stepBack }) {
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const form = formMision
   const [products, setProducts] = useState([]);
+  
   useEffect(() => {
     const user = JSON.parse(localStorage.getItem('user'));
-    console.log(API);
-
     const getModelos = async (user) => {
       let response = await axios.get(`${API}modelos-por-usuario/${user}`);
       setProducts(response.data);
@@ -24,6 +23,12 @@ function Page2Content({ selectedProductId, setSelectedProductId, formMision, set
     getModelos(user.id);
 
   }, []);
+
+  const ok = (estado)=>{
+    setMessage('Misión '+ estado +', continue con el proceso para activarla ');
+    setTimeout(() => { setMessage('') }, 5000);
+    setShowNextButton(true);
+  }
 
   const handleCardClick = (productId) => {
     setSelectedProductId(productId);
@@ -69,6 +74,7 @@ function Page2Content({ selectedProductId, setSelectedProductId, formMision, set
                     minWidth: 340,
                     cursor: 'pointer',
                     border: selectedProductId === product.id ? '2px solid #460BAD' : 'none',
+                    
                   }} />
               </Grid>
             ))}
@@ -78,7 +84,8 @@ function Page2Content({ selectedProductId, setSelectedProductId, formMision, set
           sx={{
             display: 'flex',
             justifyContent: 'center',
-            pt: 3
+            pt: 3,
+            textTransform: 'capitalize'
           }}
         >
         </Box>
@@ -86,23 +93,27 @@ function Page2Content({ selectedProductId, setSelectedProductId, formMision, set
         {!showNextButton && (
 
           <Button onClick={async () => {
+
             if (form.modeloId > 0) {
-              try {
-
-                  form.paso = 2;
-                  form.modeloId
-                  const response = await axios.post(`${API}misiones`, form);
-                  await setMisionCreated(response.data.data)
-
-                  setMessage('mision creada, continue con el proceso para activarla');
-                  setTimeout(() => { setMessage('') }, 5000);
-
+              const url = `${API}misiones`;
+              form.modeloId
+              form.paso = 2;
+              if (stepBack > 0) {
                 
-                setShowNextButton(true)
-              } catch (err) {
-                console.error(err)
-              }
+                const res = await  axios.post(`${url}/${stepBack}/${misionCreated.misionId}`, form);
 
+                  ok('actualizada');
+                  // setStepBack(0); 
+              } else {
+                try {
+                  const response = await axios.post(url, form);
+                  setMisionCreated(response.data.data)
+                    ok('creada');
+                  setShowNextButton(true)
+                } catch (err) {
+                  console.error(err)
+                }
+              }
             } else {
               setError('por favor seleccione un modelo')
               setTimeout(() => { setError('') }, 5000)

@@ -16,6 +16,9 @@ const Page = (step) => {
   let paso = 0
   if (router.query.item) {
     const item = router.query.item ? JSON.parse(router.query.item) : null;
+    if(item !== null){
+      localStorage.setItem('misionItem', JSON.stringify(item));
+    }
     misionCreated = {'misionId': item.id, 'modeloId': item.modeloId};
     paso = item.paso
   }

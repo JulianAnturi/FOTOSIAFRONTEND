@@ -19,7 +19,7 @@ import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { API } from '../config/links';
 import axios from 'axios';
-
+import Axios from '../config/axios';
 
 
 
@@ -38,11 +38,11 @@ const Page = () => {
   useEffect(() => {
     const obtenerModelos = async () => {
       /*       try { */
-      const models = await axios.get('http://127.0.0.1:8000/api/modelos');
+      const models = await Axios.get('modelos');
       setModelos(models.data);
       // Aquí puedes hacer lo que necesites con models
 
-      const products = await axios.get('http://127.0.0.1:8000/api/productos');
+      const products = await Axios.get('productos');
       setProductos(products.data);
       // Aquí puedes hacer lo que necesites con products
       /*       } catch (error) {

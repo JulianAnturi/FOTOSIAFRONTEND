@@ -9,12 +9,12 @@ function formatStatus(estadoId) {
     } else if(estadoId == 2) {
       return (<SeverityPill
         color={('error')}
-      > inactivo
+      > Inactivo
       </SeverityPill>);
-    } else{
+    } else if(estadoId == 3) {
       return (<SeverityPill
         color={('info')}
-      > incompleto
+      > Incompleto
       </SeverityPill>);
     }
   } 

@@ -10,6 +10,7 @@ import { Google as GoogleIcon } from '../icons/google';
 import { useEffect, useState } from 'react';
 import Cookies from 'universal-cookie';
 import Alerta from '../components/alert'
+import { API } from '../config/links';
 const Login = () => {
 
   const [email, setEmail] = useState('');
@@ -21,7 +22,7 @@ const Login = () => {
     try {
 
       
-      const response = await fetch('http://127.0.0.1:8000/api/login', {
+      const response = await fetch(`${API}login`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -51,14 +52,12 @@ const Login = () => {
         localStorage.setItem('token', JSON.stringify(content.accessToken));
         const cookies = new Cookies();
         cookies.set('user', {id: content.user.id});
-        console.log(cookies.cookies);
 
         Router
           .push('/')
           .catch(console.error);
       }
     } catch (error) {
-      console.log(error)
       setError('algo no salió bien, contacta con soporte')
       throw error
     }
@@ -103,17 +102,7 @@ const Login = () => {
         }}
       >
         <Container maxWidth="sm">
-          <NextLink
-            href="/"
-            passHref
-          >
-            <Button
-              component="a"
-              startIcon={<ArrowBackIcon fontSize="small" />}
-            >
-              Dashboard
-            </Button>
-          </NextLink>
+
           <form onSubmit={submit}>
             <Box sx={{ my: 3 }}>
               <Typography

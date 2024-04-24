@@ -1,46 +1,29 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, use } from 'react';
 import PerfectScrollbar from 'react-perfect-scrollbar';
-import Alert from '@mui/material/Alert';
-import Stack from '@mui/material/Stack';
+import Alerta from '../alert';
 import CardContent from '@mui/material/CardContent';
 import InfoIcon from '@mui/icons-material/Info';
-import {
-  Box,
-  Card,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TablePagination,
-  TableRow,
-  Typography,
-  Button,
-  CardActionArea, CardActions
-} from '@mui/material';
+import { Box, Card, Table, TableBody, TableCell, TableHead, TableRow, Typography, Button, CardActionArea, CardActions, TextField } from '@mui/material';
 import Modal from '@mui/material/Modal';
-import axios from 'axios';
-import fetchServer from '../../utils/FetchServer'
 import formatStatus from '../../utils/formatStatus';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { useRouter } from 'next/router';
-import { width } from '@mui/system';
 import CancelIcon from '@mui/icons-material/Cancel';
-
-export const Results = ({ urlFetch, tableHead, tableBody, modalKeys, modalValues }) => {
+import MyPagination from '../pagination';
+import Axios from '../../config/axios';
+export const Results = ({ endpoint, tableHead, tableBody, modalKeys, modalValues, setPage, setLimit, page, limit }) => {
   const router = useRouter();
 
-  const [selectedMisionesIds, setSelectedMisionesIds] = useState([]);
-  const [limit, setLimit] = useState(10);
-  const [page, setPage] = useState(0);
+  console.log(tableHead);
+  const [limite, setLimite] = useState(0);
   const [mision, setMision] = useState([]);
   const [columns, setColumns] = useState([]);
-  const [fetched, setFetched] = useState(false);
   const [buttonComplete, setButtonComplete] = useState();
   const [open, setOpen] = useState(false);
   const [item, setItem] = useState({});
-  let message = '';
-
-  const updatedmodalKeys = modalKeys.filter(heading => heading !== "Acciones");
+  const [totalPages, setTotalPages] = useState({});
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
   const mappedArrays = modalKeys.map((key, index) => {
     return { key, value: modalValues[index] };
   });
@@ -51,7 +34,7 @@ export const Results = ({ urlFetch, tableHead, tableBody, modalKeys, modalValues
     top: '50%',
     left: '50%',
     transform: 'translate(-50%, -50%)',
-     maxWith: '80%',
+    maxWith: '80%',
     bgcolor: 'background.paper',
     boxShadow: 24,
     p: 4,
@@ -61,129 +44,153 @@ export const Results = ({ urlFetch, tableHead, tableBody, modalKeys, modalValues
   };
 
   useEffect(() => {
-    async function fetchData() {
-      const response = await axios.get(urlFetch);
-      const data = await response.data
-      if (data) { setFetched(true) }
-      setMision(data);
-      setColumns(tableBody)
-    }
+    setColumns(tableBody)
+  }, []);
 
-    if (fetched == false) { fetchData(); }
-    mision.map(item => {
-      columns.map(column => {
-      })
-    })
-  }, [mision, fetched])
+  useEffect(() => {
+    if (limit != limite) {
+      setPage(1);
+      setLimite(limit);
+    }
+    async function fetchData() {
+
+      const response = await Axios.get(`${endpoint}?page=${page}&limit=${limit}`);
+      const data = await response.data
+      setMision(data.data);
+      setTotalPages(data.last_page);
+    }
+    fetchData();
+  }, [page, limit]);
+
+  useEffect(() => {
+
+    RenderTableBody();
+  }, [mision])
+
 
   const handleOpen = (item) => {
     setItem(item);
     setOpen(true);
-
     let state = parseInt(item.estado);
-
     state !== 3
       ? setButtonComplete(false)
       : setButtonComplete(current => true);
-
   };
 
-  const deleteItem = async (id) => {
-    const response = await fetchServer('DELETE', `${urlFetch}/${id}`)
-    message = response.mensaje
+  /**
+   * 
+   * @param {int} id identificador del recurso.
+   * @param {int} opcion operacion de cambio de estado 1= activar, 2= inactivar, 3= sin completar, 4 eliminar.
+   */
+  const deleteItem = async (id, opcion) => {
+    try {
+      const response = await Axios.delete(`${endpoint}/${id}/${opcion}`);
+      setMessage(response.data.mensaje)
+      console.log(response);
+    } catch (e) {
+      console.error(e);
+      setError('ups! parece que algo ha salido mal');
+    }
   }
 
-  const handleLimitChange = (event) => {
+  const handleLimitChange = async (event) => {
     setLimit(event.target.value);
   };
 
-  const handlePageChange = (event, newPage) => {
-    setPage(newPage);
+  const handlePageChange = (e) => {
+    setPage(e);
   };
+
+  const RenderTableBody = () => {
+    return (
+
+      <TableBody>
+        {mision && mision.map(item => (
+          <TableRow key={item.id}>
+            {columns.map(column => {
+              return (
+                <TableCell key={item.id + column}>
+                  {column === 'estadoId' || column == 'estado'
+                    ? formatStatus(item[column]) : item[column]}
+                </TableCell>
+              )
+            })}
+            <TableCell>
+              <Box display="flex" justifyContent="space-around" alignItems="center">
+                <Button
+                  color="primary"
+                  variant="contained"
+                  onClick={() => handleOpen(item)}
+                >
+                  <InfoIcon /> Detalles
+                </Button>
+                <Button
+                  color="error"
+                  variant="contained"
+                  onClick={() => deleteItem(item.id, 4)}
+                >
+                  <DeleteIcon />
+                  Eliminar
+                </Button>
+              </Box>
+
+            </TableCell>
+
+          </TableRow>
+        ))}
+      </TableBody>
+    )
+  }
 
   return (
     <>
       <Card >
+        <Alerta message={message} setMessage={setMessage} error={error} setError={setError} />
+
         <PerfectScrollbar>
           <Box sx={{ minWidth: 1050 }}>
-            {message && <Stack sx={{ width: '100%' }} spacing={2}>
-              <Alert variant="outlined" severity="success">
-                {message}
-              </Alert></Stack>}
             <Table>
-              <TableHead >
+              <TableHead sx={{ textTransform: 'capitalize' }} >
                 <TableRow >
-                  {tableHead.map(item => (
-                    <TableCell key={item} sx={{color: 'white', backgroundColor: '#ffffff'}} >
-                      {item}
-                    </TableCell>
-                  ))}
+                  {tableHead.map(item => {
+                    return (
+                      <TableCell key={item} sx={{ backgroundColor: '#ffffff' }} >
+                        <Typography variant='body2' sx={{ textTransform: 'capitalize' }}>{item}</Typography>
+                      </TableCell>
+                    )
+                  })}
                 </TableRow>
               </TableHead>
-              <TableBody>
-                {mision.map(item => (
-                  <TableRow key={item.id}>
-                    {columns.map(column => {
-                      return (
-                        <TableCell key={item.id + column}>
-                          {column === 'estadoId' || column == 'estado'
-                             ? formatStatus(item[column]) 
-                            : item[column]}
-                        </TableCell>
-                      )
-                    })}
-                    <TableCell>
-                      <Box display="flex" justifyContent="space-around" alignItems="center">
-                        <Button
-                          color="primary"
-                          variant="contained"
-                          onClick={() => handleOpen(item)}
-                        >
-                          <InfoIcon /> Detalles
-                        </Button>
-                        <Button
-                          color="error"
-                          variant="contained"
-                          onClick={() => deleteItem(item.id)}
-                        >
-                          <DeleteIcon />
-                          eliminar
-                        </Button>
-                      </Box>
-
-                    </TableCell>
-
-                  </TableRow>
-                ))}
-              </TableBody>
+              {mision.length > 0 &&
+                <RenderTableBody />
+              }
             </Table>
           </Box>
         </PerfectScrollbar>
-        <TablePagination
-          component="div"
-          count={mision.length}
+
+        <MyPagination
+          currentPage={page}
+          totalPages={totalPages}
           onPageChange={handlePageChange}
-          onRowsPerPageChange={handleLimitChange}
-          page={page}
-          rowsPerPage={limit}
-          rowsPerPageOptions={[5, 10, 25]}
+          setLimit={setLimit}
+          limit={limit}
         />
       </Card>
-      <Modal 
+
+      <Modal
         open={open}
         onClose={handleClose}
         aria-labelledby="modal-modal-title"
         aria-describedby="modal-modal-description"
       >
         <Box sx={style}>
-          <Card variant="outlined">
+          <Card sx={{position: 'relative'}} variant="outlined">
             <CardActionArea>
               <CardContent>
                 <Typography gutterBottom variant="h5" component="div">
-                  <h4>{item[mappedArrays[0].value]}</h4>
+                  <h4>{item[mappedArrays[0].value]} </h4>
                 </Typography>
                 {mappedArrays.slice(1).map(({ key, value }) => {
-                  // console.log(key, value)
                   const itemValue = key === "Estado" ? formatStatus(item[value]) : item[value];
                   return (
                     <Typography variant="body2" color="text.secondary" key={key}>
@@ -199,14 +206,27 @@ export const Results = ({ urlFetch, tableHead, tableBody, modalKeys, modalValues
                   router.push({
                     pathname: '/misiones-create',
                     query: { item: JSON.stringify(item) }, // Pasando el item como una cadena de consulta
-                  })}}>
+                  })
+                }}>
                   Terminar Misión
                 </Button>
               )}
-              <Button size="small" variant='text' color="error" onClick={handleClose}>
-                <CancelIcon/>
+              <Button
+                color="error"
+                variant="contained"
+                onClick={() => deleteItem(item.id, 2)}
+              >
+                <DeleteIcon />
+                Inactivar
               </Button>
-
+              <Button size="small" variant='text' color="error" onClick={handleClose} sx={{
+                position: 'absolute',
+                top: 8, // Ajusta según necesites
+                right: 8, // Ajusta según necesites
+                zIndex: 1, // Asegura que esté sobre otros elementos si es necesario
+              }}>
+                <CancelIcon />
+              </Button>
             </CardActions>
           </Card>
         </Box>

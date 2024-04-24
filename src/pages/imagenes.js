@@ -1,8 +1,8 @@
 import Head from 'next/head';
 import { Box, Card, Container } from '@mui/material';
 import { DashboardLayout } from '../components/dashboard-layout';
-import { ImagenCard } from '../components/imagenCard';
-import { ImagenFiltros } from '../components/imagenFiltros';
+import { ImagenCard } from '../components/ImagenCard';
+import { Filtro } from '../components/Filtro';
 import { useState } from 'react';
 
 const Page = () => {
@@ -11,7 +11,7 @@ const Page = () => {
     <>
       <Head>
         <title>
-          Imagenes | Material Kit
+          Imagenes
         </title>
       </Head>
       <Box
@@ -22,7 +22,7 @@ const Page = () => {
         }}
       >
         <Container maxWidth={false}>
-          <ImagenFiltros fetche={fetche} SetFetche={SetFetche}/>
+          <Filtro url="misiones" data="nombre" fetche={fetche} SetFetche={SetFetche} label="selecciona una misión"/>
           <br />
           <ImagenCard fetche={fetche}/>
         </Container>

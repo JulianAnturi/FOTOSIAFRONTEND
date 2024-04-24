@@ -203,6 +203,11 @@ export const theme = createTheme({
       primary: '#4A4A4A',
       secondary: '#65748B',
       disabled: 'rgba(55, 65, 81, 0.48)'
+    },
+    white:{
+      primary: '#fff',
+      secondary: '#fff',
+      disabled: '#fff'
     }
   },
   shape: {

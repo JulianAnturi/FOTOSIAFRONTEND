@@ -4,6 +4,7 @@ import { MisionesListResults } from '../components/mision/mision-list-results';
 import { MisionesListToolbar } from '../components/mision/mision-list-toolbar';
 import { DashboardLayout } from '../components/dashboard-layout';
 import Alerta from '../components/alert';
+import FileInput from '../components/forms/fileInput';
 import {
   Box,
   Container,
@@ -20,23 +21,28 @@ import React, { useEffect, useState } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { Router } from 'next/router';
-
+import { API } from '../config/links';
 
 const Page = () => {
 
   const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
 
   const [nombre, setNombre] = useState('');
-  const [error, setError] = useState('');
   const [descripcion, setDescripcion] = useState({});
-
-
+  const [image, setImage] = useState(null);
+  const [userId, setUserId] = useState(null);
 
   const submit = async (e) => {
+    const formData = {
+      'nombre': nombre,
+      'descripcion': descripcion,
+      'userId': userId
+    }
     try {
 
       e.preventDefault();
-      const response = await fetch('http://127.0.0.1:8000/api/modelos', {
+      const response = await fetch(`${API}modelos`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -45,36 +51,35 @@ const Page = () => {
         body: JSON.stringify({
           nombre,
           descripcion,
-          userId: 1
+          userId: 1,
+          image
         })
 
       });
       const content = await response.json();
-      console.log(content)
-      setMessage(content.message)
       setTimeout(() => { setMessage('') }, 5000)
       if (response.status !== 200) {
         // setErrores(Object.values(content.errors).flat());
-      } else {
+        setError('algo salió mal');
+      } else{
+        setMessage('Se ha creado el modelo exitosamente')
       }
     } catch (error) {
       console.log(error)
       throw error
     }
-    console.log('clicked')
   }
   const formik = useFormik({
     initialValues: {
       nombre: '',
       descripcion: '',
+      image: ''
     },
     validationSchema: Yup.object({
       nombre: Yup
         .string()
         .max(255)
         .required('El campo nombre es requerido'),
-
-
       descripcion: Yup
         .string()
         .max(255)
@@ -82,13 +87,6 @@ const Page = () => {
 
     }),
   });
-
-
-  // let  handleFormChange=(newValues)=>{
-
-  // }
-
-
 
   return (
 
@@ -115,7 +113,6 @@ const Page = () => {
           <Card>
             <CardContent>
               <form >
-
                 <TextField
                   error={Boolean(formik.touched.nombre && formik.errors.nombre)}
                   fullWidth
@@ -146,8 +143,7 @@ const Page = () => {
                   variant="outlined"
                   required
                 />
-
-
+                <FileInput setImage={setImage} />
                 <Button
                   color="primary"
                   variant="contained"
@@ -160,10 +156,7 @@ const Page = () => {
               <br />
               <Alerta message={message} setMessage={setMessage} error={error} setError={setError}  />
             </CardContent>
-
-
           </Card>
-
         </Container>
       </Box>
     </>
