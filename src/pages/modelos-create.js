@@ -26,9 +26,9 @@ import { API } from '../config/links';
 const Page = () => {
 
   const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
 
   const [nombre, setNombre] = useState('');
-  const [error, setError] = useState('');
   const [descripcion, setDescripcion] = useState({});
   const [image, setImage] = useState(null);
   const [userId, setUserId] = useState(null);
