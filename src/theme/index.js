@@ -2,12 +2,19 @@ import { createTheme } from '@mui/material';
 
 export const theme = createTheme({
   breakpoints: {
-    values: {
+/*     values: {
       xs: 0,
       sm: 600,
       md: 1000,
       lg: 1200,
       xl: 1920
+    } */
+    values: {
+      xs: 0,
+      sm: 600,
+      md: 1000,
+      lg: 1450,
+      xl: 1800
     }
   },
   components: {
