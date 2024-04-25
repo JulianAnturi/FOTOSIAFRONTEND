@@ -28,7 +28,7 @@ const Page = (step) => {
     <>
       <Head>
         <title>
-          crear misiones | Material Kit
+          crear misiones 
         </title>
       </Head>
       <Box

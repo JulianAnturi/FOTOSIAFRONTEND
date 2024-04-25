@@ -17,43 +17,38 @@ import CustomizedSteppers from '../components/step-content';
 import React, { useEffect, useState } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
-
+import { display } from '@mui/system';
+import { useRouter } from 'next/router';
+import Axios from '../config/axios';
+import Alerta from '../components/alert';
 
 const Page = () => {
 
   const [nombre, setNombre] = React.useState('');
-  const [errores, setErrores] = React.useState('');
   const [Nit, setNit] = React.useState('');
   const [web, setWeb] = React.useState('');
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+  const Router = useRouter();
 
-
+  const cancel = () => {
+    Router
+      .push('/empresas')
+      .catch(console.error);
+  };
   const submit = async (e) => {
     try {
 
       e.preventDefault();
-      const response = await fetch(`${API}empresas`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-        },
-        body: JSON.stringify({
-          nombre,
-          Nit,
-          web,
-          estadoId: 1
-        })
+      const response = await Axios.post(`${API}empresas`, { nombre, Nit, web, estadoId: 1 });
 
-      });
-      const content = await response.json();
 
-       if (response.status !== 200) {
-        // setErrores(Object.values(content.errors).flat());
+      if (response.status == 201) {
+        setMessage(response.data.mensaje)
+        cancel();
       } else {
-        Router
-          .push('/empresas')
-          .catch(console.error);
-      } 
+        setError('Parece que algo ha salido mal' )
+      }
     } catch (error) {
       console.log(error)
       throw error
@@ -119,7 +114,7 @@ const Page = () => {
     <>
       <Head>
         <title>
-          Crear empresas | Material Kit
+          Crear empresas 
         </title>
       </Head>
       <Box
@@ -182,21 +177,26 @@ const Page = () => {
                   // value="Francisco"
                   variant="outlined"
                 />
-                <Button
-                  color="primary"
-                  variant="contained"
-                  onClick={submit}
-                >
-                  Crear Empresa
-                </Button>
+                <Box sx={{ display: 'flex', flexDirection: 'row', paddingTop: 2 }}>
+                  <Button sx={{ marginRight: 1 }}
+                    color="primary"
+                    variant="contained"
+                    onClick={submit}
+                  >
+                    Crear Empresa
+                  </Button>
+                  <Button
+                    color="error"
+                    variant="contained"
+                    onClick={cancel}
+                  >
+                    Cancelar
+                  </Button>
+                </Box>
               </form>
-              {errores && errores.length > 0 && (
-                <div>
-                  {errores.map((error, index) => (
-                    <p key={index} style={{ color: 'red' }}>{error}</p>
-                  ))}
-                </div>
-              )}
+
+              <Alerta message={message} setMessage={setMessage} error={error} setError={setError} />
+
             </CardContent>
           </Card>
 
