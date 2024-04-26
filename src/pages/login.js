@@ -111,14 +111,8 @@ const Login = () => {
               >
                 Inicia sesión
               </Typography>
-              <Typography
-                color="textSecondary"
-                gutterBottom
-                variant="body2"
-              >
-                Inicia Sesión
-              </Typography>
             </Box>
+            {/*   
             <Grid
               container
               spacing={3}
@@ -128,7 +122,7 @@ const Login = () => {
                 xs={12}
                 md={6}
               >
-                <Button
+               <Button
                   color="info"
                   fullWidth
                   startIcon={<FacebookIcon />}
@@ -153,7 +147,7 @@ const Login = () => {
                   variant="contained"
                 >
                   Conectate con Google
-                </Button>
+                </Button> 
               </Grid>
             </Grid>
             <Box
@@ -170,6 +164,7 @@ const Login = () => {
                 o con tu correo electrónico
               </Typography>
             </Box>
+            */}
             <TextField
               error={Boolean(formik.touched.email && formik.errors.email)}
               fullWidth

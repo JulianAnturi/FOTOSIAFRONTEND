@@ -12,7 +12,8 @@ import {
   TableHead,
   TableRow,
   TableSortLabel,
-  Tooltip
+  Tooltip,
+  Typography
 } from '@mui/material';
 import ArrowRightIcon from '@mui/icons-material/ArrowRight';
 import { SeverityPill } from '../severity-pill';
@@ -85,16 +86,16 @@ export const LatestOrders = (props) => (
     <CardHeader title="últimos procesamientos" />
     <PerfectScrollbar>
       <Box sx={{ minWidth: 800 }}>
-        <Table>
-          <TableHead>
+        <Table >
+          <TableHead sx={{ textTransform: 'capitalize' }}>
             <TableRow>
-              <TableCell>
-                Order Ref
+              <TableCell sx={{textTransform: 'capitalize',  backgroundColor: '#ffffff' }}>
+              <Typography variant='body2' sx={{ textTransform: 'capitalize' }}>Fecha</Typography>
               </TableCell>
-              <TableCell>
-                Customer
+              <TableCell sx={{ backgroundColor: '#ffffff', textTransform: 'capitalize' }}>
+                <Typography variant='body2' sx={{ textTransform: 'capitalize' }}>Usuarios</Typography>
               </TableCell>
-              <TableCell sortDirection="desc">
+              <TableCell sortDirection="desc" sx={{ backgroundColor: '#ffffff', textTransform: 'capitalize' }}>
                 <Tooltip
                   enterDelay={300}
                   title="Sort"
@@ -103,12 +104,15 @@ export const LatestOrders = (props) => (
                     active
                     direction="desc"
                   >
-                    Date
+                     <Typography variant='body2' sx={{ textTransform: 'capitalize' }}> Fecha</Typography>
                   </TableSortLabel>
                 </Tooltip>
               </TableCell>
-              <TableCell>
-                Status
+              <TableCell sx={{ backgroundColor: '#ffffff' }}>
+              <Typography variant='body2' sx={{ textTransform: 'capitalize' }}>Estatus</Typography>
+              </TableCell>
+              <TableCell sx={{ backgroundColor: '#ffffff' }}>
+              <Typography variant='body2' sx={{ textTransform: 'capitalize' }}>Etiquetas</Typography>
               </TableCell>
             </TableRow>
           </TableHead>

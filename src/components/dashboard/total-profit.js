@@ -1,7 +1,7 @@
 import { Avatar, Card, CardContent, Grid, Typography } from '@mui/material';
 import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
 
-export const TotalProfit = (props) => {
+export const TotalProfit = ({props, totalUsuarios}) => {
   const capitalText = {textTransform: 'capitalize'}
 return (
   <Card {...props}>
@@ -24,7 +24,7 @@ return (
             color="textPrimary"
             variant="h4"
             >
-            23000
+            {totalUsuarios}
           </Typography>
         </Grid>
         <Grid item>

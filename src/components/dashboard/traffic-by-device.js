@@ -1,9 +1,10 @@
 import { Doughnut } from 'react-chartjs-2';
 import { Box, Card, CardContent, CardHeader, Divider, Typography, useTheme } from '@mui/material';
-import LaptopMacIcon from '@mui/icons-material/LaptopMac';
 import PhoneIcon from '@mui/icons-material/Phone';
 import TabletIcon from '@mui/icons-material/Tablet';
-
+import CheckCircleOutlineIcon  from '@mui/icons-material/CheckCircleOutline';
+import HighlightOffIcon from '@mui/icons-material/HighlightOff';
+import PanToolAltIcon from '@mui/icons-material/PanToolAlt';
 export const TrafficByDevice = (props) => {
   const theme = useTheme();
 
@@ -17,7 +18,7 @@ export const TrafficByDevice = (props) => {
         hoverBorderColor: '#FFFFFF'
       }
     ],
-    labels: ['Desktop', 'Tablet', 'Mobile']
+    labels: ['Cumple', 'No cumple', 'Veredicto manual']
   };
 
   const options = {
@@ -44,28 +45,32 @@ export const TrafficByDevice = (props) => {
 
   const devices = [
     {
-      title: 'Desktop',
+      title: 'Cumple',
       value: 63,
-      icon: LaptopMacIcon,
-      color: '#3F51B5'
+      icon: CheckCircleOutlineIcon,
+      color: '#3F51B5',
+      iconColor: 'primary'
+
     },
     {
-      title: 'Tablet',
+      title: 'No cumple',
       value: 15,
-      icon: TabletIcon,
-      color: '#E53935'
+      icon: HighlightOffIcon,
+      color: '#E53935',
+      iconColor: 'error'
     },
     {
-      title: 'Mobile',
+      title: 'Veredicto manual',
       value: 23,
-      icon: PhoneIcon,
-      color: '#FB8C00'
+      icon: PanToolAltIcon,
+      color: '#FB8C00',
+      iconColor: 'warning'
     }
   ];
 
   return (
     <Card {...props}>
-      <CardHeader title="Uso por dispositivo." />
+      <CardHeader title="Detalle de cumplimiento de imágenes" />
       <Divider />
       <CardContent>
         <Box
@@ -90,7 +95,8 @@ export const TrafficByDevice = (props) => {
             color,
             icon: Icon,
             title,
-            value
+            value,
+            iconColor
           }) => (
             <Box
               key={title}
@@ -99,7 +105,7 @@ export const TrafficByDevice = (props) => {
                 textAlign: 'center'
               }}
             >
-              <Icon color="action" />
+              <Icon fontSize="large" color={iconColor} />
               <Typography
                 color="textPrimary"
                 variant="body1"
