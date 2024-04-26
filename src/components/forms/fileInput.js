@@ -1,22 +1,25 @@
 // import { Button, Input, makeStyles } from '@material-ui/core';
 import { Button, Input } from '@mui/material';
 
-
-/* const useStyles = makeStyles((theme) => ({
-  input: {
-    display: 'none',
-  },
-})); */
-
+/**
+ * 
+ * @param {*} setImage aqui debes unar un useState asi, const [image, setImage] = useState(''); 
+ * @returns retorna la imagen subida en un formato de base64 y lista para enviarse al backend.
+ */
 function FileInput( {setImage} ) {
 //   const classes = useStyles();
     
-  const handleFileChange = (event) => {
-    const file = event.target.files[0];
-    const imageUrl = URL.createObjectURL(file)
-    setImage(imageUrl)
-    // Aquí puedes manejar el archivo como necesites
-    // console.log('Archivo seleccionado:', file);
+  const handleFileChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const base64String = reader.result.replace(/^data:.+;base64,/, '');
+        setImage(base64String);
+        // Aquí puedes enviar la cadena base64 al backend
+      };
+      reader.readAsDataURL(file);
+    }
   };
 
   return (
