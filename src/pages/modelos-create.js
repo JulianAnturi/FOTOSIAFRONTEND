@@ -22,7 +22,6 @@ import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { useRouter } from 'next/router';
 
-import { API } from '../config/links';
 
 const Page = () => {
 
