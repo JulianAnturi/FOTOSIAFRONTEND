@@ -19,8 +19,8 @@ import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import Axios from '../config/axios';
 import Alerta from '../components/alert';
-
-
+import FileInput from '../components/forms/fileInput';
+import { useRouter } from 'next/router';
 
 const Page = () => {
 
@@ -32,7 +32,8 @@ const Page = () => {
   const [modeloId, setModeloId] = useState('');
   const [productoId, setProductoId] = useState('');
   const [message, setMessage] = useState('');
-
+  const [image, setImage] = useState('');
+  const Router = useRouter();
 
   useEffect(() => {
     const obtenerModelos = async () => {
@@ -62,14 +63,14 @@ const Page = () => {
     try {
 
       e.preventDefault();
-      const response = await Axios.post('etiquetas', { nombre, modeloId, productoId});
-      if (response.status == 201) {
+      const response = await Axios.post('etiquetas', { nombre, modeloId, productoId, image });
+      if (response.status == 201 || response.status == 200) {
         setMessage(response.data.mensaje)
         cancel();
       } else {
-        setError('Parece que algo ha salido mal' )
+        setError('Parece que algo ha salido mal')
       }
-    
+
     } catch (error) {
       console.log(error)
       throw error
@@ -158,7 +159,7 @@ const Page = () => {
                     <option></option>
                     {modelos.map((option) => (
                       <option
-                        key={option.nombre}
+                        key={option.id}
                         value={option.id}
                       >
                         {option.nombre}
@@ -193,6 +194,8 @@ const Page = () => {
                 </TextField>
 
               )}
+
+              <FileInput setImage={setImage} />
               <Button
                 color="primary"
                 variant="contained"
