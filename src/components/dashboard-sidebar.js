@@ -197,7 +197,7 @@ export const DashboardSidebar = (props) => {
               href="/"
               passHref
             >
-              <Logo
+              <Logo color="#fff"
                 sx={{
                   height: 62,
                   width: 62,

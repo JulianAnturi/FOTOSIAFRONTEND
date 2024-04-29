@@ -83,7 +83,7 @@ const orders = [
 
 export const LatestOrders = (props) => (
   <Card {...props}>
-    <CardHeader title="últimos procesamientos" />
+    <CardHeader title="Últimos procesamientos" />
     <PerfectScrollbar>
       <Box sx={{ minWidth: 800 }}>
         <Table >

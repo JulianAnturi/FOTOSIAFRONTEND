@@ -18,11 +18,11 @@ const Page = () => {
   const [misionesPorcentaje, setMisionesPorcentaje] = useState(0);
   const [totalUsuarios, setTotalUsuarios] = useState(0);
   const [semanasFotosProcesadas, setSemanasFotosProcesadas] = useState(0);
+  const [ultimasEtiquetas, setultimasEtiquetas] = useState([]);
 
   useEffect(() => {
     const fetchData = async () => {
       const user = JSON.parse(localStorage.getItem('user'))
-      console.log(user.empresaId);
 
       const res = await Axios.get(`dashboard/${user.empresaId}`);
       setMisionesTotales(res.data.misionesTotales);
@@ -31,6 +31,7 @@ const Page = () => {
       setMisionesPorcentaje(res.data.misionesPorcentaje)
       setTotalUsuarios(res.data.totalUsuarios)
       setSemanasFotosProcesadas(res.data.semanasFotosProcesadas)
+      setultimasEtiquetas(res.data.ultimasEtiquetas)
 
       /*setData(res.data.data);
             setCurrentPage(res.data.current_page)
@@ -123,7 +124,7 @@ const Page = () => {
               xl={3}
               xs={12}
             >
-              <LatestProducts sx={{ height: '100%' }} />
+              <LatestProducts ultimasEtiquetas={ultimasEtiquetas} sx={{ height: '100%' }} />
             </Grid>
             <Grid
               item

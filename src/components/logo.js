@@ -4,7 +4,7 @@ import { styled } from '@mui/material/styles';
 export const Logo = styled((props) => {
   const { variant, ...other } = props;
 
-  const color = '#fff';
+  const color = props.color;
 
   return (
     <svg
