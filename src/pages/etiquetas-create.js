@@ -17,23 +17,23 @@ import { fetchServer } from '../utils/FetchServer';
 import React, { useEffect, useState } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
-import { API } from '../config/links';
-import axios from 'axios';
 import Axios from '../config/axios';
-
-
+import Alerta from '../components/alert';
+import FileInput from '../components/forms/fileInput';
+import { useRouter } from 'next/router';
 
 const Page = () => {
 
 
   const [nombre, setNombre] = useState('');
-  const [errores, setErrores] = useState('');
+  const [error, setError] = useState('');
   const [modelos, setModelos] = useState({});
   const [productos, setProductos] = useState({});
   const [modeloId, setModeloId] = useState('');
   const [productoId, setProductoId] = useState('');
   const [message, setMessage] = useState('');
-
+  const [image, setImage] = useState('');
+  const Router = useRouter();
 
   useEffect(() => {
     const obtenerModelos = async () => {
@@ -53,45 +53,24 @@ const Page = () => {
 
     // console.log('modelos: ', modelos)
   }, [])
-  /*   const [formData, setFormData] = useState({});
-    
-    useEffect(() => {
-      console.log('formData actualizado:', formData);
-    }, [formData]);
-  
-    const createResource = ()=>{
-      fetchServer('POST', `${API}etiquetas`, formData)
-    }
-   */
+
+  const cancel = () => {
+    Router
+      .push('/etiquetas')
+      .catch(console.error);
+  };
   const submit = async (e) => {
     try {
 
       e.preventDefault();
-      const response = await fetch(`${API}etiquetas`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-        },
-        body: JSON.stringify({
-          nombre,
-          modeloId,
-          productoId
-        })
-
-
-      });
-
-      const content = await response.json();
-      setMessage(content.message)
-      setTimeout(() => { setMessage('') }, 5000)
-      if (response.status !== 200) {
-        // setErrores(Object.values(content.errors).flat());
+      const response = await Axios.post('etiquetas', { nombre, modeloId, productoId, image });
+      if (response.status == 201 || response.status == 200) {
+        setMessage(response.data.mensaje)
+        cancel();
       } else {
-        Router
-          .push('/etiquetas')
-          .catch(console.error);
+        setError('Parece que algo ha salido mal')
       }
+
     } catch (error) {
       console.log(error)
       throw error
@@ -180,7 +159,7 @@ const Page = () => {
                     <option></option>
                     {modelos.map((option) => (
                       <option
-                        key={option.nombre}
+                        key={option.id}
                         value={option.id}
                       >
                         {option.nombre}
@@ -215,6 +194,8 @@ const Page = () => {
                 </TextField>
 
               )}
+
+              <FileInput setImage={setImage} />
               <Button
                 color="primary"
                 variant="contained"
@@ -223,6 +204,7 @@ const Page = () => {
                 Crear etiqueta
               </Button>
               {/* </form> */}
+              <Alerta message={message} setMessage={setMessage} error={error} setError={setError} />
 
             </CardContent>
           </Card>

@@ -18,6 +18,7 @@ import React, { useEffect, useState } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import Axios from '../config/axios';
+import { useRouter } from 'next/router';
 
 const Page = () => {
 
@@ -25,7 +26,13 @@ const Page = () => {
   const [error, setError] = React.useState('');
   const [message, setMessage] = React.useState('');
   const [cod_producto, setCod_producto] = React.useState('');
+  const Router = useRouter();
 
+  const cancel = () => {
+    Router
+      .push('/productos')
+      .catch(console.error);
+  };
 
   const submit = async (e) => {
     try {
@@ -33,12 +40,12 @@ const Page = () => {
       const response = await Axios.post('productos', { nombre, cod_producto });
       console.log(response);
       setMessage(response.data.mensaje);
-      if (response.status !== 200) {
-        setError("algo salió mal");
+
+      if (response.status == 201) {
+        setMessage(response.data.mensaje)
+        cancel();
       } else {
-        Router
-          .push('/')
-          .catch(console.error);
+        setError('Parece que algo ha salido mal' )
       }
     } catch (error) {
       console.log(error)
@@ -99,7 +106,7 @@ const Page = () => {
     <>
       <Head>
         <title>
-          Crear  | Material Kit
+          Crear
         </title>
       </Head>
       <Box
@@ -157,11 +164,9 @@ const Page = () => {
                   Crear Producto
                 </Button>
               </form>
-              {error  || message (
-                <div>
-                  <Alerta setError={setError} message={message} setMessage={setMessage} error={error}/>
-                </div>
-              )}
+              <div>
+                <Alerta setError={setError} message={message} setMessage={setMessage} error={error} />
+              </div>
             </CardContent>
           </Card>
 

@@ -20,8 +20,8 @@ import CustomizedSteppers from '../components/step-content';
 import React, { useEffect, useState } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
-import { Router } from 'next/router';
-import { API } from '../config/links';
+import { useRouter } from 'next/router';
+
 
 const Page = () => {
 
@@ -33,6 +33,14 @@ const Page = () => {
   const [image, setImage] = useState(null);
   const [userId, setUserId] = useState(null);
 
+  const Router = useRouter();
+
+  const cancel = () => {
+    Router
+      .push('/modelos')
+      .catch(console.error);
+  };
+
   const submit = async (e) => {
     const formData = {
       'nombre': nombre,
@@ -42,27 +50,13 @@ const Page = () => {
     try {
 
       e.preventDefault();
-      const response = await fetch(`${API}modelos`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-        },
-        body: JSON.stringify({
-          nombre,
-          descripcion,
-          userId: 1,
-          image
-        })
+      const response = await Axios.post(`modelos`, { nombre, descripcion,userId, image });
 
-      });
-      const content = await response.json();
-      setTimeout(() => { setMessage('') }, 5000)
-      if (response.status !== 200) {
-        // setErrores(Object.values(content.errors).flat());
-        setError('algo salió mal');
-      } else{
-        setMessage('Se ha creado el modelo exitosamente')
+      if (response.status == 201) {
+        setMessage(response.data.mensaje)
+        cancel();
+      } else {
+        setError('Parece que algo ha salido mal' )
       }
     } catch (error) {
       console.log(error)
@@ -93,7 +87,7 @@ const Page = () => {
     <>
       <Head>
         <title>
-          Crear modelos | Material Kit
+          Crear modelos 
         </title>
       </Head>
       <Box
@@ -144,13 +138,22 @@ const Page = () => {
                   required
                 />
                 <FileInput setImage={setImage} />
-                <Button
-                  color="primary"
-                  variant="contained"
-                  onClick={submit}
-                >
-                  Crear modelo
-                </Button>
+                <Box sx={{ display: 'flex', flexDirection: 'row', paddingTop: 2 }}>
+                  <Button sx={{ marginRight: 1 }}
+                    color="primary"
+                    variant="contained"
+                    onClick={submit}
+                  >
+                    Crear Modelo
+                  </Button>
+                  <Button
+                    color="error"
+                    variant="contained"
+                    onClick={cancel}
+                  >
+                    Cancelar
+                  </Button>
+                </Box>
               </form>
               <br />
               <br />

@@ -35,7 +35,7 @@ const items = [
   {
     href: '/imagenes',
     icon: (<ImageIcon  fontSize='lage' />),
-    title: 'Imagenes',
+    title: 'Imágenes',
     id: 'imagenes',
   },
 
@@ -92,7 +92,7 @@ export const DashboardSidebar = (props) => {
         target: '#misiones'
       },
       {
-        content: <div><h2>Imagenes</h2><p>Aquí podrás encontrar el estatus de tus imagenes, el veredicto y la misión a la que pertenece. </p> </div>,
+        content: <div><h2>Imágenes</h2><p>Aquí podrás encontrar el estatus de tus imágenes, el veredicto y la misión a la que pertenece. </p> </div>,
         placement: 'right',
         target: '#imagenes'
       },
@@ -190,14 +190,14 @@ export const DashboardSidebar = (props) => {
             scrollToFirstStep
             showSkipButton
             showProgress
-            locale={{ skip:<strong>Saltar</strong>, next: 'Siguiente', back: 'Atras', close: 'Cerrar', last: 'cerrar'}}
+            locale={{ skip:<strong>Saltar</strong>, next: 'Siguiente', back: 'Atrás', close: 'Cerrar', last: 'Cerrar'}}
           />
           <Box sx={{ p: 3, position: 'relative' }}>
             <NextLink
               href="/"
               passHref
             >
-              <Logo
+              <Logo color="#fff"
                 sx={{
                   height: 62,
                   width: 62,

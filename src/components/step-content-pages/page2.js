@@ -49,13 +49,14 @@ function Page2Content({ selectedProductId, setSelectedProductId, formMision, set
         <Box sx={{ pt: 3 }}>
           <Grid
             container
-          // spacing={1}
+           spacing={3}
           >
             {products && products.map((product) =>
             (
               <Grid
                 item
                 key={product.id}
+                xl={3}
                 lg={4}
                 md={6}
                 sm={12}

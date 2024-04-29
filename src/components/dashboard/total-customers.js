@@ -2,7 +2,7 @@ import { Avatar, Box, Card, CardContent, Grid, Typography, capitalize } from '@m
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import PeopleIcon from '@mui/icons-material/PeopleOutlined';
 
-export const TotalCustomers = (props) => {
+export const TotalCustomers = ({props, misionesTotales}) => {
   const capitaltext = { textTransform: 'capitalize' };
   return (
 
@@ -21,13 +21,13 @@ export const TotalCustomers = (props) => {
 
               sx={capitaltext}
             >
-              Clientes totales
+              Misiones totales
             </Typography>
             <Typography
               color="textPrimary"
               variant="h4"
             >
-              450
+              {misionesTotales}
             </Typography>
           </Grid>
           <Grid item>
@@ -43,7 +43,7 @@ export const TotalCustomers = (props) => {
             </Avatar>
           </Grid>
         </Grid>
-        <Box
+       {/*  <Box
           sx={{
             alignItems: 'center',
             display: 'flex',
@@ -66,7 +66,7 @@ export const TotalCustomers = (props) => {
           >
             Since last month
           </Typography>
-        </Box>
+        </Box> */}
       </CardContent>
     </Card>
   )
