@@ -7,13 +7,16 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 import Alert from '@mui/material/Alert';
 import SendIcon from '@mui/icons-material/Send';
+import ModalViideo from './ModalViideo';
 
 function Page2Content({ selectedProductId, setSelectedProductId, formMision, setFormMision, setShowNextButton, setMisionCreated, misionCreated, showNextButton, setStepBack, stepBack }) {
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
+  const [openDialog, setOpenDialog] = useState(false)
+
   const form = formMision
   const [products, setProducts] = useState([]);
-  
+
   useEffect(() => {
     const user = JSON.parse(localStorage.getItem('user'));
     const getModelos = async (user) => {
@@ -24,8 +27,10 @@ function Page2Content({ selectedProductId, setSelectedProductId, formMision, set
 
   }, []);
 
-  const ok = (estado)=>{
-    setMessage('Misión '+ estado +', continue con el proceso para activarla ');
+
+
+  const ok = (estado) => {
+    setMessage('Misión ' + estado + ', continue con el proceso para activarla ');
     setTimeout(() => { setMessage('') }, 5000);
     setShowNextButton(true);
   }
@@ -38,6 +43,7 @@ function Page2Content({ selectedProductId, setSelectedProductId, formMision, set
   };
   return (
     <>
+
       <Typography
         sx={{ m: 1 }}
         variant="h4"
@@ -49,7 +55,7 @@ function Page2Content({ selectedProductId, setSelectedProductId, formMision, set
         <Box sx={{ pt: 3 }}>
           <Grid
             container
-           spacing={3}
+            spacing={3}
           >
             {products && products.map((product) =>
             (
@@ -70,12 +76,14 @@ function Page2Content({ selectedProductId, setSelectedProductId, formMision, set
               >
                 <ProductCard
                   product={product}
+                  openDialog={openDialog}
+                  setOpenDialog={setOpenDialog}
                   onClick={() => handleCardClick(product.id)}
                   sx={{
                     minWidth: 340,
                     cursor: 'pointer',
                     border: selectedProductId === product.id ? '2px solid #460BAD' : 'none',
-                    
+
                   }} />
               </Grid>
             ))}
@@ -100,16 +108,16 @@ function Page2Content({ selectedProductId, setSelectedProductId, formMision, set
               form.modeloId
               form.paso = 2;
               if (stepBack > 0) {
-                
-                const res = await  axios.post(`${url}/${stepBack}/${misionCreated.misionId}`, form);
 
-                  ok('actualizada');
-                  // setStepBack(0); 
+                const res = await axios.post(`${url}/${stepBack}/${misionCreated.misionId}`, form);
+
+                ok('actualizada');
+                // setStepBack(0); 
               } else {
                 try {
                   const response = await axios.post(url, form);
                   setMisionCreated(response.data.data)
-                    ok('creada');
+                  ok('creada');
                   setShowNextButton(true)
                 } catch (err) {
                   console.error(err)
