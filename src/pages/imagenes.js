@@ -22,7 +22,7 @@ const Page = () => {
         }}
       >
         <Container maxWidth={false}>
-          <Filtro url="misiones" data="nombre" fetche={fetche} SetFetche={SetFetche} label="selecciona una misión"/>
+          <Filtro url="misiones-imagenes" data="nombre" fetche={fetche} SetFetche={SetFetche} label="selecciona una misión"/>
           <br />
           <ImagenCard fetche={fetche}/>
         </Container>

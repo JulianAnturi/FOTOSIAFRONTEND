@@ -16,7 +16,7 @@ import { API } from '../config/links';
  */
 export const Filtro = ({ SetFetche,url,label,data }) => {
 
-
+console.log(data);
   return (
     <Card sx={{ padding: '20px' }}>
       <Grid container spacing={2}>
