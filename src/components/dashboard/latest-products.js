@@ -28,7 +28,7 @@ export const LatestProducts = (props) => {
           >
             <ListItemAvatar>
               <img
-                alt={product.name}
+                alt="etiqueta"
                 src={product.imageUrl}
                 style={{
                   height: 48,

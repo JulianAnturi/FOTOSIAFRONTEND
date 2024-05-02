@@ -27,7 +27,7 @@ export const TasksProgress = ({props, misionesPorcentaje}) => {
             color="textPrimary"
             variant="h4"
           >
-            {misionesPorcentaje}%
+            {Math.floor(misionesPorcentaje)}%
           </Typography>
         </Grid>
         <Grid item>

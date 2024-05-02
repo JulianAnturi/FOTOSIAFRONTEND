@@ -5,13 +5,14 @@ import TabletIcon from '@mui/icons-material/Tablet';
 import CheckCircleOutlineIcon  from '@mui/icons-material/CheckCircleOutline';
 import HighlightOffIcon from '@mui/icons-material/HighlightOff';
 import PanToolAltIcon from '@mui/icons-material/PanToolAlt';
-export const TrafficByDevice = (props) => {
+export const TrafficByDevice = ({cumplimiento},props) => {
   const theme = useTheme();
+  console.log(cumplimiento);
 
   const data = {
     datasets: [
       {
-        data: [63, 15, 22],
+        data: [cumplimiento.cumple, cumplimiento.no_cumple,cumplimiento.manual],
         backgroundColor: ['#3F51B5', '#e53935', '#FB8C00'],
         borderWidth: 8,
         borderColor: '#FFFFFF',
@@ -46,7 +47,7 @@ export const TrafficByDevice = (props) => {
   const devices = [
     {
       title: 'Cumple',
-      value: 63,
+      value: cumplimiento.cumple,
       icon: CheckCircleOutlineIcon,
       color: '#3F51B5',
       iconColor: 'primary'
@@ -54,14 +55,14 @@ export const TrafficByDevice = (props) => {
     },
     {
       title: 'No cumple',
-      value: 15,
+      value: cumplimiento.no_cumple,
       icon: HighlightOffIcon,
       color: '#E53935',
       iconColor: 'error'
     },
     {
       title: 'Veredicto manual',
-      value: 23,
+      value: cumplimiento.manual,
       icon: PanToolAltIcon,
       color: '#FB8C00',
       iconColor: 'warning'
