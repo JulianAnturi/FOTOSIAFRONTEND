@@ -20,6 +20,7 @@ const Page = () => {
   const [semanasFotosProcesadas, setSemanasFotosProcesadas] = useState(0);
   const [ultimasEtiquetas, setultimasEtiquetas] = useState([]);
   const [cumplimiento, setCumplimiento] = useState([]);
+  const [uPTabla, setUPTabla] = useState([]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -34,6 +35,7 @@ const Page = () => {
       setSemanasFotosProcesadas(res.data.semanasFotosProcesadas)
       setultimasEtiquetas(res.data.ultimasEtiquetas)
       setCumplimiento(res.data.cumplimiento); 
+      setUPTabla(res.data.uPTabla);
 
       /*setData(res.data.data);
             setCurrentPage(res.data.current_page)
@@ -45,7 +47,7 @@ const Page = () => {
   useEffect(() => {
 
   }, [misionesTotales]);
-  console.log(misionesTotales);
+
   return (
     <>
       <Head>
@@ -136,7 +138,7 @@ const Page = () => {
               xl={9}
               xs={12}
             >
-              <LatestOrders />
+              <LatestOrders uPTabla={uPTabla} />
             </Grid>
           </Grid>
         </Container>

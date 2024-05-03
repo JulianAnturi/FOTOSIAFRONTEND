@@ -3,7 +3,8 @@ import { Box, Button, Card, CardContent, CardHeader, Divider, useTheme } from '@
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import ArrowRightIcon from '@mui/icons-material/ArrowRight';
 
-export const Sales = ({props, semanasFotosProcesadas}) => {
+export const Sales = ({ props, semanasFotosProcesadas }) => {
+  const sfp = semanasFotosProcesadas;
   const theme = useTheme();
 
   const data = {
@@ -14,11 +15,11 @@ export const Sales = ({props, semanasFotosProcesadas}) => {
         barThickness: 12,
         borderRadius: 4,
         categoryPercentage: 0.5,
-        data: [18, 5, 19, 27, 29, 19, 20],
-        label: 'Esta semana',
+        data: [sfp.Monday, sfp.Tuesday, sfp.Wednesday, sfp.Thursday, sfp.Friday, sfp.Saturday, sfp.Sunday],
+        label: 'Semana',
         maxBarThickness: 10
       },
-      {
+/*       {
         backgroundColor: '#EEEEEE',
         barPercentage: 0.5,
         barThickness: 12,
@@ -27,7 +28,7 @@ export const Sales = ({props, semanasFotosProcesadas}) => {
         data: [11, 20, 12, 29, 30, 25, 13],
         label: 'semana pasada',
         maxBarThickness: 10
-      }
+      } */
     ],
     labels: ['Lunes', 'Martes', 'Miercoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo']
   };
@@ -84,14 +85,7 @@ export const Sales = ({props, semanasFotosProcesadas}) => {
   return (
     <Card {...props}>
       <CardHeader
-        action={(
-          <Button
-            endIcon={<ArrowDropDownIcon fontSize="small" />}
-            size="small"
-          >
-            úlitmos 7 días
-          </Button>
-        )}
+
         title="Últimos procesamientos"
       />
       <Divider />
@@ -108,7 +102,6 @@ export const Sales = ({props, semanasFotosProcesadas}) => {
           />
         </Box>
       </CardContent>
-      <Divider />
       <Box
         sx={{
           display: 'flex',
@@ -116,13 +109,7 @@ export const Sales = ({props, semanasFotosProcesadas}) => {
           p: 2
         }}
       >
-        <Button
-          color="primary"
-          endIcon={<ArrowRightIcon fontSize="small" />}
-          size="small"
-        >
-          Detalles
-        </Button>
+
       </Box>
     </Card>
   );
