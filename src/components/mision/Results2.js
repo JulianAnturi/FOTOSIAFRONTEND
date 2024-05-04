@@ -17,7 +17,7 @@ import { LastPage } from '@mui/icons-material';
 export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValues, setPage, setLimit, page, limit, data, setData, paginacion, setPaginacion, searchItem, state, startDate, endDate }) => {
   const router = useRouter();
 
-
+  const [refresh, setRefresh] = useState(0)
   const [limite, setLimite] = useState(0);
   const [columns, setColumns] = useState([]);
   const [buttonComplete, setButtonComplete] = useState();
@@ -77,7 +77,7 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
       });
     }
     fetchData();
-  }, [page, limit, searchItem, state, startDate, endDate]);
+  }, [page, limit, searchItem, state, startDate, endDate, refresh]);
 
   useEffect(() => {
 
@@ -101,8 +101,10 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
    */
   const deleteItem = async (id, opcion) => {
     try {
+
       const response = await Axios.delete(`${endpoint}/${id}/${opcion}`);
       setMessage(response.data.mensaje)
+      setRefresh(refresh + 1);
       console.log(response);
     } catch (e) {
       console.error(e);

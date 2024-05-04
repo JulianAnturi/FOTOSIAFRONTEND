@@ -7,7 +7,6 @@ import HighlightOffIcon from '@mui/icons-material/HighlightOff';
 import PanToolAltIcon from '@mui/icons-material/PanToolAlt';
 export const TrafficByDevice = ({cumplimiento},props) => {
   const theme = useTheme();
-  console.log(cumplimiento);
 
   const data = {
     datasets: [
