@@ -8,20 +8,22 @@ import { useEffect, useRef, useState } from 'react';
 import axios from 'axios';
 import moment from 'moment/moment';
 import { API } from '../config/links';
-
-
+import Axios from '../config/axios';
+import Alerta from '../components/alert';
 const detalles = (props) => {
   let id_im = parseInt(localStorage.getItem("id-Im"));
 
   //get values 
   const [image, setImage] = useState("");
   const [urlImage, setUrlImage] = useState("");
-
+  const [explicacion, setExplicacion] = useState("");
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
   const [cs, setCs] = useState([]);
   const [backup, setBackup] = useState([]);
   const [newList, setNewList] = useState([]);
   const [coordinates, setCoordinates] = useState([]);
-
+  const [refresh, setRefresh] = useState(0);
   //referer
   const canvasRef = useRef(null);
   //binary
@@ -29,6 +31,12 @@ const detalles = (props) => {
 
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
+  const handleChange = (e) => {
+    setExplicacion(e.target.value);
+  };
+  useEffect(() => {
+
+  }, [explicacion]);
 
   const getImage = async () => {
     try {
@@ -181,35 +189,36 @@ const detalles = (props) => {
     setCs([...newCs]);
   };
 
-  const updateVerdict = () => {
-    // const data = {
-    //   IdImage: image.id,
-    //   IdUser: user.id,
-    //   Update: image.verdict ? false : true,
-    // };
-    // Axios.put(`${UPDATE_VERDICT}${image.id}`, data)
-    //   .then((res) => {
-    //     toasted.notify(res.data.message);
-    //     setUpdate(!update);
-    //   })
-    //   .catch((err) => {
-    //     console.log(err);
-    //   })
-    //   .finally(() => {
-    //     handleClose();
-    //   });
+  const updateVerdict = async () => {
+    if( explicacion.length  == 0 ) {
+      return setError('por favor ingresa una explicación');
+    }
+    const data = {
+      id: image.id,
+      explicacion: explicacion
+    };
+    const response = await Axios.patch('change-veredict', data)
+    console.log(response);
+    if (response.status == 200) {
+      setMessage(response.data);
+      setRefresh(refresh + 1);
+    } else {
+      console.log(response.data);
+      setError('algo salió mal')
+    }
+
   };
 
   useEffect(() => {
     getImage();
     getCoordinates();
-  }, [id_im]);
+  }, [id_im,refresh]);
 
   return (
     <>
       <Head>
         <title>
-          Detalle de imagen | Material Kit
+          Detalle de imagen
         </title>
       </Head>
       <Box>
@@ -248,9 +257,9 @@ const detalles = (props) => {
                       <tbody>
                         {coordinates.map((c, i) => (
                           <tr key={i}>
-                            <td className="text-center" style={{color: 'black'}}>{c.nombre}</td>
-                            <td className="text-center" style={{color: 'black'}}>{c.count}</td>
-                            <td className="text-center" style={{color: 'black'}}>{c.participacion}</td>
+                            <td className="text-center" style={{ color: 'black' }}>{c.nombre}</td>
+                            <td className="text-center" style={{ color: 'black' }}>{c.count}</td>
+                            <td className="text-center" style={{ color: 'black' }}>{c.participacion}</td>
                             {/* <td className="text-center">
                               {((c.count * 100) / handleTotal()).toFixed(1) + " %"}
                             </td> */}
@@ -289,10 +298,10 @@ const detalles = (props) => {
                     <h4>Información del cliente</h4>
                     <div className="content-information-client">
                       <div className='border-card'>
-                        <Card sx={{padding: '10px'}} >
+                        <Card sx={{ padding: '10px' }} >
                           <p className="font-negrilla">
                             Mision:{" "}
-                             <span className="font-normal_2">{image.nombre}</span>
+                            <span className="font-normal_2">{image.nombre}</span>
                           </p>
                           <p className="font-negrilla">
                             Hora Captura:{" "}
@@ -426,11 +435,23 @@ const detalles = (props) => {
         <div className="estructura">
           <div className="estructura-content">
             <h4>¿Cambiar veredicto?</h4>
-            <p>¿Estás seguro de que quieres cambiar el veredicto de la imagen?</p>
+            <p>¿Estás seguro de que quieres cambiar el veredicto de la imágen?</p>
+            <TextField
+              fullWidth
+              label="ingresa una explicación"
+              margin="normal"
+              name="password"
+              onChange={handleChange}
+              type="text"
+              value={explicacion}
+              variant="outlined"
+            />
             <div className="btn-veredict">
               <button className="btn btn-primary" onClick={updateVerdict}>Sí</button>
               <button className="btn btn-secondary" onClick={handleClose}>No</button>
             </div>
+            <br/>
+          <Alerta message={message} setMessage={setMessage} error={error} setError={setError} />
           </div>
         </div>
       </Modal>
