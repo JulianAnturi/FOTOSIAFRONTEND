@@ -28,7 +28,6 @@ const Page = () => {
       // ${user.empresaId}
       const res = await Axios.get(`dashboard/${user.empresaId}`);
       setMisionesTotales(res.data.mision.misionestotales);
-      console.log(res);
       setImagenesProcesadas(res.data.imagenesProcesadas)
       setMisionesPorcentaje(res.data.mision.misionesPorcentaje)
       setTotalUsuarios(res.data.totalUsuarios)
