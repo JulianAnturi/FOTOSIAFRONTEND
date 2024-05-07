@@ -56,13 +56,13 @@ const Register = () => {
       console.log(content);
       // setMessage(content.data.mensaje);
       if (response.status == 200 || response.status == 201) {
-        
+        console.log('im in ')
         let date = new Date();
         date.setTime(date.getTime() + (12 * 60 * 60 * 1000));
         let expires = "; expires=" + date.toUTCString();
         document.cookie = "help=true" + expires + "; path=/";
-        Router
-          .push('/')
+ /*       Router
+          .push('/') */
       }else {
         setError('Ups ocurrió un error');
       }
