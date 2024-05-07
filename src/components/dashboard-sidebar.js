@@ -73,8 +73,55 @@ const items = [
 ];
 
 export const DashboardSidebar = (props) => {
+
+  const [help, setHelp] = useState(false);
+  const [empresa, setEmpresa] = useState();
+  const colors = theme.palette;
+  const primary = colors.primary.main;
+  const primaryLigth = colors.primary.light;
+
+
+  const { open, onClose } = props;
+  const router = useRouter();
+  const lgUp = useMediaQuery((theme) => theme.breakpoints.up('lg'), {
+    defaultMatches: true,
+    noSsr: false
+  });
+
+  useEffect(() => {
+    const helpCookie = document.cookie.split(';').find(cookie => cookie.trim().startsWith('help='));
+    if (helpCookie) {
+      setHelp(true);
+    }
+    const empresa = JSON.parse(localStorage.getItem('user'));
+    if (!empresa || !empresa.empresaId) return; // Asegúrate de que los datos necesarios están disponibles
+  
+    const fetchEmpresa = async () => {
+      const res = await Axios.get(`empresas/${empresa.empresaId}`);
+      setEmpresa(res.data.nombre);
+    };
+  
+    fetchEmpresa();
+  
+    const handleLoad = () => {
+      const dashboard = document.getElementById('dashboard');
+      console.log(dashboard);
+    };
+  
+    window.onload = handleLoad;
+  
+    // Limpiar el efecto para remover el manejador onload
+    return () => {
+      window.onload = null;
+    };
+  }, []);
+  console.log(help);
+
+  useEffect(() => {
+      
+  }, [router.isReady, open, onClose]); // Incluye todas las dependencias relevantes
   const [{ run, steps }, setState] = useState({
-    run: true,
+    run: help,
     steps: [
       {
         content: <div> <h2>Bienvenido a VisionBit!</h2><p>En esta aplicación trabajamos para reconocer los productos de tu empresa  </p> </div>,
@@ -101,7 +148,7 @@ export const DashboardSidebar = (props) => {
         placement: 'right',
         target: '#configuracion'
       },
-/*       {
+      {
         content: <div><h2>empresas</h2><p>Aquí podrás encontrar todas las empresas</p> </div>,
         locale: { skip: <strong>Saltar</strong> },
         placement: 'right',
@@ -119,52 +166,8 @@ export const DashboardSidebar = (props) => {
         placement: 'right',
         target: '#modelos'
       },
- */
     ],
   });
-  const [empresa, setEmpresa] = useState();
-  const colors = theme.palette;
-  const primary = colors.primary.main;
-  const primaryLigth = colors.primary.light;
-
-  const { open, onClose } = props;
-  const router = useRouter();
-  const lgUp = useMediaQuery((theme) => theme.breakpoints.up('lg'), {
-    defaultMatches: true,
-    noSsr: false
-  });
-
-  useEffect(() => {
-    const empresa = JSON.parse(localStorage.getItem('user'));
-    if (!empresa || !empresa.empresaId) return; // Asegúrate de que los datos necesarios están disponibles
-  
-    const fetchEmpresa = async () => {
-      const res = await Axios.get(`empresas/${empresa.empresaId}`);
-      setEmpresa(res.data.nombre);
-    };
-  
-    fetchEmpresa();
-  
-    const handleLoad = () => {
-      const dashboard = document.getElementById('dashboard');
-      console.log(dashboard);
-    };
-  
-    window.onload = handleLoad;
-  
-    // Limpiar el efecto para remover el manejador onload
-    return () => {
-      window.onload = null;
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!router.isReady) return;
-  
-    if (open) {
-      onClose?.(); // Usando el operador opcional para llamar onClose si está definido
-    }
-  }, [router.isReady, open, onClose]); // Incluye todas las dependencias relevantes
   
   const content = (
     <>
@@ -177,21 +180,24 @@ export const DashboardSidebar = (props) => {
         }}
       >
         <div>
-          <Joyride
+          {help &&  (
+
+            <Joyride
             styles={{
               options: {
-                zIndex: 10000, // Asegúrate de que este valor es más alto que cualquier otro z-index en tu app
+                zIndex: 101, // Asegúrate de que este valor es más alto que cualquier otro z-index en tu app
               },
             }}
             continuous
-            run={run}
+            run={true}
             steps={steps}
             hideCloseButton
             scrollToFirstStep
             showSkipButton
             showProgress
             locale={{ skip:<strong>Saltar</strong>, next: 'Siguiente', back: 'Atrás', close: 'Cerrar', last: 'Cerrar'}}
-          />
+            />
+          )}
           <Box sx={{ p: 3, position: 'relative' }}>
             <NextLink
               href="/"

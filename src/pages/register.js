@@ -16,10 +16,17 @@ import {
   TextField,
   Typography
 } from '@mui/material';
-import Alerta from'../components/alert';
+import Alerta from '../components/alert';
 import Axios from '../config/axios';
+import Cookies from 'universal-cookie';
+
+
+
 
 const Register = () => {
+
+
+
   // const [error, setError] = useState(null);
   const [errores, setErrores] = useState([]);
   const [username, setUsername] = useState('');
@@ -27,7 +34,6 @@ const Register = () => {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
-
 
 
   const submit = async (e) => {
@@ -44,21 +50,28 @@ const Register = () => {
         'estado': 1,
         'telefono': 1233456
       };
-      const response = await Axios.post(`register`,form);
+      const response = await Axios.post(`register`, form);
+      console.log(response.status);
       const content = response
       console.log(content);
-      setMessage(content.data.mensaje);
-
-      if (response.status !== 200) {
-        setError('ups ocurrio un error');
-      } else {
-        Router
-          .push('/')
-          .catch(console.error);
+      // setMessage(content.data.mensaje);
+      if (response.status == 200 || response.status == 201) {
+        console.log('im in ')
+        let date = new Date();
+        date.setTime(date.getTime() + (12 * 60 * 60 * 1000));
+        let expires = "; expires=" + date.toUTCString();
+        document.cookie = "help=true" + expires + "; path=/";
+ /*       Router
+          .push('/') */
+      }else {
+        setError('Ups ocurrió un error');
       }
     } catch (error) {
-      console.log(error)
-      throw error
+      if(error.response.status == 422){
+        setError('el nombre de usuario o el correo electrónico ya existe');
+      }else{
+        throw error
+      }
     }
   }
 
@@ -246,7 +259,7 @@ const Register = () => {
           </Typography>
         </form>
         <Alerta message={message} setMessage={setMessage} error={error} setError={setError} />
-      
+
       </Container>
     </Box>
   </>;

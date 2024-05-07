@@ -1,25 +1,43 @@
 import Head from 'next/head';
 import { Box, Container } from '@mui/material';
-import { Toolbar } from '../components/Toolbar';
+import { Toolbar2 } from '../components/Toolbar2';
 import { DashboardLayout } from '../components/dashboard-layout';
-import { Results } from '../components/mision/Results';
-import { useState } from 'react';
+import { Results2 } from '../components/mision/Results2';
+import { useState, useEffect } from 'react';
 
-
-const tableHead = ['nombre','cod_producto'];
-const tableBody = ['nombre','cod_producto'];
-const modalKeys = ['nombre','cod_producto'];
-const modalValues = ['nombre','cod_producto'];
+const titulo = 'Productos';
+const tituloSingular = 'producto';
+const tableHead = ['nombre', 'cod_producto'];
+const tableBody = ['nombre', 'cod_producto'];
+const modalKeys = ['nombre', 'cod_producto'];
+const modalValues = ['nombre', 'cod_producto'];
 
 const Page = () => {
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(5);
+  const [data, setData] = useState([]);
+  const [searchItem, setSearchItem] = useState('');
+  const [state, setState] = useState('');
+  const [startDate, setStartDate] = useState('');
+  const [endDate, setEndDate] = useState('');
+
+
+  const [paginacion, setPaginacion] = useState({
+    currentPage: 1,
+    lastPage: 1,
+    nextPageUrl: null,
+    prevPageUrl: null,
+  });
+
+
+
+
   return (
 
     <>
       <Head>
         <title>
-          Empresas
+          {titulo}
         </title>
       </Head>
       <Box
@@ -30,13 +48,22 @@ const Page = () => {
         }}
       >
         <Container maxWidth={false}>
-          <Toolbar
-            title="Productos"
-            subtitle="Productos"
-            urlButton="/productos-create" />
+          <Toolbar2
+            searchItem={searchItem}
+            setSearchItem={setSearchItem}
+            title={titulo}
+            subtitle={tituloSingular}
+            urlButton={'/' + titulo.toLocaleLowerCase() + '-create'}
+            state={state}
+            setState={setState}
+            startDate={startDate}
+            setStartDate={setStartDate}
+            endDate={endDate}
+            setEndDate={setEndDate}
+          />
           <Box sx={{ mt: 3 }}>
-            <Results
-              endpoint='productos'
+            <Results2
+              endpoint={titulo.toLocaleLowerCase()}
               tableHead={tableHead}
               tableBody={tableBody}
               modalKeys={modalKeys}
@@ -45,6 +72,14 @@ const Page = () => {
               page={page}
               limit={limit}
               setLimit={setLimit}
+              setData={setData}
+              data={data}
+              paginacion={paginacion}
+              setPaginacion={setPaginacion}
+              searchItem={searchItem}
+              state={state}
+              startDate={startDate}
+              endDate={endDate}
             />
           </Box>
         </Container>

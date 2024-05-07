@@ -1,6 +1,7 @@
 import { format } from 'date-fns';
 import { v4 as uuid } from 'uuid';
 import PerfectScrollbar from 'react-perfect-scrollbar';
+import formatVeredict from '../../utils/formatVeredict';
 import {
   Box,
   Button,
@@ -81,86 +82,63 @@ const orders = [
   }
 ];
 
-export const LatestOrders = (props) => (
-  <Card {...props}>
-    <CardHeader title="Últimos procesamientos" />
-    <PerfectScrollbar>
-      <Box sx={{ minWidth: 800 }}>
-        <Table >
-          <TableHead sx={{ textTransform: 'capitalize' }}>
-            <TableRow>
-              <TableCell sx={{textTransform: 'capitalize',  backgroundColor: '#ffffff' }}>
-              <Typography variant='body2' sx={{ textTransform: 'capitalize' }}>Fecha</Typography>
-              </TableCell>
-              <TableCell sx={{ backgroundColor: '#ffffff', textTransform: 'capitalize' }}>
-                <Typography variant='body2' sx={{ textTransform: 'capitalize' }}>Usuarios</Typography>
-              </TableCell>
-              <TableCell sortDirection="desc" sx={{ backgroundColor: '#ffffff', textTransform: 'capitalize' }}>
-                <Tooltip
-                  enterDelay={300}
-                  title="Sort"
-                >
-                  <TableSortLabel
-                    active
-                    direction="desc"
-                  >
-                     <Typography variant='body2' sx={{ textTransform: 'capitalize' }}> Fecha</Typography>
-                  </TableSortLabel>
-                </Tooltip>
-              </TableCell>
-              <TableCell sx={{ backgroundColor: '#ffffff' }}>
-              <Typography variant='body2' sx={{ textTransform: 'capitalize' }}>Estatus</Typography>
-              </TableCell>
-              <TableCell sx={{ backgroundColor: '#ffffff' }}>
-              <Typography variant='body2' sx={{ textTransform: 'capitalize' }}>Etiquetas</Typography>
-              </TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {orders.map((order) => (
-              <TableRow
-                hover
-                key={order.id}
-              >
-                <TableCell>
-                  {order.ref}
+export const LatestOrders = ({ uPTabla, props }) => {
+  // const uPTabla = props.uPTabla;
+  return (
+    <Card {...props}>
+      <CardHeader title="Últimos procesamientos" />
+      <PerfectScrollbar>
+        <Box sx={{ minWidth: 800 }}>
+          <Table >
+            <TableHead sx={{ textTransform: 'capitalize' }}>
+              <TableRow>
+                <TableCell sx={{ textTransform: 'capitalize', backgroundColor: '#ffffff' }}>
+                  <Typography variant='body2' sx={{ textTransform: 'capitalize' }}>Fecha</Typography>
                 </TableCell>
-                <TableCell>
-                  {order.customer.name}
+                <TableCell sx={{ backgroundColor: '#ffffff', textTransform: 'capitalize' }}>
+                  <Typography variant='body2' sx={{ textTransform: 'capitalize' }}>Nombre Misión</Typography>
                 </TableCell>
-                <TableCell>
-                  {format(order.createdAt, 'dd/MM/yyyy')}
+                <TableCell sortDirection="desc" sx={{ backgroundColor: '#ffffff', textTransform: 'capitalize' }}>
+                  <Typography variant='body2' sx={{ textTransform: 'capitalize' }}> Veredicto</Typography>
                 </TableCell>
-                <TableCell>
-                  <SeverityPill
-                    color={(order.status === 'delivered' && 'success')
-                    || (order.status === 'refunded' && 'error')
-                    || 'warning'}
-                  >
-                    {order.status}
-                  </SeverityPill>
+                <TableCell sx={{ backgroundColor: '#ffffff' }}>
+                  <Typography variant='body2' sx={{ textTransform: 'capitalize' }}>Usuario</Typography>
                 </TableCell>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </Box>
-    </PerfectScrollbar>
-    <Box
-      sx={{
-        display: 'flex',
-        justifyContent: 'flex-end',
-        p: 2
-      }}
-    >
-      <Button
-        color="primary"
-        endIcon={<ArrowRightIcon fontSize="small" />}
-        size="small"
-        variant="text"
+            </TableHead>
+            <TableBody>
+              {uPTabla.map((uPTabla) => (
+                <TableRow
+                  hover
+                  key={uPTabla.id}
+                >
+                  <TableCell>
+                    {uPTabla.updatedAt}
+                  </TableCell>
+                  <TableCell>
+                    {uPTabla.mision}
+                  </TableCell>
+                  <TableCell>
+                  {formatVeredict(uPTabla.veredicto,uPTabla.procesado)}
+                  </TableCell>
+                    <TableCell>
+                      {uPTabla.usuario}
+                    </TableCell>
+
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </Box>
+      </PerfectScrollbar>
+      <Box
+        sx={{
+          display: 'flex',
+          justifyContent: 'flex-end',
+          p: 2
+        }}
       >
-        View all
-      </Button>
-    </Box>
-  </Card>
-);
+      </Box>
+    </Card>
+  );
+}

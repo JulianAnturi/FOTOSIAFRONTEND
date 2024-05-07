@@ -22,7 +22,7 @@ const Page = () => {
     <>
       <Head>
         <title>
-          Modelos | Material Kit
+          Modelos
         </title>
       </Head>
       <Box
@@ -35,7 +35,7 @@ const Page = () => {
         <Container maxWidth={false}>
           <Toolbar
             title="Modelos"
-            subtitle="Modelos"
+            subtitle="Modelo"
             urlButton="/modelos-create" />
           <Box sx={{ mt: 3 }}>
             <Results

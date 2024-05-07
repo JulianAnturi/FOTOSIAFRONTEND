@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
-import { Avatar, Box, Divider, Grid } from '@mui/material';
+import { Avatar, Box, Divider, Grid, Icon, Tooltip } from '@mui/material';
 import { Clock as ClockIcon } from '../../icons/clock';
+import InfoIcon from '@mui/icons-material/Info';
 import { Download as DownloadIcon } from '../../icons/download';
 // import * as React from 'react';
 import Card from '@mui/material/Card';
@@ -8,14 +9,30 @@ import CardContent from '@mui/material/CardContent';
 import CardMedia from '@mui/material/CardMedia';
 import Typography from '@mui/material/Typography';
 import { Button, CardActionArea, CardActions } from '@mui/material';
-import { WEB} from '../../config/links';
-export const ProductCard = ({ product, onClick, ...rest }) => {
-  const capitalizeText = { textTransform: 'capitalize'}
+import { WEB } from '../../config/links';
+import ModalViideo from '../step-content-pages/ModalViideo';
+
+
+
+export const ProductCard = ({ product, onClick, setOpenDialog, openDialog, ...rest }) => {
+  const capitalizeText = { textTransform: 'capitalize' }
+  console.log(product);
+  const handleCloseDialog = () => {
+    setOpenDialog(false);
+  };
+
   return (
     <>
+      <ModalViideo
+        openDialog={openDialog}
+        handleCloseDialog={handleCloseDialog}
+        dialogContent={product.urlVideo}
+
+        // se requiere un link para el video
+        // dialogContent={product.linkVideo}
+      />
       <Card sx={{
         maxWidth: 345,
-
         display: 'flex',
         gap: 2,
         flexDirection: 'column',
@@ -26,11 +43,17 @@ export const ProductCard = ({ product, onClick, ...rest }) => {
         ...rest.sx
       }}
         onClick={() => onClick && onClick(product.id)}>
+
         <CardActionArea>
+          <Icon sx={{ position: 'absolute', marginTop: 2, right: 15, width: '10%', height: '4vh' }} onClick={() => setOpenDialog(true)} >
+            <Tooltip title="Explicación de modelo">
+              <InfoIcon style={{ color: "white", fontSize: 30 }} />
+            </Tooltip>
+          </Icon>
           <CardMedia
             component="img"
             height="140"
-            image={`${WEB}storage/` + product.image}
+            image={product.url}
             alt={product.descriptionImage}
           />
           <CardContent>

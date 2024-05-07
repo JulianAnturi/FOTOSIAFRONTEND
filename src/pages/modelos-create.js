@@ -1,7 +1,5 @@
 import Head from 'next/head';
 // import { CustomerListResults } from '../components/customer/customer-list-results';
-import { MisionesListResults } from '../components/mision/mision-list-results';
-import { MisionesListToolbar } from '../components/mision/mision-list-toolbar';
 import { DashboardLayout } from '../components/dashboard-layout';
 import Alerta from '../components/alert';
 import FileInput from '../components/forms/fileInput';
@@ -12,15 +10,13 @@ import {
   Card,
   CardContent,
   TextField,
-  InputAdornment,
-  SvgIcon, Typography
+  Typography
 } from '@mui/material';
-import { fetchServer } from '../utils/FetchServer';
-import CustomizedSteppers from '../components/step-content';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect,useState } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { useRouter } from 'next/router';
+import Axios from '../config/axios';
 
 
 const Page = () => {
@@ -35,6 +31,10 @@ const Page = () => {
 
   const Router = useRouter();
 
+  useEffect(()=>{
+    let userId = JSON.parse(localStorage.getItem('user')).id;
+    setUserId(userId);
+  });
   const cancel = () => {
     Router
       .push('/modelos')
@@ -45,7 +45,8 @@ const Page = () => {
     const formData = {
       'nombre': nombre,
       'descripcion': descripcion,
-      'userId': userId
+      'userId': userId,
+      'image': image
     }
     try {
 

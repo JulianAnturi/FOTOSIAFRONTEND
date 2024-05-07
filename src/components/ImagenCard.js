@@ -80,7 +80,7 @@ export function ImagenCard({ fetche }) {
             fetchData();
         }
 
-    }, [fetche, currentPage])
+    }, [fetche, currentPage, faved])
 
     useEffect(() => {
         const fetchData = async () => {
@@ -93,7 +93,7 @@ export function ImagenCard({ fetche }) {
         if (fetche > 0) {
             fetchData();
         }
-    }, [fetche, currentPage])
+    }, [fetche, currentPage, faved])
 
     const handleExpandClick = () => {
         setExpanded(!expanded);
