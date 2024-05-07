@@ -16,7 +16,7 @@ import ModalViideo from '../step-content-pages/ModalViideo';
 
 export const ProductCard = ({ product, onClick, setOpenDialog, openDialog, ...rest }) => {
   const capitalizeText = { textTransform: 'capitalize' }
-
+  console.log(product);
   const handleCloseDialog = () => {
     setOpenDialog(false);
   };
@@ -26,7 +26,7 @@ export const ProductCard = ({ product, onClick, setOpenDialog, openDialog, ...re
       <ModalViideo
         openDialog={openDialog}
         handleCloseDialog={handleCloseDialog}
-        dialogContent="https://blob-fotos-ia-dev.s3.us-east-2.amazonaws.com/VisionIA/WhatsApp+Video+2024-04-30+at+10.24.42.mp4"
+        dialogContent={product.urlVideo}
 
         // se requiere un link para el video
         // dialogContent={product.linkVideo}
@@ -53,7 +53,7 @@ export const ProductCard = ({ product, onClick, setOpenDialog, openDialog, ...re
           <CardMedia
             component="img"
             height="140"
-            image={`${WEB}storage/` + product.image}
+            image={product.url}
             alt={product.descriptionImage}
           />
           <CardContent>
