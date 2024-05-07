@@ -11,8 +11,8 @@ import {
   ListItemText
 } from '@mui/material';
 
-export const LatestProducts = (props) => {
-  const products = props.ultimasEtiquetas;
+export const LatestProducts = ({ultimasEtiquetas},props) => {
+  const products = ultimasEtiquetas;
   return (
     <Card {...props}>
       <CardHeader
