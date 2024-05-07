@@ -101,7 +101,7 @@ export const DashboardSidebar = (props) => {
         placement: 'right',
         target: '#configuracion'
       },
-/*       {
+      {
         content: <div><h2>empresas</h2><p>Aquí podrás encontrar todas las empresas</p> </div>,
         locale: { skip: <strong>Saltar</strong> },
         placement: 'right',
@@ -119,7 +119,6 @@ export const DashboardSidebar = (props) => {
         placement: 'right',
         target: '#modelos'
       },
- */
     ],
   });
   const [empresa, setEmpresa] = useState();
@@ -159,11 +158,7 @@ export const DashboardSidebar = (props) => {
   }, []);
 
   useEffect(() => {
-    if (!router.isReady) return;
-  
-    if (open) {
-      onClose?.(); // Usando el operador opcional para llamar onClose si está definido
-    }
+      
   }, [router.isReady, open, onClose]); // Incluye todas las dependencias relevantes
   
   const content = (
@@ -180,7 +175,7 @@ export const DashboardSidebar = (props) => {
           <Joyride
             styles={{
               options: {
-                zIndex: 10000, // Asegúrate de que este valor es más alto que cualquier otro z-index en tu app
+                zIndex: 101, // Asegúrate de que este valor es más alto que cualquier otro z-index en tu app
               },
             }}
             continuous
