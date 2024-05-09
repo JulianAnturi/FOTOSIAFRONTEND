@@ -44,7 +44,8 @@ export default function EtiquetasCard({ handleCheckboxChange, etiquetasSeleccion
                         {item.nombre}
                     </Typography>
                     <Typography variant="subtitle1" color="text.secondary" component="div">
-                        {(item.created_at.slice(0, '-17'))}
+                        {/* {(item.created_at.slice(0, '-17'))} */}
+                        {item.created_at == null ? '' :item.created_at.slice(0, '-17') }
                     </Typography>
                 </CardContent>
 
