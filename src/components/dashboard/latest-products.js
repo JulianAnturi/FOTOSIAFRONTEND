@@ -38,7 +38,7 @@ export const LatestProducts = ({ultimasEtiquetas},props) => {
             </ListItemAvatar>
             <ListItemText
               primary={product.name}
-              secondary={`Fecha de actualización ${product.updatedAt.slice(0, -12)}`}
+              secondary={`Fecha de actualización ${product.updatedAt == null ? '':product.updatedAt.slice(0, -12)}`}
             />
             <IconButton
               edge="end"
