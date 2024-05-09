@@ -58,7 +58,6 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
     async function fetchData() {
 
       const response = await Axios.get(`${endpoint}?page=${page}&limit=${limit}&value=${searchItem}&state=${state}&startDate=${startDate}&endDate=${endDate}`);
-      console.log(response);
       const data = await response.data
       /*       if (state === undefined || state === null || state === '' || state === ' ' ||
               startDate === undefined || startDate === null || startDate === '' || startDate === ' ' ||
@@ -105,7 +104,6 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
       const response = await Axios.delete(`${endpoint}/${id}/${opcion}`);
       setMessage(response.data.mensaje)
       setRefresh(refresh + 1);
-      console.log(response);
     } catch (e) {
       console.error(e);
       setError('ups! parece que algo ha salido mal');

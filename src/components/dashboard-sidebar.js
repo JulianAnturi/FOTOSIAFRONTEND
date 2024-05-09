@@ -5,12 +5,10 @@ import ShoppingBagIcon from '@mui/icons-material/ShoppingBag';
 import BusinessIcon from '@mui/icons-material/Business';
 import SellIcon from '@mui/icons-material/Sell';
 import ImageIcon from '@mui/icons-material/Image';
-// import ChartBarIcon from '@mui/icons-material/ChartBarIcon';
-// import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedInIcon';
 import NextLink from 'next/link';
 import { useRouter } from 'next/router';
 import PropTypes from 'prop-types';
-import { Box, Button, Divider, Drawer, TextField, Typography, useMediaQuery } from '@mui/material';
+import { Box, Divider, Drawer, Typography, useMediaQuery } from '@mui/material';
 import { ChartBar as ChartBarIcon } from '../icons/chart-bar';
 import { Logo } from './logo';
 import { NavItem } from './nav-item';
@@ -105,7 +103,6 @@ export const DashboardSidebar = (props) => {
   
     const handleLoad = () => {
       const dashboard = document.getElementById('dashboard');
-      console.log(dashboard);
     };
   
     window.onload = handleLoad;
@@ -115,7 +112,6 @@ export const DashboardSidebar = (props) => {
       window.onload = null;
     };
   }, []);
-  console.log(help);
 
   useEffect(() => {
       
@@ -207,7 +203,6 @@ export const DashboardSidebar = (props) => {
                 sx={{
                   height: 62,
                   width: 62,
-                  // backgroundColor: '#000',
                 }}
               />
             </NextLink>
@@ -235,15 +230,6 @@ export const DashboardSidebar = (props) => {
                 >
                   {empresa}
                 </Typography>
-                {/* 
-                <Typography
-                  color="neutral.400"
-                  variant="body2"
-                >
-                  Postobon
-                  {' '}
-                  : Premium
-                </Typography> */}
               </div>
             </Box>
           </Box>

@@ -3,11 +3,8 @@ import NextLink from 'next/link';
 import Router from 'next/router';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
-import { Box, Button, Container, Grid, Link, TextField, Typography } from '@mui/material';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import { Facebook as FacebookIcon } from '../icons/facebook';
-import { Google as GoogleIcon } from '../icons/google';
-import { useEffect, useState } from 'react';
+import { Box, Button, Container, Link, TextField, Typography } from '@mui/material';
+import { useState } from 'react';
 import Cookies from 'universal-cookie';
 import Alerta from '../components/alert'
 import Axios from '../config/axios';
@@ -27,7 +24,7 @@ const Login = () => {
       if (response.status == 403) {
         return setError('Algo salió mal, comprueba el correo o la contraseña');
       } else if (response.status == 500) {
-        setError('ups, algo salio mal, contacta con soporte');
+        setError('ups, algo salió mal, contacta con soporte');
       } else {
         localStorage.setItem('user', JSON.stringify(response.data.user));
         localStorage.setItem('token', JSON.stringify(response.data.accessToken));
@@ -100,75 +97,15 @@ const Login = () => {
 
                     height: 80,
                     width: 80,
-                    // backgroundColor: '#000',
                   }}
                 />
               </Box>
-              {/* <hr/> */}
-              {/* <br/> */}
               <Typography
                 color="textPrimary"
                 variant="h4"
-              // paddingTop='15px'
               >
-
-                {/*                 <hr />
-                <br /> */}
                 Iniciar sesión
               </Typography>
-              {/*   
-            <Grid
-            container
-            spacing={3}
-            >
-            <Grid
-            item
-            xs={12}
-            md={6}
-              >
-               <Button
-                  color="info"
-                  fullWidth
-                  startIcon={<FacebookIcon />}
-                  onClick={() => formik.handleSubmit()}
-                  size="large"
-                  variant="contained"
-                  >
-                  Conectate con Facebook
-                  </Button>
-                  </Grid>
-                  <Grid
-                  item
-                  xs={12}
-                  md={6}
-                  >
-                  <Button
-                  color="error"
-                  fullWidth
-                  onClick={() => formik.handleSubmit()}
-                  size="large"
-                  startIcon={<GoogleIcon />}
-                  variant="contained"
-                >
-                  Conectate con Google
-                  </Button> 
-                  </Grid>
-                  </Grid>
-                  <Box
-                  sx={{
-                    pb: 1,
-                    pt: 3
-                  }}
-                  >
-                  <Typography
-                  align="center"
-                  color="textSecondary"
-                  variant="body1"
-                  >
-                  o con tu correo electrónico
-                  </Typography>
-                  </Box>
-                */}
               <TextField
                 error={Boolean(formik.touched.email && formik.errors.email)}
                 fullWidth
