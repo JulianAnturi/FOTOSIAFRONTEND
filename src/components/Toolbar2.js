@@ -31,7 +31,6 @@ export const Toolbar2 = ({ title, subtitle, urlButton, searchItem, setSearchItem
         setState(event.target.value);
     };
 
-
     return (
         <Box sx={{ mt: 3 }}  >
             <Box
@@ -84,7 +83,9 @@ export const Toolbar2 = ({ title, subtitle, urlButton, searchItem, setSearchItem
 
                                 <MenuItem value={1}>Activo</MenuItem>
                                 <MenuItem value={2}>Inactivo</MenuItem>
-                                <MenuItem value={3}>Incompleto</MenuItem>
+                                {title == 'Misiones' && (
+                                    <MenuItem value={3}>Incompleto</MenuItem>
+                                )}
                             </Select>
 
                             <TextField
