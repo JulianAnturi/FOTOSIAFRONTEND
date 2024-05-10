@@ -1,5 +1,4 @@
 import Head from 'next/head';
-// import { CustomerListResults } from '../components/customer/customer-list-results';
 import { DashboardLayout } from '../components/dashboard-layout';
 import {
   Box,
@@ -8,52 +7,21 @@ import {
   Card,
   CardContent,
   TextField,
-  InputAdornment,
-  SvgIcon, Typography
+  Typography
 } from '@mui/material';
-import { API } from '../config/links';
-import { fetchServer } from '../utils/FetchServer';
-import CustomizedSteppers from '../components/step-content';
+
 import React, { useEffect, useState } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
-import { display } from '@mui/system';
-import { useRouter } from 'next/router';
-import Axios from '../config/axios';
-import Alerta from '../components/alert';
+import CreateAndCancel from '../components/forms/CreateAndCancel';
 
 const Page = () => {
-
   const [nombre, setNombre] = React.useState('');
   const [Nit, setNit] = React.useState('');
   const [web, setWeb] = React.useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
-  const Router = useRouter();
-
-  const cancel = () => {
-    Router
-      .push('/empresas')
-      .catch(console.error);
-  };
-  const submit = async (e) => {
-    try {
-
-      e.preventDefault();
-      const response = await Axios.post(`${API}empresas`, { nombre, Nit, web, estadoId: 1 });
-
-
-      if (response.status == 201) {
-        setMessage(response.data.mensaje)
-        cancel();
-      } else {
-        setError('Parece que algo ha salido mal' )
-      }
-    } catch (error) {
-      console.log(error)
-      throw error
-    }
-  }
+  const [data, setData] = useState({});
   const formik = useFormik({
     initialValues: {
       nombre: '',
@@ -61,6 +29,7 @@ const Page = () => {
       web: '',
       policy: false
     },
+
     validationSchema: Yup.object({
       nombre: Yup
         .string()
@@ -78,43 +47,15 @@ const Page = () => {
 
     }),
   });
-
-
-  // let  handleFormChange=(newValues)=>{
-
-  // }
-
-
-  const config = [
-    {
-      type: 'string',
-      name: 'nombre',
-      label: 'Nombre',
-      required: true,
-      max: 255
-    },
-    {
-      type: 'string',
-      name: 'Nit',
-      label: 'Nit',
-      required: true,
-      max: 255
-    },
-    {
-      type: 'string',
-      name: 'web',
-      label: 'Web',
-      required: true,
-      max: 255
-    }
-  ]
+  useEffect(() => {
+    setData(formik.values);
+  }, [formik])
 
   return (
-
     <>
       <Head>
         <title>
-          Crear empresas 
+          Crear empresas
         </title>
       </Head>
       <Box
@@ -134,7 +75,6 @@ const Page = () => {
           <Card>
             <CardContent>
               <form >
-
                 <TextField
                   error={Boolean(formik.touched.nombre && formik.errors.nombre)}
                   fullWidth
@@ -193,10 +133,8 @@ const Page = () => {
                     Cancelar
                   </Button>
                 </Box>
+                <CreateAndCancel model="empresa" data={formik.values} />
               </form>
-
-              <Alerta message={message} setMessage={setMessage} error={error} setError={setError} />
-
             </CardContent>
           </Card>
 
