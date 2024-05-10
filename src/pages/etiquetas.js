@@ -42,7 +42,7 @@ const Page = () => {
         }}
       >
         <Container maxWidth={false}>
-          <Toolbar2
+        <Toolbar2
             searchItem={searchItem}
             setSearchItem={setSearchItem}
             title={titulo}

@@ -4,18 +4,34 @@ import { Box, Container } from '@mui/material';
 
 import { Toolbar } from '../components/Toolbar';
 import { DashboardLayout } from '../components/dashboard-layout';
-import { Results } from '../components/mision/Results';
 import { useState } from 'react';
+import { Results2 } from '../components/mision/Results2';
+import { Toolbar2 } from '../components/Toolbar2';
 
+const titulo = 'Modelos';
+const tituloSingular = 'modelo';
 
-const tableHead = ["Nombre", "descripcion", "Acciones"]
-const tableBody = ["nombre", "descripcion"]
-const modalKeys = ["Nombre", "descripcion",]
-const modalValues = ["nombre", "descripcion",]
+const tableHead = ["Nombre", "descripcion", "estado", "Acciones"]
+const tableBody = ["nombre", "descripcion", 'estado']
+const modalKeys = ["Nombre", "descripcion", 'estado']
+const modalValues = ["nombre", "descripcion", 'estado']
+
 
 const Page = () => {
-  const [data, setData] = useState({});
   const [page, setPage] = useState(1);
+  const [searchItem, setSearchItem] = useState('');
+  const [state, setState] = useState('');
+  const [startDate, setStartDate] = useState('');
+  const [endDate, setEndDate] = useState('');
+
+
+  const [paginacion, setPaginacion] = useState({
+    currentPage: 1,
+    lastPage: 1,
+    nextPageUrl: null,
+    prevPageUrl: null,
+  });
+  const [data, setData] = useState({});
   const [limit, setLimit] = useState(5);
   return (
 
@@ -33,21 +49,38 @@ const Page = () => {
         }}
       >
         <Container maxWidth={false}>
-          <Toolbar
-            title="Modelos"
-            subtitle="Modelo"
-            urlButton="/modelos-create" />
+        <Toolbar2
+            searchItem={searchItem}
+            setSearchItem={setSearchItem}
+            title={titulo}
+            subtitle={tituloSingular}
+            urlButton={'/' + titulo.toLocaleLowerCase() + '-create'}
+            state={state}
+            setState={setState}
+            startDate={startDate}
+            setStartDate={setStartDate}
+            endDate={endDate}
+            setEndDate={setEndDate}
+          />
           <Box sx={{ mt: 3 }}>
-            <Results
-              endpoint='modelos'
+            <Results2
+              endpoint={titulo.toLocaleLowerCase()}
               tableHead={tableHead}
-              modalKeys={modalKeys}
               tableBody={tableBody}
+              modalKeys={modalKeys}
               modalValues={modalValues}
               setPage={setPage}
               page={page}
               limit={limit}
               setLimit={setLimit}
+              setData={setData}
+              data={data}
+              paginacion={paginacion}
+              setPaginacion={setPaginacion}
+              searchItem={searchItem}
+              state={state}
+              startDate={startDate}
+              endDate={endDate}
             />
           </Box>
         </Container>
