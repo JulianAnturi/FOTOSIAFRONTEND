@@ -117,22 +117,7 @@ const Page = () => {
                   // value="Francisco"
                   variant="outlined"
                 />
-                <Box sx={{ display: 'flex', flexDirection: 'row', paddingTop: 2 }}>
-                  <Button sx={{ marginRight: 1 }}
-                    color="primary"
-                    variant="contained"
-                    onClick={submit}
-                  >
-                    Crear Empresa
-                  </Button>
-                  <Button
-                    color="error"
-                    variant="contained"
-                    onClick={cancel}
-                  >
-                    Cancelar
-                  </Button>
-                </Box>
+
                 <CreateAndCancel model="empresa" data={formik.values} />
               </form>
             </CardContent>
