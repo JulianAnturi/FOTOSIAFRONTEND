@@ -58,7 +58,9 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
     async function fetchData() {
 
       const response = await Axios.get(`${endpoint}?page=${page}&limit=${limit}&value=${searchItem}&state=${state}&startDate=${startDate}&endDate=${endDate}`);
-      const data = await response.data
+      const data =  response.data
+      console.log(response);
+      
       /*       if (state === undefined || state === null || state === '' || state === ' ' ||
               startDate === undefined || startDate === null || startDate === '' || startDate === ' ' ||
               endDate === undefined || endDate === null || endDate === '' || endDate === ' ') {
@@ -77,12 +79,9 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
     }
     fetchData();
   }, [page, limit, searchItem, state, startDate, endDate, refresh]);
-
   useEffect(() => {
-
     RenderTableBody();
   }, [data])
-
 
   const handleOpen = (item) => {
     setItem(item);
@@ -122,7 +121,7 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
     return (
 
       <TableBody>
-        {data && data.map(item => (
+        {data && data.length > 0 && data.map(item => (
           <TableRow key={item.id}>
             {columns.map(column => {
               return (
