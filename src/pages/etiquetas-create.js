@@ -34,7 +34,7 @@ const Page = () => {
         const products = await Axios.get('productos');
         setProductos(products.data);
       } catch (error) {
-        console.log("Error al obtener los modelos o  productos: "  );
+        console.error("Error al obtener los modelos o  productos: "  );
       }
     };
     obtenerModelos();
@@ -68,7 +68,6 @@ const Page = () => {
      useEffect(()=>{
       formik.values.image = image;
     setData(formik.values);
-      console.log(formik.values);
    },[formik])
 
   return (

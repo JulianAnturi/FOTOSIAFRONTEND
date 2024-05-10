@@ -46,7 +46,6 @@ const Page1Content = ({ setFormMision, setShowNextButton, message, showNextButto
 
   
   const semanaSetter = () => {
-    // console.log(formik.values);
     if (formik.values.fechaInicial && formik.values.fechaFinal) {
       let inicio = new Date(formik.values.fechaInicial)
       let final = new Date(formik.values.fechaFinal)
@@ -60,7 +59,6 @@ const Page1Content = ({ setFormMision, setShowNextButton, message, showNextButto
   useEffect(()=>{
     semanaSetter();
   },[formik.values.fechaFinal, formik.values.fechaInicial])
-  console.log(formik.values);
   useEffect(() => {
     if (stepBack > 0) {
       const mision = JSON.parse(localStorage.getItem('misionItem'));

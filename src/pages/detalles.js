@@ -91,7 +91,6 @@ const detalles = (props) => {
     try {
       const response = await axios.get(`${API}coordenadas/${id_im}`)
       let data = await response.data
-      console.log(data);
       const newlist = data.filter(
         (x) => x.nombre == "TAPAS" || x.nombre == "PRECIOS" || x.nombre == "ARBOL"
       );
@@ -198,12 +197,10 @@ const detalles = (props) => {
       explicacion: explicacion
     };
     const response = await Axios.patch('change-veredict', data)
-    console.log(response);
     if (response.status == 200) {
       setMessage(response.data);
       setRefresh(refresh + 1);
     } else {
-      console.log(response.data);
       setError('algo salió mal')
     }
 

@@ -49,7 +49,6 @@ const CreateAndCancel = ({ model, data }) => {
     const Router = useRouter();
     const [message, setMessage] = useState('');
     const [error, setError] = useState('');
-    console.log(data);
     const submit = async (e) => {
         try {
             e.preventDefault();
@@ -59,11 +58,9 @@ const CreateAndCancel = ({ model, data }) => {
                 setMessage(response.data.mensaje)
                 cancel();
             } else {
-                console.log(response);
                 setError('Parece que algo ha salido mal')
             }
         } catch (error) {
-            console.log(error)
             throw error
         }
 

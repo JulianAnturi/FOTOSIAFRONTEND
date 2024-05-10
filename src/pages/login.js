@@ -20,7 +20,6 @@ const Login = () => {
     try {
 
       const response = await Axios.post('login', { email, password });
-      console.log(response);
       if (response.status == 403) {
         return setError('Algo salió mal, comprueba el correo o la contraseña');
       } else if (response.status == 500) {

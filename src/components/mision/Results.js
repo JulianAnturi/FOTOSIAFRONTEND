@@ -14,7 +14,6 @@ import Axios from '../../config/axios';
 export const Results = ({ endpoint, tableHead, tableBody, modalKeys, modalValues, setPage, setLimit, page, limit }) => {
   const router = useRouter();
 
-  console.log(tableHead);
   const [limite, setLimite] = useState(0);
   const [mision, setMision] = useState([]);
   const [columns, setColumns] = useState([]);
@@ -86,7 +85,6 @@ export const Results = ({ endpoint, tableHead, tableBody, modalKeys, modalValues
     try {
       const response = await Axios.delete(`${endpoint}/${id}/${opcion}`);
       setMessage(response.data.mensaje)
-      console.log(response);
     } catch (e) {
       console.error(e);
       setError('ups! parece que algo ha salido mal');

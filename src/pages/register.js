@@ -25,9 +25,6 @@ const Register = () => {
   const submit = async (form) => {
     try {
       const response = await Axios.post(`register`, form);
-      console.log(response);
-      console.log(response.user);
-      console.log(response.data.user.id);
       if (response.status == 200 || response.status == 201) {
         helpTourCookie();
         localStorage.setItem('user', JSON.stringify(response.data.user));

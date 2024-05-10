@@ -59,7 +59,6 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
 
       const response = await Axios.get(`${endpoint}?page=${page}&limit=${limit}&value=${searchItem}&state=${state}&startDate=${startDate}&endDate=${endDate}`);
       const data =  response.data
-      console.log(response);
       
       /*       if (state === undefined || state === null || state === '' || state === ' ' ||
               startDate === undefined || startDate === null || startDate === '' || startDate === ' ' ||
