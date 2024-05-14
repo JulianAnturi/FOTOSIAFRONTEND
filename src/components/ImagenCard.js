@@ -25,6 +25,7 @@ import { ListItem, ListItemIcon, ListItemText } from '@mui/material';
 import MyPagination from '../components/pagination'
 import { API } from '../config/links';
 import FeedIcon from '@mui/icons-material/Feed';
+import { LightTooltip } from './Helpers/Tooltip';
 
 export function ImagenCard({ fetche }) {
 
@@ -34,12 +35,8 @@ export function ImagenCard({ fetche }) {
     const [data, setData] = useState([]);
     const [user, setUser] = useState({})
     const [image, setImage] = useState({})
-    const [fetched, setFetched] = useState(false);
     const [currentPage, setCurrentPage] = useState(1);
-    const [paginaActual, setpaginaActual] = useState(1);
     const [totalPages, setTotalPages] = useState(0);
-    const [query1, setCurretQuery1] = useState(0);
-    const [query2, setCurretQuery2] = useState(0);
     const [limit, setLimit] = useState(9);
 
     const handlePageChange = (page) => {
@@ -110,13 +107,21 @@ export function ImagenCard({ fetche }) {
         localStorage.setItem("id-Im", id)
         window.open(`/detalles`, '_blank');
     };
+    // Calculamos la altura del body usando la proporción áurea
+    // const bodyHeight = Math.round(headerHeight * 1.618);
+    const header = 110;
+    const bodyHeight = Math.round(header * 1.618);
+
+    // Definimos las alturas del header y el footer como fracciones de la altura del body
+    const headerHeight = Math.round(bodyHeight * 0.4); // El header será el 30% de la altura del body
+    const footerHeight = Math.round(bodyHeight * 0.1); // El footer será el 20% de la altura del body
 
     return (
-        <>
+        <Grid container sx={{ textAlign: 'center' }}>
             <Grid container spacing={2} key='gridContainer' >
                 {data.map((item) => {
-                    let color, icon, faved;
-                    if (item.procesado == 1) {
+                    let color, icon;
+                    if (item.procesado === 1) {
                         color = { bgcolor: green[500] };
                         icon = <TaskAltIcon />;
                     } else {
@@ -124,47 +129,66 @@ export function ImagenCard({ fetche }) {
                         icon = <CloseIcon />;
                     }
                     return (
-                        <Grid item xs={12} sm={6} md={4} key={item.id} >
-                            <Card sx={{ maxWidth: 345, textTransform: 'capitalize' }} >
+                        <Grid sx={{ display: 'flex', justifyContent: 'center' }} item xs={12} sm={6} md={4} lg={3} key={item.id}>
+                            <Card sx={{ width: 345, textTransform: 'capitalize' }}>
                                 <CardHeader
+
+                                    sx={{
+                                        display: 'grid',
+                                        gridTemplateColumns: 'repeat(3,1fr)',
+
+                                        padding: '16px 16px', // ajusta el padding según sea necesario
+                                    }}
+
+                                    height={headerHeight}
                                     avatar={
-                                        <Avatar sx={{ ...color }} aria-label="recipe">
-                                            {icon}
-                                        </Avatar>
+                                        <Box sx={{maxWidth:'69'}}>
+                                            <Avatar sx={{ ...color }} aria-label="recipe">
+                                                {icon}
+                                            </Avatar>
+                                        </Box>
                                     }
+
+                                    
                                     action={
-                                        <IconButton aria-label="settings" onClick={() => handleOpen(true, item)}>
-                                            <InfoIcon  />
-                                        </IconButton>
+                                        <Box sx={{ textAlign: 'right', maxWidth:'69' }}>
+                                            <IconButton aria-label="settings" onClick={() => handleOpen(true, item)}>
+                                                <InfoIcon />
+                                            </IconButton>
+                                        </Box>
                                     }
-                                    title={item.nombre}
-                                    subheader={item.empresa}
+                                    title={
+                                        <Box sx={{ maxWidth:'207', overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>
+                                            <LightTooltip title={item.nombre} placement="top">
+                                                <span style={{ fontSize: '16px' }}>  {item.nombre.substring(0, 13)}</span>
+                                            </LightTooltip>
+                                        </Box>
+                                    }
                                 />
                                 <CardMedia
                                     component="img"
-                                    height="194"
+                                    height={bodyHeight} // Usamos la altura calculada para el header
                                     image={item.url}
                                     alt={item.nombre}
                                 />
-                                <CardContent>
-                                    <Typography variant="body2" color="text.secondary">
-                                        {item.descripcion}
-                                    </Typography>
+                                <CardContent sx={{ padding: '5px 0 0 0' }} height={footerHeight} >
+                                    {/* <Typography variant="body2" color="text.secondary"> */}
+                                    {item.descripcion}
+                                    {/* </Typography> */}
                                 </CardContent>
-                                <CardActions disableSpacing>
+                                <CardActions height={footerHeight} disableSpacing>
                                     <IconButton aria-label="add to favorites"
                                         onClick={() => handleFavoriteClick(item.id)}>
-                                        {item.userId == user.id && (
+                                        {item.userId === user.id ? (
                                             <FavoriteIcon
                                                 sx={{
                                                     color: '#fff',
                                                     bgcolor: 'red',
                                                     borderRadius: '50%',
-                                                    padding: '4px'
+                                                    padding: '3px'
                                                 }}
                                             />
-                                        )}
-                                        {item.userId != user.id && (
+                                        ) : (
                                             <FavoriteIcon />
                                         )}
                                     </IconButton>
@@ -174,7 +198,6 @@ export function ImagenCard({ fetche }) {
                                         color="primary"
                                         onClick={() => handleVerMasClick(item.id)}><FeedIcon />
                                     </Button>
-
                                 </CardActions>
                             </Card>
                         </Grid>
@@ -184,7 +207,7 @@ export function ImagenCard({ fetche }) {
             {data.length > 0 && (
                 <MyPagination currentPage={currentPage} totalPages={totalPages} onPageChange={handlePageChange} />
             )}
-            {data.length == 0 && (
+            {data.length === 0 && (
                 <div>No hay datos...</div>
             )}
             <Modal
@@ -287,6 +310,6 @@ export function ImagenCard({ fetche }) {
                     </Card>
                 </Box>
             </Modal>
-        </>
+        </Grid>
     );
 }
