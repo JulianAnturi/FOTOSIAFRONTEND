@@ -63,6 +63,7 @@ const Page = () => {
           />
           <Box sx={{ mt: 3 }}>
             <Results2
+              subtitle={tituloSingular}
               endpoint={titulo.toLocaleLowerCase()}
               tableHead={tableHead}
               tableBody={tableBody}
