@@ -240,9 +240,8 @@ const detalles = (props) => {
       </Card>
 
       <Card sx={{ ml: 3, mr: 3, padding: 2, height: '80vh', border: 'solid 2px white', background: '#e4ecff57', borderRadius: 2, overflow: 'auto' }}>
-
         <Box sx={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' }}>
-          <Box sx={{ width: '40%' }}>
+          <Box sx={{ width: '38%', minWidth: '300px' }}>
             <canvas
               id="myCanvas"
               width="640"
@@ -252,9 +251,9 @@ const detalles = (props) => {
             />
           </Box>
 
-          <Box sx={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', marginBottom: 3, width: '60%'  }}>
-            <Box sx={{ marginBottom: 3, width: '43%', marginLeft: 2 }}>
-              <Card sx={{ padding: 2, height: '52vh', fontSize:13 }}>
+          <Box sx={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', marginBottom: 3, width: '47em',  minWidth: '300px'}}>
+            <Box sx={{ ml: 18, marginBottom: 3, width: '43%' , minWidth: '280px', marginLeft: 2 }}>
+              <Card sx={{ padding: 2, height: '50vh', minHeight: '30vh', fontSize: 13 }}>
                 <Typography style={{ color: '#0033a1', marginBottom: 3 }}>
                   Información de la imagen
                 </Typography>
@@ -317,8 +316,8 @@ const detalles = (props) => {
               </Card>
             </Box>
 
-            <Box sx={{ marginBottom: 3, '@media (max-width: 390px) and (max-height: 840px)': { width: '100%' } , marginLeft: 2 }}>
-              <Card sx={{ padding: 2, width: '100%', height: '52vh' }}>
+            <Box sx={{ marginBottom: 3, '@media (max-width: 390px) and (max-height: 840px)': { width: '100%' }, marginLeft: 2 }}>
+              <Card sx={{ padding: 2, width: '100%', height: '50vh', minWidth: '280px'}}>
                 <Typography style={{ color: '#0033a1' }}>
                   Etiquetas
                 </Typography>
@@ -367,13 +366,15 @@ const detalles = (props) => {
               </Card>
             </Box>
 
+
+
             <Box sx={{ marginBottom: 3, width: '100%', marginLeft: 2 }}>
               <Card sx={{ padding: 2, height: '17vh' }}>
                 <Typography style={{ color: '#0033a1', marginBottom: 3 }}>
                   Información de veredicto
                 </Typography>
 
-                <Box sx={{marginTop:2, display: 'flex', alignItems: 'center', justifyContent: 'space-around'}}>
+                <Box sx={{ marginTop: 2, display: 'flex', alignItems: 'center', justifyContent: 'space-around' }}>
                   <button onClick={handleOpen} className="btn btn-primary">
                     Cambiar Veredicto
                   </button>
@@ -385,9 +386,10 @@ const detalles = (props) => {
                 </Box>
               </Card>
             </Box>
+
           </Box>
-        </Box>
-      </Card>
+        </Box >
+      </Card >
 
       <Modal
         open={open}
