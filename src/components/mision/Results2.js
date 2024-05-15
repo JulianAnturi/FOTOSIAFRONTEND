@@ -12,9 +12,11 @@ import CancelIcon from '@mui/icons-material/Cancel';
 import MyPagination from '../pagination';
 import Axios from '../../config/axios';
 import { LastPage } from '@mui/icons-material';
+import AlertDialog from '../Helpers/AlertDialog';
+import DoDisturbOnIcon from '@mui/icons-material/DoDisturbOn';
 
 
-export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValues, setPage, setLimit, page, limit, data, setData, paginacion, setPaginacion, searchItem, state, startDate, endDate }) => {
+export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValues, setPage, setLimit, page, limit, data, setData, subtitle, paginacion, setPaginacion, searchItem, state, startDate, endDate }) => {
   const router = useRouter();
 
   const [refresh, setRefresh] = useState(0)
@@ -58,8 +60,8 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
     async function fetchData() {
 
       const response = await Axios.get(`${endpoint}?page=${page}&limit=${limit}&value=${searchItem}&state=${state}&startDate=${startDate}&endDate=${endDate}`);
-      const data =  response.data
-      
+      const data = response.data
+
       /*       if (state === undefined || state === null || state === '' || state === ' ' ||
               startDate === undefined || startDate === null || startDate === '' || startDate === ' ' ||
               endDate === undefined || endDate === null || endDate === '' || endDate === ' ') {
@@ -134,19 +136,27 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
               <Box display="flex" justifyContent="space-around" alignItems="center">
                 <Button
                   color="primary"
+                  size='small'
                   variant="contained"
                   onClick={() => handleOpen(item)}
                 >
                   <InfoIcon /> Detalles
                 </Button>
-                <Button
+                <AlertDialog
+                  color="error"
+                  actionButton="Eliminar"
+                  title={'Estas seguro que deseas eliminar  registro de ' + subtitle + '?'}
+                  handleAction={() => deleteItem(item.id, 4)}
+                  icon={<DeleteIcon />}
+                />
+                {/*            <Button
                   color="error"
                   variant="contained"
                   onClick={() => deleteItem(item.id, 4)}
                 >
                   <DeleteIcon />
                   Eliminar
-                </Button>
+                </Button> */}
               </Box>
 
             </TableCell>
@@ -163,8 +173,8 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
         <Alerta message={message} setMessage={setMessage} error={error} setError={setError} />
 
         <PerfectScrollbar>
-          <Box sx={{ minWidth: 1050 }}>
-            <Table>
+          <Box sx={{ overflowX: 'auto' }}>
+            <Table sx={{ minWidth: 800 }}>
               <TableHead sx={{ textTransform: 'capitalize' }} >
                 <TableRow >
                   {tableHead.map(item => {
@@ -232,14 +242,24 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
                   Terminar Misión
                 </Button>
               )}
-              <Button
+              {(item.estado ==  1 || item.estado ==  3 ) &&
+              <AlertDialog
+              color="error"
+              actionButton="Desactivar"
+              title={'Estas seguro que deseas desactivar registro de ' + subtitle+'?'}
+              handleAction={() => deleteItem(item.id, 2)}
+              icon={<DoDisturbOnIcon />}
+              />
+            }
+              {/*               <Button
                 color="error"
                 variant="contained"
                 onClick={() => deleteItem(item.id, 2)}
               >
                 <DeleteIcon />
                 Inactivar
-              </Button>
+              </Button> */}
+
               <Button size="small" variant='text' color="error" onClick={handleClose} sx={{
                 position: 'absolute',
                 top: 8, // Ajusta según necesites
