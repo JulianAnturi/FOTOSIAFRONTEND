@@ -362,21 +362,6 @@ const detalles = (props) => {
                     <div id="content-card-options" >
                       <div className="content-veredict">
                         <b><p>Veredicto</p></b>
-                        {/* <span
-                        className={
-                          (image.verdict === null && image.processed === 0
-                            ? "-sinprocess"
-                            : image.verdict
-                              ? "-verdadero"
-                              : "-falso")
-                        }
-                      >
-                        {image.verdict === null && image.processed === 0
-                          ? "Sin procesar"
-                          : image.verdict
-                            ? "Cumple"
-                            : "No Cumple"}
-                      </span> */}
                         <div className="col-sm">
                           <button onClick={handleOpen} className="btn btn-primary">
                             Cambiar Veredicto

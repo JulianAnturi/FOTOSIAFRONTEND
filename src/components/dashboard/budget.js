@@ -44,31 +44,7 @@ export const Budget = ({props, imagenesProcesadas}) => {
             </Avatar>
           </Grid>
         </Grid>
-        <Box
-          sx={{
-            pt: 2,
-            display: 'flex',
-            alignItems: 'center'
-          }}
-        >
-        {/*   <ArrowDownwardIcon color="error" />
-          <Typography
-            color="error"
-            sx={{
-              mr: 1
-            }}
-            variant="body2"
-          >
-            12%
-          </Typography>
-          <Typography
-            color="textSecondary"
-            variant="caption"
-            sx={capitaltext}
-          >
-            Since last month
-          </Typography> */}
-        </Box>
+ 
       </CardContent>
     </Card>
   )
