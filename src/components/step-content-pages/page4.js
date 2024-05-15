@@ -6,6 +6,7 @@ import SendIcon from '@mui/icons-material/Send';
 import Router from 'next/router';
 import Axios from '../../config/axios';
 import Alerta from '../alert';
+import AlertDialog from '../Helpers/AlertDialog';
 
 const formatObjectToSend = (initialValues, mergedObj) => {
     //con esta linea se crea una copia para no modificar el objeto 
@@ -19,12 +20,12 @@ const formatObjectToSend = (initialValues, mergedObj) => {
                 result[key] = initialValues[key];
             };
         }
-/*         if (key.startsWith('explicacion')) {
-            //comprueba que el objeto mergedObj contenga la explicacion 
-            if (!result.hasOwnProperty(key) || result[key] === undefined) {
-                result[key] = initialValues[key];
-            };
-        } */
+        /*         if (key.startsWith('explicacion')) {
+                    //comprueba que el objeto mergedObj contenga la explicacion 
+                    if (!result.hasOwnProperty(key) || result[key] === undefined) {
+                        result[key] = initialValues[key];
+                    };
+                } */
         if (key.startsWith('cantidad')) {
             //comprueba que el objeto mergedObj contenga la explicacion 
             if (!result.hasOwnProperty(key) || result[key] === undefined) {
@@ -36,6 +37,7 @@ const formatObjectToSend = (initialValues, mergedObj) => {
 }
 
 const submit = async (e) => {
+
     let values = formik.values
     // values.misionId = misionId
     values.explicacionF = incumplimiento
@@ -222,44 +224,16 @@ export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage, m
                                 />
                             </Box>
                         </Container>
-                        <Button
-                            onClick={async (e)=>{ 
-                                 let values = formik.values
-                                // values.misionId = misionId
-                                values.explicacionF = incumplimiento
-                                values.explicacionT = cumplimiento
-                            
-                                const returnedTarget = Object.assign(values, detallesMisiones);
-                                const { 0: firstPart, ...rest } = returnedTarget;
-                                const mergedObj = { ...firstPart, ...rest };
-                                const ObjectFormated = formatObjectToSend(initialValues, mergedObj);
-                            
-                                e.preventDefault()
-                                if (!cumplimiento || !incumplimiento) {
-                                    setError(true);
-                                    return;
-                                }
-                                // Reiniciar los estados de los TextField y el estado de error
-                                setCumplimiento('');
-                                setIncumplimiento('');
-                                setError(false);
-                                try {
-                                    ObjectFormated.misionId = misionCreated.misionId;
-                                    const response = await Axios.post('detalle-misiones-log', ObjectFormated);
-                                    showMessage(response.data.mensaje)
-                                    if (response.data.mensaje) {
-                            
-                                        Router.push('/misiones');
-                                    }
-                            
-                                } catch (err) {
-                                    console.error(err)
-                                }}}
+                        <AlertDialog action={submit} title="Finalizar misión" color="success" actionButton="Terminar" icon={<SendIcon/>} >
+
+                        </AlertDialog>
+{/*                         <Button
+                            onClick={submit}
                             variant='contained'
                             color='success'>
                             <SendIcon />
                             Terminar
-                        </Button>
+                        </Button> */}
                     </form >
                 </Container >
             </>
