@@ -23,7 +23,7 @@ export const Budget = ({props, imagenesProcesadas}) => {
               variant="h6"
 
             >
-              Imagenes Procesadas
+              Imágenes Procesadas
             </Typography>
             <Typography
               color="textPrimary"
@@ -44,7 +44,15 @@ export const Budget = ({props, imagenesProcesadas}) => {
             </Avatar>
           </Grid>
         </Grid>
- 
+        <Box
+          sx={{
+            pt: 2,
+            display: 'flex',
+            alignItems: 'center'
+          }}
+        >
+
+        </Box>
       </CardContent>
     </Card>
   )

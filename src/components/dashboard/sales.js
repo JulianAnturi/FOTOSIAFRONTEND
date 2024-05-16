@@ -83,7 +83,7 @@ export const Sales = ({ props, semanasFotosProcesadas }) => {
   };
 
   return (
-    <Card {...props}>
+    <Card sx={{height: '100%'}} {...props}>
       <CardHeader
 
         title="Últimos procesamientos"

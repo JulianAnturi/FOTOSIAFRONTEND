@@ -6,6 +6,7 @@ import SendIcon from '@mui/icons-material/Send';
 import Router from 'next/router';
 import Axios from '../../config/axios';
 import Alerta from '../alert';
+import AlertDialog from '../Helpers/AlertDialog';
 
 const formatObjectToSend = (initialValues, mergedObj) => {
     //con esta linea se crea una copia para no modificar el objeto 
@@ -19,12 +20,12 @@ const formatObjectToSend = (initialValues, mergedObj) => {
                 result[key] = initialValues[key];
             };
         }
-/*         if (key.startsWith('explicacion')) {
-            //comprueba que el objeto mergedObj contenga la explicacion 
-            if (!result.hasOwnProperty(key) || result[key] === undefined) {
-                result[key] = initialValues[key];
-            };
-        } */
+        /*         if (key.startsWith('explicacion')) {
+                    //comprueba que el objeto mergedObj contenga la explicacion 
+                    if (!result.hasOwnProperty(key) || result[key] === undefined) {
+                        result[key] = initialValues[key];
+                    };
+                } */
         if (key.startsWith('cantidad')) {
             //comprueba que el objeto mergedObj contenga la explicacion 
             if (!result.hasOwnProperty(key) || result[key] === undefined) {
@@ -35,39 +36,7 @@ const formatObjectToSend = (initialValues, mergedObj) => {
     return result;
 }
 
-const submit = async (e) => {
-    let values = formik.values
-    // values.misionId = misionId
-    values.explicacionF = incumplimiento
-    values.explicacionT = cumplimiento
 
-    const returnedTarget = Object.assign(values, detallesMisiones);
-    const { 0: firstPart, ...rest } = returnedTarget;
-    const mergedObj = { ...firstPart, ...rest };
-    const ObjectFormated = formatObjectToSend(initialValues, mergedObj);
-
-    e.preventDefault()
-    if (!cumplimiento || !incumplimiento) {
-        setError(true);
-        return;
-    }
-    // Reiniciar los estados de los TextField y el estado de error
-    setCumplimiento('');
-    setIncumplimiento('');
-    setError(false);
-    try {
-        ObjectFormated.misionId = misionCreated.misionId;
-        const response = await Axios.post('detalle-misiones-log', ObjectFormated);
-        showMessage(response.data.mensaje)
-        if (response.data.mensaje) {
-
-            Router.push('/misiones');
-        }
-
-    } catch (err) {
-        console.error(err)
-    }
-};
 const EtiquetaRow = ({ formik, item, index }) => {
     // Estado para controlar la visibilidad del campo Cantidad
     const [mostrarCantidad, setMostrarCantidad] = useState(true);
@@ -148,9 +117,41 @@ export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage, m
         const formik = useFormik({
             initialValues: initialValues,
             onSubmit: values => {
+                console.log('funcionando aqui');
                 // Código para manejar la presentación de formulario
             },
         });
+        const handleAction = async () => {
+            let values = formik.values
+            console.log(values);
+            values.explicacionF = incumplimiento
+            values.explicacionT = cumplimiento
+        
+            const returnedTarget = Object.assign(values, detallesMisiones);
+            const { 0: firstPart, ...rest } = returnedTarget;
+            const mergedObj = { ...firstPart, ...rest };
+            const ObjectFormated = formatObjectToSend(initialValues, mergedObj);
+        
+            if (!cumplimiento || !incumplimiento) {
+                setError(true);
+                return;
+            }
+            // Reiniciar los estados de los TextField y el estado de error
+            setCumplimiento('');
+            setIncumplimiento('');
+            setError(false);
+            try {
+                ObjectFormated.misionId = misionCreated.misionId;
+                const response = await Axios.post('detalle-misiones-log', ObjectFormated);
+                showMessage(response.data.mensaje)
+                if (response.data.mensaje) {
+                        Router.push('/misiones');
+                }
+        
+            } catch (err) {
+                console.error(err)
+            }
+        };
 
         return (
             <>
@@ -201,7 +202,7 @@ export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage, m
                                 }}
                             >
                                 <TextField
-                                    id="outlined-basic"
+                                    id="cumple"
                                     label="Cumplimiento"
                                     variant="outlined"
                                     sx={{ width: '40%' }}
@@ -211,7 +212,7 @@ export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage, m
                                     helperText={error && !cumplimiento ? 'Campo requerido' : ''}
                                 />
                                 <TextField
-                                    id="outlined-basic"
+                                    id="noCumple"
                                     label="Incumplimiento"
                                     variant="outlined"
                                     sx={{ width: '40%' }}
@@ -221,45 +222,17 @@ export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage, m
                                     helperText={error && !incumplimiento ? 'Campo requerido' : ''}
                                 />
                             </Box>
-                        </Container>
-                        <Button
-                            onClick={async (e)=>{ 
-                                 let values = formik.values
-                                // values.misionId = misionId
-                                values.explicacionF = incumplimiento
-                                values.explicacionT = cumplimiento
-                            
-                                const returnedTarget = Object.assign(values, detallesMisiones);
-                                const { 0: firstPart, ...rest } = returnedTarget;
-                                const mergedObj = { ...firstPart, ...rest };
-                                const ObjectFormated = formatObjectToSend(initialValues, mergedObj);
-                            
-                                e.preventDefault()
-                                if (!cumplimiento || !incumplimiento) {
-                                    setError(true);
-                                    return;
-                                }
-                                // Reiniciar los estados de los TextField y el estado de error
-                                setCumplimiento('');
-                                setIncumplimiento('');
-                                setError(false);
-                                try {
-                                    ObjectFormated.misionId = misionCreated.misionId;
-                                    const response = await Axios.post('detalle-misiones-log', ObjectFormated);
-                                    showMessage(response.data.mensaje)
-                                    if (response.data.mensaje) {
-                            
-                                        Router.push('/misiones');
-                                    }
-                            
-                                } catch (err) {
-                                    console.error(err)
-                                }}}
+                      </Container>
+                        <AlertDialog handleAction={handleAction} title="Finalizar misión" color="success" actionButton="Terminar" icon={<SendIcon/>} >
+                                <Typography variant='subtitle2' sx={{margin: '0 30px 20px 30px'}}>Nota: Al dar clic en el botón "Terminar", se activará tu misión y serás redireccionado a la tabla de misiones</Typography>
+                        </AlertDialog>  
+{/*                         <Button
+                            onClick={submit}
                             variant='contained'
                             color='success'>
                             <SendIcon />
                             Terminar
-                        </Button>
+                        </Button> */}
                     </form >
                 </Container >
             </>
