@@ -11,11 +11,12 @@ import { TrafficByDevice } from '../components/dashboard/traffic-by-device';
 import { DashboardLayout } from '../components/dashboard-layout';
 import { useState, useEffect } from 'react';
 import Axios from '../config/axios';
+import { DecryptData } from '../config/Crypt';
 const Page = () => {
   const [fetche, SetFetche] = useState(0);
   const [misionesTotales, setMisionesTotales] = useState(0);
   const [imagenesProcesadas, setImagenesProcesadas] = useState(0);
-  const [misionesPorcentaje, setMisionesPorcentaje] = useState(0);
+  const [misionesActivas, setMisionesActivas] = useState(0);
   const [totalUsuarios, setTotalUsuarios] = useState(0);
   const [semanasFotosProcesadas, setSemanasFotosProcesadas] = useState(0);
   const [ultimasEtiquetas, setultimasEtiquetas] = useState([]);
@@ -24,12 +25,20 @@ const Page = () => {
 
   useEffect(() => {
     const fetchData = async () => {
-      const user = JSON.parse(localStorage.getItem('user'))
+      const user = (DecryptData(localStorage.getItem('user')))
+      
+      // console.log(user);
+/*       const encrytedUser = 
+      const uncrytedUser= AES.decrypt(encrytedUser, '12341234');
+      const userValue = uncrytedUser.toString(Utf8);
+      const user = JSON.parse(userValue); */
+     
+
       // ${user.empresaId}
-      const res = await Axios.get(`dashboard/${user.empresaId}`);
+      const res = await Axios.get(`dashboard/1`);
       setMisionesTotales(res.data.mision.misionestotales);
       setImagenesProcesadas(res.data.imagenesProcesadas)
-      setMisionesPorcentaje(res.data.mision.misionesPorcentaje)
+      setMisionesActivas(res.data.mision.misionesactivas)
       setTotalUsuarios(res.data.totalUsuarios)
       setSemanasFotosProcesadas(res.data.semanasFotosProcesadas)
       setultimasEtiquetas(res.data.ultimasEtiquetas)
@@ -68,62 +77,62 @@ const Page = () => {
           >
             <Grid
               item
-              lg={3}
-              sm={6}
-              xl={3}
               xs={12}
+              sm={6}
+              lg={3}
+              xl={3}
             >
               <Budget imagenesProcesadas={imagenesProcesadas} />
             </Grid>
             <Grid
               item
-              xl={3}
-              lg={3}
-              sm={6}
               xs={12}
-            >
+              sm={6}
+              lg={3}
+              xl={3}
+              >
               <TotalCustomers misionesTotales={misionesTotales} />
             </Grid>
             <Grid
               item
-              xl={3}
-              lg={3}
-              sm={6}
               xs={12}
+              sm={6}
+              lg={3}
+              xl={3}
             >
-              <TasksProgress misionesPorcentaje={misionesPorcentaje} />
+              <TasksProgress misionesActivas={misionesActivas} />
             </Grid>
             <Grid
               item
-              xl={3}
-              lg={3}
-              sm={6}
               xs={12}
+              sm={6}
+              lg={3}
+              xl={3}
             >
               <TotalProfit totalUsuarios={totalUsuarios} sx={{ height: '100%' }} />
             </Grid>
             <Grid
               item
-              lg={8}
-              md={12}
-              xl={9}
               xs={12}
+              md={12}
+              lg={12}
+              xl={6}
             >
               <Sales semanasFotosProcesadas={semanasFotosProcesadas} />
             </Grid>
             <Grid
               item
-              lg={4}
-              md={6}
-              xl={3}
               xs={12}
+              md={6}
+              lg={6}
+              xl={6}
             >
               <TrafficByDevice cumplimiento={cumplimiento}  sx={{ height: '100%' }} />
 
             </Grid>
             <Grid
               item
-              lg={4}
+              lg={6}
               md={6}
               xl={3}
               xs={12}
@@ -132,7 +141,7 @@ const Page = () => {
             </Grid>
             <Grid
               item
-              lg={8}
+              lg={12}
               md={12}
               xl={9}
               xs={12}

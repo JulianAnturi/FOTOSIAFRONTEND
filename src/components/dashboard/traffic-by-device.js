@@ -1,7 +1,5 @@
 import { Doughnut } from 'react-chartjs-2';
 import { Box, Card, CardContent, CardHeader, Divider, Typography, useTheme } from '@mui/material';
-import PhoneIcon from '@mui/icons-material/Phone';
-import TabletIcon from '@mui/icons-material/Tablet';
 import CheckCircleOutlineIcon  from '@mui/icons-material/CheckCircleOutline';
 import HighlightOffIcon from '@mui/icons-material/HighlightOff';
 import PanToolAltIcon from '@mui/icons-material/PanToolAlt';
@@ -69,8 +67,8 @@ export const TrafficByDevice = ({cumplimiento},props) => {
   ];
 
   return (
-    <Card {...props}>
-      <CardHeader title="Detalle de cumplimiento de imágenes" />
+    <Card sx={{height: '100%'}} {...props}>
+      <CardHeader title="Detalle de cumplimiento" />
       <Divider />
       <CardContent>
         <Box

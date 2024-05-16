@@ -23,7 +23,7 @@ export const Budget = ({props, imagenesProcesadas}) => {
               variant="h6"
 
             >
-              Imagenes Procesadas
+              Imágenes Procesadas
             </Typography>
             <Typography
               color="textPrimary"
@@ -51,23 +51,7 @@ export const Budget = ({props, imagenesProcesadas}) => {
             alignItems: 'center'
           }}
         >
-        {/*   <ArrowDownwardIcon color="error" />
-          <Typography
-            color="error"
-            sx={{
-              mr: 1
-            }}
-            variant="body2"
-          >
-            12%
-          </Typography>
-          <Typography
-            color="textSecondary"
-            variant="caption"
-            sx={capitaltext}
-          >
-            Since last month
-          </Typography> */}
+
         </Box>
       </CardContent>
     </Card>
