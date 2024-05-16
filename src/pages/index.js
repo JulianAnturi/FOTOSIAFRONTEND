@@ -25,17 +25,17 @@ const Page = () => {
 
   useEffect(() => {
     const fetchData = async () => {
-      const user = (DecryptData(localStorage.getItem('user')))
+      // const user = (DecryptData(localStorage.getItem('user')))
       
       // console.log(user);
 /*       const encrytedUser = 
       const uncrytedUser= AES.decrypt(encrytedUser, '12341234');
       const userValue = uncrytedUser.toString(Utf8);
       const user = JSON.parse(userValue); */
-     
+      const user = JSON.parse(localStorage.getItem('user'))
 
       // ${user.empresaId}
-      const res = await Axios.get(`dashboard/1`);
+      const res = await Axios.get(`dashboard/${user.empresaId}`);
       setMisionesTotales(res.data.mision.misionestotales);
       setImagenesProcesadas(res.data.imagenesProcesadas)
       setMisionesActivas(res.data.mision.misionesactivas)
