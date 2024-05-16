@@ -14,7 +14,6 @@ export function SearchBar({ url, data, id, SetFetche,label}) {
     if (newValue) {
       SetValue(newValue);
       SetFetche(newValue.id);
-      console.log('SetFetche', newValue.id);
     } else {
       // Si newValue es null, establecer el valor en cero
       SetValue(null);
@@ -34,8 +33,6 @@ export function SearchBar({ url, data, id, SetFetche,label}) {
 
       });
       setOptions(transformedData);
-      console.log('transformedData', transformedData);
-      console.log(url);
     }
     fetchData(url)
 

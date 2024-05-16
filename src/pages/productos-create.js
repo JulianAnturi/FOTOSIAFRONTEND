@@ -1,57 +1,23 @@
 import Head from 'next/head';
-// import { CustomerListResults } from '../components/customer/customer-list-results';
-import Alerta from '../components/alert';
 import { DashboardLayout } from '../components/dashboard-layout';
 import {
   Box,
   Container,
-  Button,
   Card,
   CardContent,
   TextField,
-  InputAdornment,
-  SvgIcon, Typography
+  Typography
 } from '@mui/material';
-import { API } from '../config/links';
-import CustomizedSteppers from '../components/step-content';
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
-import Axios from '../config/axios';
-import { useRouter } from 'next/router';
+import CreateAndCancel from '../components/forms/CreateAndCancel';
 
 const Page = () => {
+  const [nombre, setNombre] = useState('');
+  const [cod_producto, setCod_producto] = useState('');
+  const [data, setData] = useState({});
 
-  const [nombre, setNombre] = React.useState('');
-  const [error, setError] = React.useState('');
-  const [message, setMessage] = React.useState('');
-  const [cod_producto, setCod_producto] = React.useState('');
-  const Router = useRouter();
-
-  const cancel = () => {
-    Router
-      .push('/productos')
-      .catch(console.error);
-  };
-
-  const submit = async (e) => {
-    try {
-      e.preventDefault();
-      const response = await Axios.post('productos', { nombre, cod_producto });
-      console.log(response);
-      setMessage(response.data.mensaje);
-
-      if (response.status == 201) {
-        setMessage(response.data.mensaje)
-        cancel();
-      } else {
-        setError('Parece que algo ha salido mal' )
-      }
-    } catch (error) {
-      console.log(error)
-      throw error
-    }
-  }
   const formik = useFormik({
     initialValues: {
       nombre: '',
@@ -66,40 +32,11 @@ const Page = () => {
         .string()
         .max(255)
         .required('El campo Código de producto es requerido'),
-
-
     }),
   });
-
-
-  // let  handleFormChange=(newValues)=>{
-
-  // }
-
-
-  const config = [
-    {
-      type: 'string',
-      name: 'nombre',
-      label: 'Nombre',
-      required: true,
-      max: 255
-    },
-    {
-      type: 'string',
-      name: 'Nit',
-      label: 'Nit',
-      required: true,
-      max: 255
-    },
-    {
-      type: 'string',
-      name: 'web',
-      label: 'Web',
-      required: true,
-      max: 255
-    }
-  ]
+  useEffect(() => {
+    setData(formik.values);
+  }, [formik])
 
   return (
 
@@ -137,8 +74,6 @@ const Page = () => {
                   onBlur={formik.handleBlur}
                   onChange={formik.handleChange}
                   onInput={e => setNombre(e.target.value)}
-                  // value={formik.values.nombre}
-                  // value="Francisco"
                   variant="outlined"
                 />
                 <TextField
@@ -151,22 +86,10 @@ const Page = () => {
                   onBlur={formik.handleBlur}
                   onChange={formik.handleChange}
                   onInput={e => setCod_producto(e.target.value)}
-                  // value={formik.values.cod_producto}
-                  // value="Francisco"
                   variant="outlined"
                 />
-
-                <Button
-                  color="primary"
-                  variant="contained"
-                  onClick={submit}
-                >
-                  Crear Producto
-                </Button>
+                <CreateAndCancel model="producto" data={data} />
               </form>
-              <div>
-                <Alerta setError={setError} message={message} setMessage={setMessage} error={error} />
-              </div>
             </CardContent>
           </Card>
 

@@ -5,12 +5,10 @@ import ShoppingBagIcon from '@mui/icons-material/ShoppingBag';
 import BusinessIcon from '@mui/icons-material/Business';
 import SellIcon from '@mui/icons-material/Sell';
 import ImageIcon from '@mui/icons-material/Image';
-// import ChartBarIcon from '@mui/icons-material/ChartBarIcon';
-// import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedInIcon';
 import NextLink from 'next/link';
 import { useRouter } from 'next/router';
 import PropTypes from 'prop-types';
-import { Box, Button, Divider, Drawer, TextField, Typography, useMediaQuery } from '@mui/material';
+import { Box, Divider, Drawer, Typography, useMediaQuery } from '@mui/material';
 import { ChartBar as ChartBarIcon } from '../icons/chart-bar';
 import { Logo } from './logo';
 import { NavItem } from './nav-item';
@@ -18,6 +16,7 @@ import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedIn';
 import { theme } from '../theme/index'
 import Axios from '../config/axios';
 import Joyride, { STATUS } from 'react-joyride'
+import img from '../../public/static/images/logo/logoBit.png';
 
 const items = [
   {
@@ -105,7 +104,6 @@ export const DashboardSidebar = (props) => {
   
     const handleLoad = () => {
       const dashboard = document.getElementById('dashboard');
-      console.log(dashboard);
     };
   
     window.onload = handleLoad;
@@ -115,7 +113,6 @@ export const DashboardSidebar = (props) => {
       window.onload = null;
     };
   }, []);
-  console.log(help);
 
   useEffect(() => {
       
@@ -181,7 +178,6 @@ export const DashboardSidebar = (props) => {
       >
         <div>
           {help &&  (
-
             <Joyride
             styles={{
               options: {
@@ -203,17 +199,8 @@ export const DashboardSidebar = (props) => {
               href="/"
               passHref
             >
-              <Logo color="#fff"
-                sx={{
-                  height: 62,
-                  width: 62,
-                  // backgroundColor: '#000',
-                }}
-              />
+            <img src={img.src} alt='logo-vision' style={{width: '67%'}}/>
             </NextLink>
-            <Typography sx={{ fontSize: 25, textDecoration: 'none', position: 'absolute', left: '100px', top: '35px' }}>
-              VisionBit
-            </Typography>
           </Box>
           <Box sx={{ px: 2 }}>
             <Box
@@ -235,15 +222,6 @@ export const DashboardSidebar = (props) => {
                 >
                   {empresa}
                 </Typography>
-                {/* 
-                <Typography
-                  color="neutral.400"
-                  variant="body2"
-                >
-                  Postobon
-                  {' '}
-                  : Premium
-                </Typography> */}
               </div>
             </Box>
           </Box>

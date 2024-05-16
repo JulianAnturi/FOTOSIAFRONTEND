@@ -139,7 +139,6 @@ export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage, m
     const [incumplimiento, setIncumplimiento] = useState('');
     const [error, setError] = useState(false);
 
-    console.log(etiquetasLogica); 
     if (etiquetasLogica) {
         const initialValues = etiquetasLogica.reduce((acc, item, index) => {
             acc[`logica${index}`] = 1; // Valor inicial para lógica

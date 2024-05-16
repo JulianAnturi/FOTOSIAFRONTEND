@@ -2,7 +2,6 @@ import Grid from '@mui/material/Unstable_Grid2'; // Asumo que esta importación 
 import * as React from 'react';
 import { Card } from '@mui/material';
 import { SearchBar } from './SearchBar';
-import { Button } from '@mui/material';
 import { useState } from 'react';
 import { API } from '../config/links';
 
@@ -16,7 +15,6 @@ import { API } from '../config/links';
  */
 export const Filtro = ({ SetFetche,url,label,data }) => {
 
-console.log(data);
   return (
     <Card sx={{ padding: '20px' }}>
       <Grid container spacing={2}>

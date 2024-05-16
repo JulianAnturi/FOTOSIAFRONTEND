@@ -175,7 +175,6 @@ export function Page3Content({ setEtiquetas, showMessage, setEtiquetasLogica, se
                                 });
                                 // setDetallesMisiones(detalleMisionesDatos)
                                 const res = await axios.get(`${API}mision-created/${misionCreated.misionId}`);
-                                console.log(res);
                                 setEtiquetasLogica(res.data[2]);
                                 setShowNextButton(true);
                                 setDetallesMisiones(res.data[1]);
