@@ -8,7 +8,8 @@ import { useState } from 'react';
 import Cookies from 'universal-cookie';
 import Alerta from '../components/alert'
 import Axios from '../config/axios';
-import { Logo } from '../components/logo';
+import img from "../../public/static/images/logo/logoBit.png";
+
 const Login = () => {
 
   const [email, setEmail] = useState('');
@@ -91,13 +92,14 @@ const Login = () => {
             <Box sx={{ my: 3, textAlign: 'center', boxShadow: '0px 20px 50px gray', borderRadius: 2, padding: 3 }}>
 
               <Box sx={{ my: 3, textAlign: 'center' }}>
-                <Logo color="#0033a1"
+                {/* <Logo color="#0033a1"
                   sx={{
 
                     height: 80,
                     width: 80,
                   }}
-                />
+                /> */}
+                <img src={img.src} alt='logo-vision' style={{width: '40%'}}/>
               </Box>
               <Typography
                 color="textPrimary"
