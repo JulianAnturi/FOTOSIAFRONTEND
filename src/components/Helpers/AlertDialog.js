@@ -20,7 +20,7 @@ import DialogTitle from '@mui/material/DialogTitle';
  *    
  * @returns retorna acción programada. 
  */
-export default function AlertDialog({ action, title, handleAction, children = null, actionButton, color, icon }) {
+export default function AlertDialog({ title, handleAction, children = null, actionButton, color, icon }) {
     const [open, setOpen] = React.useState(false);
 
     const handleClickOpen = () => {
@@ -29,34 +29,33 @@ export default function AlertDialog({ action, title, handleAction, children = nu
 
     const handleClose = (param) => {
         setOpen(false);
-        if(param == 1){
-             console.log('im in')
-        handleAction();
-    }
-};
+        if (param == 1) {
+            handleAction()
+        }
+    };
 
-return (
-    <React.Fragment>
-        <Button size='small' variant="contained" color={color} onClick={handleClickOpen} autoFocus>
-            {icon} {actionButton}
-        </Button>
-        <Dialog
-            open={open}
-            onClose={handleClose}
-            aria-labelledby="alert-dialog-title"
-            aria-describedby="alert-dialog-description"
-        >
-            <DialogTitle id="alert-dialog-title">
-                {title}
-            </DialogTitle>
-            {children && children}
-            <DialogActions>
-                <Button size='small' variant='contained' color='primary' onClick={() => handleClose(1)} autoFocus>
-                    {icon} {actionButton}
-                </Button>
-                <Button size='small' variant='contained' color='error' onClick={handleClose}>cancelar</Button>
-            </DialogActions>
-        </Dialog>
-    </React.Fragment>
-);
+    return (
+        <React.Fragment>
+            <Button size='small' variant="contained" color={color} onClick={handleClickOpen} autoFocus>
+                {icon} {actionButton}
+            </Button>
+            <Dialog
+                open={open}
+                onClose={handleClose}
+                aria-labelledby="alert-dialog-title"
+                aria-describedby="alert-dialog-description"
+            >
+                <DialogTitle id="alert-dialog-title">
+                    {title}
+                </DialogTitle>
+                {children && children}
+                <DialogActions>
+                    <Button size='small' variant='contained' color='primary' onClick={() => handleClose(1)} autoFocus>
+                        {icon} {actionButton}
+                    </Button>
+                    <Button size='small' variant='contained' color='error' onClick={handleClose}>cancelar</Button>
+                </DialogActions>
+            </Dialog>
+        </React.Fragment>
+    );
 }
