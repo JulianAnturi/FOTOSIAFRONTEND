@@ -11,7 +11,7 @@ import { TrafficByDevice } from '../components/dashboard/traffic-by-device';
 import { DashboardLayout } from '../components/dashboard-layout';
 import { useState, useEffect } from 'react';
 import Axios from '../config/axios';
-import { DecryptData } from '../config/Crypt';
+// import { DecryptData } from '../config/Crypt';
 const Page = () => {
   const [fetche, SetFetche] = useState(0);
   const [misionesTotales, setMisionesTotales] = useState(0);
