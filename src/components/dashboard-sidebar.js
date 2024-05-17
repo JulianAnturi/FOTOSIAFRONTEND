@@ -10,13 +10,14 @@ import { useRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import { Box, Divider, Drawer, Typography, useMediaQuery } from '@mui/material';
 import { ChartBar as ChartBarIcon } from '../icons/chart-bar';
-import { Logo } from './logo';
 import { NavItem } from './nav-item';
 import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedIn';
 import { theme } from '../theme/index'
 import Axios from '../config/axios';
 import Joyride, { STATUS } from 'react-joyride'
 import { DecryptData } from '../config/Crypt';
+import img from '../../public/static/images/logo/logoBit.png';
+
 const items = [
   {
     href: '/',
@@ -177,8 +178,8 @@ export const DashboardSidebar = (props) => {
         }}
       >
         <div>
-          {help && (
 
+          {help &&  (
             <Joyride
               styles={{
                 options: {
@@ -200,16 +201,8 @@ export const DashboardSidebar = (props) => {
               href="/"
               passHref
             >
-              <Logo color="#fff"
-                sx={{
-                  height: 62,
-                  width: 62,
-                }}
-              />
+            <img src={img.src} alt='logo-vision' style={{width: '67%'}}/>
             </NextLink>
-            <Typography sx={{ fontSize: 25, textDecoration: 'none', position: 'absolute', left: '100px', top: '35px' }}>
-              VisionBit
-            </Typography>
           </Box>
           <Box sx={{ px: 2 }}>
             <Box
