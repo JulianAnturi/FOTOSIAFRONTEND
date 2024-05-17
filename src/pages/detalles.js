@@ -35,15 +35,13 @@ const detalles = (props) => {
   const handleChange = (e) => {
     setExplicacion(e.target.value);
   };
-  useEffect(() => {
-
-  }, [explicacion]);
 
   // #region  GET DELTAILS IMAGE
 
   const getImage = async () => {
     try {
-      const response = await axios.get(`${API}imagenes-detalles/${id_im}`)
+      const response = await Axios.get(`imagenes-detalles/${id_im}`)
+      console.log(response.data.mision.nombre);
       const data = await response.data
 
       setImage(data);
@@ -205,12 +203,17 @@ const detalles = (props) => {
       id: image.id,
       explicacion: explicacion
     };
-    const response = await Axios.patch('change-veredict', data)
-    if (response.status == 200) {
-      setMessage(response.data);
-      setRefresh(refresh + 1);
-    } else {
-      setError('algo salió mal')
+    if(image.procesado > 0 ){
+
+      const response = await Axios.patch('change-veredict', data)
+      if (response.status == 200) {
+        setMessage(response.data);
+        setRefresh(refresh + 1);
+      } else {
+        setError('algo salió mal');
+      }
+    }else{
+      setError('No se puede cambiar el veredicto por que esta imágen no esta procesada');
     }
 
   };
@@ -264,7 +267,7 @@ const detalles = (props) => {
                 <Box >
                   <p className="font-negrilla">
                     Mision:{" "}
-                    <span className="font-normal_2">{image.nombre}</  span>
+                    <span className="font-normal_2">{image && image.mision.nombre && image.mision.nombre}</  span>
                   </p>
                   <p className="font-negrilla">
                     Hora Captura:{" "}

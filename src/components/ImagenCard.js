@@ -8,7 +8,6 @@ import Typography from '@mui/material/Typography';
 import { red, green } from '@mui/material/colors';
 import FavoriteIcon from '@mui/icons-material/Favorite';
 import { useEffect, useState } from 'react';
-import axios from 'axios';
 import Grid from '@mui/material/Grid';
 import TaskAltIcon from '@mui/icons-material/TaskAlt';
 import CloseIcon from '@mui/icons-material/Close';
@@ -23,10 +22,10 @@ import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import DateRangeIcon from '@mui/icons-material/DateRange';
 import { ListItem, ListItemIcon, ListItemText } from '@mui/material';
 import MyPagination from '../components/pagination'
-import { API } from '../config/links';
 import FeedIcon from '@mui/icons-material/Feed';
 import { LightTooltip } from './Helpers/Tooltip';
-
+import { DecryptData } from '../config/Crypt'
+import Axios from '../config/axios'
 export function ImagenCard({ fetche }) {
 
     const [open, setOpen] = useState(false);
@@ -65,10 +64,13 @@ export function ImagenCard({ fetche }) {
 
 
     useEffect(() => {
-        const userFromStorage = JSON.parse(localStorage.getItem('user'));
+        let userFromStorage = DecryptData(localStorage.getItem('user'));
+        userFromStorage = JSON.parse(userFromStorage)
         setUser(userFromStorage);
         const fetchData = async () => {
-            const response = await axios.get(`${API}image-cards?limit=${limit}&page=${currentPage}`);
+            const response = await Axios.get(`image-cards?limit=${limit}&page=${currentPage}`);
+
+            // const response = await axios.get(`${API}image-cards?limit=${limit}&page=${currentPage}`);
             setData(response.data.data);
             setCurrentPage(response.data.current_page);
             setTotalPages(response.data.last_page);
@@ -81,8 +83,7 @@ export function ImagenCard({ fetche }) {
 
     useEffect(() => {
         const fetchData = async () => {
-            const res = await axios.get(`${API}image-by-mision/${fetche}?page=${currentPage}`)
-
+            const res = await Axios.get(`image-by-mision/${fetche}?page=${currentPage}`)
             setData(res.data.data);
             setCurrentPage(res.data.current_page)
             setTotalPages(res.data.last_page)
@@ -96,11 +97,8 @@ export function ImagenCard({ fetche }) {
         setExpanded(!expanded);
     };
     const favorite = async (imageId) => {
-        let response = await axios.post(`${API}favorites`, { 'userId': user.id, 'imageId': imageId });
+        let response = await Axios.post(`favorites`, { 'userId': user.id, 'imageId': imageId });
         setFaved((count) => count + 1);
-    }
-    function handleFavoriteClick(imageId) {
-        favorite(imageId);
     }
 
     const handleVerMasClick = (id) => {
@@ -119,7 +117,7 @@ export function ImagenCard({ fetche }) {
     return (
         <Grid container sx={{ textAlign: 'center' }}>
             <Grid container spacing={2} key='gridContainer' >
-                {data.map((item) => {
+                {data && data.length > 0 &&  data.map((item) => {
                     let color, icon;
                     if (item.procesado === 1) {
                         color = { bgcolor: green[500] };
@@ -142,14 +140,14 @@ export function ImagenCard({ fetche }) {
 
                                     height={headerHeight}
                                     avatar={
-                                        <Box sx={{maxWidth:'69'}}>
+                                        <Box sx={{ maxWidth: '69' }}>
                                             <Avatar sx={{ ...color }} aria-label="recipe">
                                                 {icon}
                                             </Avatar>
                                         </Box>
                                     }
 
-                                    
+
                                     action={
                                         <Box sx={{ textAlign: 'right', maxWidth:'69' }}>
                                             <IconButton aria-label="settings" onClick={() => handleOpen(true, item)}>
@@ -178,7 +176,7 @@ export function ImagenCard({ fetche }) {
                                 </CardContent>
                                 <CardActions height={footerHeight} disableSpacing>
                                     <IconButton aria-label="add to favorites"
-                                        onClick={() => handleFavoriteClick(item.id)}>
+                                        onClick={() => favorite(item.id)}>
                                         {item.userId === user.id ? (
                                             <FavoriteIcon
                                                 sx={{
@@ -204,10 +202,10 @@ export function ImagenCard({ fetche }) {
                     )
                 })}
             </Grid>
-            {data.length > 0 && (
+            {data && data.length > 0 && (
                 <MyPagination currentPage={currentPage} totalPages={totalPages} onPageChange={handlePageChange} />
             )}
-            {data.length === 0 && (
+            {data && data.length === 0 && (
                 <div>No hay datos...</div>
             )}
             <Modal
