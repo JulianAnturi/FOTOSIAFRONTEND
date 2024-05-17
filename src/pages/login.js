@@ -5,10 +5,12 @@ import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { Box, Button, Container, Link, TextField, Typography } from '@mui/material';
 import { useState } from 'react';
-import Cookies from 'universal-cookie';
 import Alerta from '../components/alert'
 import Axios from '../config/axios';
 import { Logo } from '../components/logo';
+import { EncryptData } from '../config/Crypt';
+import { cookies } from '../utils/cookies';
+
 const Login = () => {
 
   const [email, setEmail] = useState('');
@@ -25,11 +27,15 @@ const Login = () => {
       } else if (response.status == 500) {
         setError('ups, algo salió mal, contacta con soporte');
       } else {
-        localStorage.setItem('user', JSON.stringify(response.data.user));
-        localStorage.setItem('token', JSON.stringify(response.data.accessToken));
-        const cookies = new Cookies();
-        cookies.set('user', { id: response.data.user.id });
+        const crypt = JSON.stringify(response.data.user);
+        const user = EncryptData(crypt);
 
+        // const user = AES.encrypt(JSON.stringify(response.data.user), '12341234').toString();
+
+        localStorage.setItem('token', JSON.stringify(response.data.accessToken));
+        localStorage.setItem('user', user);
+        const cookie = cookies.set('user', { id: response.data.user.id, });
+        const role = cookies.set('role', { id: response.data.user.role[0].id });
         Router
           .push('/')
           .catch(console.error);

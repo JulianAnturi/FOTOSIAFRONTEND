@@ -11,8 +11,10 @@ import { TrafficByDevice } from '../components/dashboard/traffic-by-device';
 import { DashboardLayout } from '../components/dashboard-layout';
 import { useState, useEffect } from 'react';
 import Axios from '../config/axios';
-// import { DecryptData } from '../config/Crypt';
+import { DecryptData, EncryptData } from '../config/Crypt';
+
 const Page = () => {
+
   const [fetche, SetFetche] = useState(0);
   const [misionesTotales, setMisionesTotales] = useState(0);
   const [imagenesProcesadas, setImagenesProcesadas] = useState(0);
@@ -25,29 +27,20 @@ const Page = () => {
 
   useEffect(() => {
     const fetchData = async () => {
-      // const user = (DecryptData(localStorage.getItem('user')))
-      
-      // console.log(user);
-/*       const encrytedUser = 
-      const uncrytedUser= AES.decrypt(encrytedUser, '12341234');
-      const userValue = uncrytedUser.toString(Utf8);
-      const user = JSON.parse(userValue); */
-      const user = JSON.parse(localStorage.getItem('user'))
-
-      // ${user.empresaId}
+   
+      let item = localStorage.getItem('user');
+      const user = JSON.parse(DecryptData(item));
       const res = await Axios.get(`dashboard/${user.empresaId}`);
+   
       setMisionesTotales(res.data.mision.misionestotales);
       setImagenesProcesadas(res.data.imagenesProcesadas)
       setMisionesActivas(res.data.mision.misionesactivas)
       setTotalUsuarios(res.data.totalUsuarios)
       setSemanasFotosProcesadas(res.data.semanasFotosProcesadas)
       setultimasEtiquetas(res.data.ultimasEtiquetas)
-      setCumplimiento(res.data.cumplimiento); 
+      setCumplimiento(res.data.cumplimiento);
       setUPTabla(res.data.uPTabla);
 
-      /*setData(res.data.data);
-            setCurrentPage(res.data.current_page)
-            setTotalPages(res.data.last_page) */
     }
     fetchData();
   }, []);
@@ -90,7 +83,7 @@ const Page = () => {
               sm={6}
               lg={3}
               xl={3}
-              >
+            >
               <TotalCustomers misionesTotales={misionesTotales} />
             </Grid>
             <Grid
@@ -127,7 +120,7 @@ const Page = () => {
               lg={6}
               xl={6}
             >
-              <TrafficByDevice cumplimiento={cumplimiento}  sx={{ height: '100%' }} />
+              <TrafficByDevice cumplimiento={cumplimiento} sx={{ height: '100%' }} />
 
             </Grid>
             <Grid
