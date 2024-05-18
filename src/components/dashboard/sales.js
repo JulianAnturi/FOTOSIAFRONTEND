@@ -1,116 +1,59 @@
-import { Bar } from 'react-chartjs-2';
-import { Box, Button, Card, CardContent, CardHeader, Divider, useTheme } from '@mui/material';
-import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
-import ArrowRightIcon from '@mui/icons-material/ArrowRight';
+import React from 'react';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Typography from '@mui/material/Typography';
 
 export const Sales = ({ props, semanasFotosProcesadas }) => {
-  const sfp = semanasFotosProcesadas;
-  const theme = useTheme();
 
-  const data = {
-    datasets: [
-      {
-        backgroundColor: '#3F51B5',
-        barPercentage: 0.5,
-        barThickness: 12,
-        borderRadius: 4,
-        categoryPercentage: 0.5,
-        data: [sfp.Monday, sfp.Tuesday, sfp.Wednesday, sfp.Thursday, sfp.Friday, sfp.Saturday, sfp.Sunday],
-        label: 'Semana',
-        maxBarThickness: 10
-      },
-/*       {
-        backgroundColor: '#EEEEEE',
-        barPercentage: 0.5,
-        barThickness: 12,
-        borderRadius: 4,
-        categoryPercentage: 0.5,
-        data: [11, 20, 12, 29, 30, 25, 13],
-        label: 'semana pasada',
-        maxBarThickness: 10
-      } */
-    ],
-    labels: ['Lunes', 'Martes', 'Miercoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo']
+  const getMonthAndDay = (dateString) => {
+    const date = new Date(dateString);
+    const monthNames = [
+      'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+      'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+    ];
+    const month = monthNames[date.getMonth()];
+    const day = date.getDate();
+    return `${month} ${day}`;
   };
 
-  const options = {
-    animation: false,
-    cornerRadius: 20,
-    layout: { padding: 0 },
-    legend: { display: false },
-    maintainAspectRatio: false,
-    responsive: true,
-    xAxes: [
-      {
-        ticks: {
-          fontColor: theme.palette.text.secondary
-        },
-        gridLines: {
-          display: false,
-          drawBorder: false
-        }
-      }
-    ],
-    yAxes: [
-      {
-        ticks: {
-          fontColor: theme.palette.text.secondary,
-          beginAtZero: true,
-          min: 0
-        },
-        gridLines: {
-          borderDash: [2],
-          borderDashOffset: [2],
-          color: theme.palette.divider,
-          drawBorder: false,
-          zeroLineBorderDash: [2],
-          zeroLineBorderDashOffset: [2],
-          zeroLineColor: theme.palette.divider
-        }
-      }
-    ],
-    tooltips: {
-      backgroundColor: theme.palette.background.paper,
-      bodyFontColor: theme.palette.text.secondary,
-      borderColor: theme.palette.divider,
-      borderWidth: 1,
-      enabled: true,
-      footerFontColor: theme.palette.text.secondary,
-      intersect: false,
-      mode: 'index',
-      titleFontColor: theme.palette.text.primary
-    }
-  };
+  // Transformación del array
+  const transformedData = Array.isArray(semanasFotosProcesadas) ? semanasFotosProcesadas.map(image => ({
+    name: getMonthAndDay(image.fechaProcesado),
+    cantidad: image.cantidad
+  })) : [];
+
+  const totalCantidad = Array.isArray(semanasFotosProcesadas)
+  ? semanasFotosProcesadas.reduce((total, item) => total + item.cantidad, 0)
+  : 0;
 
   return (
-    <Card sx={{height: '100%'}} {...props}>
-      <CardHeader
-
-        title="Últimos procesamientos"
-      />
-      <Divider />
+    <Card sx={{ height: '100%' }} {...props}>
       <CardContent>
-        <Box
-          sx={{
-            height: 400,
-            position: 'relative'
-          }}
-        >
-          <Bar
-            data={data}
-            options={options}
-          />
-        </Box>
+        <Typography variant="h6" component="div" sx={{mb: 6}}>
+          Imagenes procesadas día a día | Total = {totalCantidad}
+        </Typography>
+        <div style={{ width: '100%', height: 300 }}>
+          <ResponsiveContainer>
+            <LineChart
+              data={transformedData}
+              margin={{
+                top: 10,
+                right: 30,
+                left: 20,
+                bottom: 5,
+              }}
+            >
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis dataKey="name" />
+              <YAxis />
+              <Tooltip />
+              <Line type="monotone" dataKey="cantidad" stroke="#0033a1" />
+            </LineChart>
+          </ResponsiveContainer>
+        </div>
       </CardContent>
-      <Box
-        sx={{
-          display: 'flex',
-          justifyContent: 'flex-end',
-          p: 2
-        }}
-      >
 
-      </Box>
     </Card>
   );
 };

@@ -116,7 +116,6 @@ const detalles = (props) => {
   };
 
   // #region  DELETE ETIQUETA
-
   const deleteObject = (c) => {
     let newCs = cs;
     newCs = newCs.filter((x) => x.classname != c.nombre);
@@ -251,8 +250,8 @@ const detalles = (props) => {
             />
           </Box>
 
-          <Box sx={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', marginBottom: 3, width: '47em',  minWidth: '300px'}}>
-            <Box sx={{ ml: 18, marginBottom: 3, width: '43%' , minWidth: '280px', marginLeft: 2 }}>
+          <Box sx={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', marginBottom: 3, width: '48em', minWidth: '200px' }}>
+            <Box sx={{ ml: 18, marginBottom: 3, width: '43%', minWidth: '280px', marginLeft: 2 }}>
               <Card sx={{ padding: 2, height: '50vh', minHeight: '30vh', fontSize: 13 }}>
                 <Typography style={{ color: '#0033a1', marginBottom: 3 }}>
                   Información de la imagen
@@ -317,7 +316,7 @@ const detalles = (props) => {
             </Box>
 
             <Box sx={{ marginBottom: 3, '@media (max-width: 390px) and (max-height: 840px)': { width: '100%' }, marginLeft: 2 }}>
-              <Card sx={{ padding: 2, width: '100%', height: '50vh', minWidth: '280px'}}>
+              <Card sx={{ padding: 2, width: '100%', height: '50vh', minWidth: '280px' }}>
                 <Typography style={{ color: '#0033a1' }}>
                   Etiquetas
                 </Typography>
@@ -333,7 +332,7 @@ const detalles = (props) => {
                   <tbody>
                     {coordinates.map((c, i) => (
                       <tr key={i}>
-                        <td className="text-center" style={{ color: 'black' }}>{c.nombre}</td>
+                        <td className="text-center" style={{ color: 'black' }} title={c.nombre}>{c.nombre.substring(0, 10) + (c.nombre.length > 10 ? "..." : "")}</td>
                         <td className="text-center" style={{ color: 'black' }}>{c.count}</td>
                         <td className="text-center" style={{ color: 'black' }}>{c.participacion}</td>
                         <td className="text-center">
@@ -365,8 +364,6 @@ const detalles = (props) => {
                 </Table>
               </Card>
             </Box>
-
-
 
             <Box sx={{ marginBottom: 3, width: '100%', marginLeft: 2 }}>
               <Card sx={{ padding: 2, height: '17vh' }}>
