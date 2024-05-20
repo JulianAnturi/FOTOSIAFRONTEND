@@ -361,3 +361,26 @@ tbody td {
         flex-direction: column;
     }
 }
+
+
+/* Scrool bar . */
+::-webkit-scrollbar {
+    width: 10px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    border-radius: 16px;
+    background: #ffffff;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #cbcbcb;
+    border-radius: 16px;
+    transition: all 300ms ease-in;
+  
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    transition: all 300ms ease-in;
+    background: #949393;
+  }
