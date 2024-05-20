@@ -1,5 +1,5 @@
 import Head from 'next/head';
-import { Box, Container, Grid } from '@mui/material';
+import { Box, Container, Grid, TextField } from '@mui/material';
 import { Budget } from '../components/dashboard/budget';
 import { LatestOrders } from '../components/dashboard/latest-orders';
 import { LatestProducts } from '../components/dashboard/latest-products';
@@ -11,6 +11,7 @@ import { TrafficByDevice } from '../components/dashboard/traffic-by-device';
 import { DashboardLayout } from '../components/dashboard-layout';
 import { useState, useEffect } from 'react';
 import Axios from '../config/axios';
+import { FiltersDate } from '../components/dashboard/FiltersDate';
 // import { DecryptData } from '../config/Crypt';
 const Page = () => {
   const [fetche, SetFetche] = useState(0);
@@ -23,26 +24,43 @@ const Page = () => {
   const [cumplimiento, setCumplimiento] = useState([]);
   const [uPTabla, setUPTabla] = useState([]);
 
+  const getStartOfMonth = () => {
+    const now = new Date();
+    const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+    return startOfMonth.toISOString().slice(0, 10); // Formato: YYYY-MM-DD
+  };
+  const getEndOfMonth = () => {
+    const now = new Date();
+    const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+    return endOfMonth.toISOString().slice(0, 10); // Formato: YYYY-MM-DD
+  };
+
+  const [startDate, setStartDate] = useState(getStartOfMonth());
+  const [endDate, setEndDate] = useState(getEndOfMonth());
+
+
   useEffect(() => {
     const fetchData = async () => {
       // const user = (DecryptData(localStorage.getItem('user')))
-      
+
       // console.log(user);
-/*       const encrytedUser = 
-      const uncrytedUser= AES.decrypt(encrytedUser, '12341234');
-      const userValue = uncrytedUser.toString(Utf8);
-      const user = JSON.parse(userValue); */
+      /*       const encrytedUser = 
+            const uncrytedUser= AES.decrypt(encrytedUser, '12341234');
+            const userValue = uncrytedUser.toString(Utf8);
+            const user = JSON.parse(userValue); */
       const user = JSON.parse(localStorage.getItem('user'))
 
       // ${user.empresaId}
-      const res = await Axios.get(`dashboard/${user.empresaId}`);
+      const res = await Axios.get(`dashboard/${user.empresaId}?start=${startDate}&end=${endDate}`);
+      // const res = await Axios.get(`dashboard/${user.empresaId}`);
+      console.log(res);
       setMisionesTotales(res.data.mision.misionestotales);
       setImagenesProcesadas(res.data.imagenesProcesadas)
       setMisionesActivas(res.data.mision.misionesactivas)
       setTotalUsuarios(res.data.totalUsuarios)
-      setSemanasFotosProcesadas(res.data.semanasFotosProcesadas)
+      setSemanasFotosProcesadas(res.data.semanasFotosProcesadas.original.images)
       setultimasEtiquetas(res.data.ultimasEtiquetas)
-      setCumplimiento(res.data.cumplimiento); 
+      setCumplimiento(res.data.cumplimiento);
       setUPTabla(res.data.uPTabla);
 
       /*setData(res.data.data);
@@ -50,7 +68,7 @@ const Page = () => {
             setTotalPages(res.data.last_page) */
     }
     fetchData();
-  }, []);
+  }, [startDate, endDate]);
 
   useEffect(() => {
 
@@ -72,6 +90,12 @@ const Page = () => {
       >
         <Container maxWidth={false}>
           <Grid
+            item
+            mb={3}
+          >
+            <FiltersDate startDate={startDate} setStartDate={setStartDate} endDate={endDate} setEndDate={setEndDate} />
+          </Grid>
+          <Grid
             container
             spacing={3}
           >
@@ -90,7 +114,7 @@ const Page = () => {
               sm={6}
               lg={3}
               xl={3}
-              >
+            >
               <TotalCustomers misionesTotales={misionesTotales} />
             </Grid>
             <Grid
@@ -127,8 +151,7 @@ const Page = () => {
               lg={6}
               xl={6}
             >
-              <TrafficByDevice cumplimiento={cumplimiento}  sx={{ height: '100%' }} />
-
+              <TrafficByDevice cumplimiento={cumplimiento} sx={{ height: '100%' }} />
             </Grid>
             <Grid
               item
