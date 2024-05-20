@@ -51,7 +51,7 @@ const ImageInfo = ({image}) => {
                     </p>
                     <p className="font-negrilla">
                         Regional:{" "}
-                         <span className="font-normal_2">{image.users.regional}</span> 
+                         <span className="font-normal_2">{image && image.users && image.users.regional && image.users.regional}</span> 
                     </p>
                     <p className="font-negrilla">
                         Codigo de bodega:{" "}
