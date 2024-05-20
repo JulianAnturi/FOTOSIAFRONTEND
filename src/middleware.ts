@@ -6,12 +6,11 @@ export function middleware(req: NextRequest) {
   // Obtener la cookie 'user'
   const userCookie = req.cookies.get('user')
   const roleCookie = req.cookies.get('role')
+if(roleCookie){
   let role = roleCookie.value
   role = JSON.parse(role);
   const roleId = role.id
-  console.log(role);
-  const {pathname} = req.nextUrl;
-  console.log('auth',pathname);
+};
 
   // Rutas protegidas
   const protectedRoutes = ['/','/misiones', '/misiones-create','/imagenes','/empresas','/empresas-create','/modelos','/detalles', '/etiquetas', '/etiquetas-create','/modelos','/modelos-create'];
