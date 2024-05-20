@@ -10,60 +10,60 @@ import { useRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import { Box, Divider, Drawer, Typography, useMediaQuery } from '@mui/material';
 import { ChartBar as ChartBarIcon } from '../icons/chart-bar';
-import { Logo } from './logo';
 import { NavItem } from './nav-item';
 import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedIn';
 import { theme } from '../theme/index'
 import Axios from '../config/axios';
 import Joyride, { STATUS } from 'react-joyride'
+import { DecryptData } from '../config/Crypt';
 import img from '../../public/static/images/logo/logoBit.png';
 
 const items = [
   {
     href: '/',
-    icon: (<ChartBarIcon  fontSize='lage' />),
+    icon: (<ChartBarIcon fontSize='lage' />),
     title: 'Dashboard',
     id: 'dashboard'
   },
   {
     href: '/misiones',
-    icon: (<AssignmentTurnedInIcon  fontSize='lage' />),
+    icon: (<AssignmentTurnedInIcon fontSize='lage' />),
     title: 'Misiones',
     id: 'misiones',
   },
   {
     href: '/imagenes',
-    icon: (<ImageIcon  fontSize='lage' />),
+    icon: (<ImageIcon fontSize='lage' />),
     title: 'Imágenes',
     id: 'imagenes',
   },
 
   {
-    icon: (<SettingsIcon  fontSize='lage' />),
+    icon: (<SettingsIcon fontSize='lage' />),
     title: 'Configuración',
     id: 'configuracion',
     children: [
       {
         href: '/empresas',
-        icon: (<BusinessIcon  fontSize='lage' />),
+        icon: (<BusinessIcon fontSize='lage' />),
         id: 'empresas',
         title: 'Empresas'
       },
       {
         href: '/modelos',
-        icon: (<ModelTrainingIcon  fontSize='lage' />),
+        icon: (<ModelTrainingIcon fontSize='lage' />),
         id: 'modelos',
         title: 'Modelos'
       },
       {
         href: '/etiquetas',
-        icon: (<SellIcon  fontSize='lage' />),
+        icon: (<SellIcon fontSize='lage' />),
         id: 'etiquetas',
         title: 'Etiquetas'
       },
       {
         href: '/productos',
-        icon: (<ShoppingBagIcon  fontSize='lage' />),
+        icon: (<ShoppingBagIcon fontSize='lage' />),
         id: 'productos',
         title: 'Productos'
       },
@@ -75,39 +75,40 @@ export const DashboardSidebar = (props) => {
 
   const [help, setHelp] = useState(false);
   const [empresa, setEmpresa] = useState();
+  const [tried, setTry] = useState(0);
   const colors = theme.palette;
   const primary = colors.primary.main;
   const primaryLigth = colors.primary.light;
-
-
   const { open, onClose } = props;
   const router = useRouter();
   const lgUp = useMediaQuery((theme) => theme.breakpoints.up('lg'), {
     defaultMatches: true,
     noSsr: false
   });
+  const [sidebarItems,setSidebarItems] = useState([]);
+
 
   useEffect(() => {
+    let item = localStorage.getItem('user');
+    const user = JSON.parse(DecryptData(item));
+    
+    setEmpresa(user.empresa.nombre);
     const helpCookie = document.cookie.split(';').find(cookie => cookie.trim().startsWith('help='));
     if (helpCookie) {
       setHelp(true);
     }
-    const empresa = JSON.parse(localStorage.getItem('user'));
-    if (!empresa || !empresa.empresaId) return; // Asegúrate de que los datos necesarios están disponibles
-  
-    const fetchEmpresa = async () => {
-      const res = await Axios.get(`empresas/${empresa.empresaId}`);
-      setEmpresa(res.data.nombre);
-    };
-  
-    fetchEmpresa();
+    if(user.role[0].id != 1){
+      setSidebarItems(items.slice(0, -1));
+    }else(
+      setSidebarItems(items)
+    )
   
     const handleLoad = () => {
       const dashboard = document.getElementById('dashboard');
     };
-  
+
     window.onload = handleLoad;
-  
+
     // Limpiar el efecto para remover el manejador onload
     return () => {
       window.onload = null;
@@ -115,7 +116,7 @@ export const DashboardSidebar = (props) => {
   }, []);
 
   useEffect(() => {
-      
+
   }, [router.isReady, open, onClose]); // Incluye todas las dependencias relevantes
   const [{ run, steps }, setState] = useState({
     run: help,
@@ -177,21 +178,22 @@ export const DashboardSidebar = (props) => {
         }}
       >
         <div>
+
           {help &&  (
             <Joyride
-            styles={{
-              options: {
-                zIndex: 101, // Asegúrate de que este valor es más alto que cualquier otro z-index en tu app
-              },
-            }}
-            continuous
-            run={true}
-            steps={steps}
-            hideCloseButton
-            scrollToFirstStep
-            showSkipButton
-            showProgress
-            locale={{ skip:<strong>Saltar</strong>, next: 'Siguiente', back: 'Atrás', close: 'Cerrar', last: 'Cerrar'}}
+              styles={{
+                options: {
+                  zIndex: 101, // Asegúrate de que este valor es más alto que cualquier otro z-index en tu app
+                },
+              }}
+              continuous
+              run={true}
+              steps={steps}
+              hideCloseButton
+              scrollToFirstStep
+              showSkipButton
+              showProgress
+              locale={{ skip: <strong>Saltar</strong>, next: 'Siguiente', back: 'Atrás', close: 'Cerrar', last: 'Cerrar' }}
             />
           )}
           <Box sx={{ p: 3, position: 'relative' }}>
@@ -232,14 +234,14 @@ export const DashboardSidebar = (props) => {
           }}
         />
         <Box sx={{ flexGrow: 1 }}>
-          {items.map((item) => (
+          {sidebarItems.map((item) => (
             <div key={item.id} id={item.id}>
               <NavItem
                 icon={item.icon}
                 href={item.href}
                 title={item.title}
                 children={item.children}
-                />
+              />
             </div>
           ))}
         </Box>

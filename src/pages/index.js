@@ -11,9 +11,10 @@ import { TrafficByDevice } from '../components/dashboard/traffic-by-device';
 import { DashboardLayout } from '../components/dashboard-layout';
 import { useState, useEffect } from 'react';
 import Axios from '../config/axios';
+import { DecryptData, EncryptData } from '../config/Crypt';
 import { FiltersDate } from '../components/dashboard/FiltersDate';
-// import { DecryptData } from '../config/Crypt';
 const Page = () => {
+
   const [fetche, SetFetche] = useState(0);
   const [misionesTotales, setMisionesTotales] = useState(0);
   const [imagenesProcesadas, setImagenesProcesadas] = useState(0);
@@ -41,19 +42,10 @@ const Page = () => {
 
   useEffect(() => {
     const fetchData = async () => {
-      // const user = (DecryptData(localStorage.getItem('user')))
-
-      // console.log(user);
-      /*       const encrytedUser = 
-            const uncrytedUser= AES.decrypt(encrytedUser, '12341234');
-            const userValue = uncrytedUser.toString(Utf8);
-            const user = JSON.parse(userValue); */
-      const user = JSON.parse(localStorage.getItem('user'))
-
-      // ${user.empresaId}
+   
+      let item = localStorage.getItem('user');
+      const user = JSON.parse(DecryptData(item));
       const res = await Axios.get(`dashboard/${user.empresaId}?start=${startDate}&end=${endDate}`);
-      // const res = await Axios.get(`dashboard/${user.empresaId}`);
-      console.log(res);
       setMisionesTotales(res.data.mision.misionestotales);
       setImagenesProcesadas(res.data.imagenesProcesadas)
       setMisionesActivas(res.data.mision.misionesactivas)
@@ -63,9 +55,6 @@ const Page = () => {
       setCumplimiento(res.data.cumplimiento);
       setUPTabla(res.data.uPTabla);
 
-      /*setData(res.data.data);
-            setCurrentPage(res.data.current_page)
-            setTotalPages(res.data.last_page) */
     }
     fetchData();
   }, [startDate, endDate]);
