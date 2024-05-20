@@ -97,7 +97,6 @@ const detalles = (props) => {
   };
 
   // #region  DELETE ETIQUETA
-
   const deleteObject = (c) => {
     let newCs = cs;
     newCs = newCs.filter((x) => x.classname != c.nombre);

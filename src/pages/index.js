@@ -1,5 +1,5 @@
 import Head from 'next/head';
-import { Box, Container, Grid } from '@mui/material';
+import { Box, Container, Grid, TextField } from '@mui/material';
 import { Budget } from '../components/dashboard/budget';
 import { LatestOrders } from '../components/dashboard/latest-orders';
 import { LatestProducts } from '../components/dashboard/latest-products';
@@ -12,7 +12,7 @@ import { DashboardLayout } from '../components/dashboard-layout';
 import { useState, useEffect } from 'react';
 import Axios from '../config/axios';
 import { DecryptData, EncryptData } from '../config/Crypt';
-
+import { FiltersDate } from '../components/dashboard/FiltersDate';
 const Page = () => {
 
   const [fetche, SetFetche] = useState(0);
@@ -25,25 +25,39 @@ const Page = () => {
   const [cumplimiento, setCumplimiento] = useState([]);
   const [uPTabla, setUPTabla] = useState([]);
 
+  const getStartOfMonth = () => {
+    const now = new Date();
+    const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+    return startOfMonth.toISOString().slice(0, 10); // Formato: YYYY-MM-DD
+  };
+  const getEndOfMonth = () => {
+    const now = new Date();
+    const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+    return endOfMonth.toISOString().slice(0, 10); // Formato: YYYY-MM-DD
+  };
+
+  const [startDate, setStartDate] = useState(getStartOfMonth());
+  const [endDate, setEndDate] = useState(getEndOfMonth());
+
+
   useEffect(() => {
     const fetchData = async () => {
    
       let item = localStorage.getItem('user');
       const user = JSON.parse(DecryptData(item));
-      const res = await Axios.get(`dashboard/${user.empresaId}`);
-   
+      const res = await Axios.get(`dashboard/${user.empresaId}?start=${startDate}&end=${endDate}`);
       setMisionesTotales(res.data.mision.misionestotales);
       setImagenesProcesadas(res.data.imagenesProcesadas)
       setMisionesActivas(res.data.mision.misionesactivas)
       setTotalUsuarios(res.data.totalUsuarios)
-      setSemanasFotosProcesadas(res.data.semanasFotosProcesadas)
+      setSemanasFotosProcesadas(res.data.semanasFotosProcesadas.original.images)
       setultimasEtiquetas(res.data.ultimasEtiquetas)
       setCumplimiento(res.data.cumplimiento);
       setUPTabla(res.data.uPTabla);
 
     }
     fetchData();
-  }, []);
+  }, [startDate, endDate]);
 
   useEffect(() => {
 
@@ -64,6 +78,12 @@ const Page = () => {
         }}
       >
         <Container maxWidth={false}>
+          <Grid
+            item
+            mb={3}
+          >
+            <FiltersDate startDate={startDate} setStartDate={setStartDate} endDate={endDate} setEndDate={setEndDate} />
+          </Grid>
           <Grid
             container
             spacing={3}
@@ -121,7 +141,6 @@ const Page = () => {
               xl={6}
             >
               <TrafficByDevice cumplimiento={cumplimiento} sx={{ height: '100%' }} />
-
             </Grid>
             <Grid
               item
