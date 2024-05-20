@@ -8,7 +8,7 @@ const ImageInfo = ({image}) => {
 
             <Card sx={{ padding: 2,  height: '50vh', minHeight: '30vh', fontSize: 13 }}>
                 <Typography style={{ color: '#0033a1', marginBottom: 3 }}>
-                    Información de la imagen
+                    Información de la imágen
                 </Typography>
                 <Typography style={{ color: 'gray' }}>
                     <span className="font-normal_2">{image.nombreVendedor}</span>
@@ -50,8 +50,8 @@ const ImageInfo = ({image}) => {
                         </span>
                     </p>
                     <p className="font-negrilla">
-                        Regional:
-                        <span className="font-normal_2">{image.nombreBodega}</span>
+                        Regional:{" "}
+                         <span className="font-normal_2">{image.users.regional}</span> 
                     </p>
                     <p className="font-negrilla">
                         Codigo de bodega:{" "}
