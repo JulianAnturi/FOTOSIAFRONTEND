@@ -17,7 +17,7 @@ const VeredictModal = ({ image,refresh, setRefresh }) => {
     const updateVerdict = async () => {
 
         if (explicacion.length == 0) {
-            return setError('por favor ingresa una explicación');
+            return setError('Por favor ingresa una explicación');
         }
         const data = {
             id: image.id,
@@ -33,7 +33,7 @@ const VeredictModal = ({ image,refresh, setRefresh }) => {
                 setError('algo salió mal');
             }
         } else {
-            setError('No se puede cambiar el veredicto por que esta imágen no esta procesada');
+            setError('No se puede cambiar el veredicto por que esta imagen no esta procesada');
         }
 
     };
@@ -47,7 +47,7 @@ const VeredictModal = ({ image,refresh, setRefresh }) => {
 
                     <Box sx={{ marginTop: 2, display: 'flex', alignItems: 'center', justifyContent: 'space-around' }}>
                         <button onClick={handleOpen} className="btn btn-primary">
-                            Cambiar Veredicto
+                            Cambiar veredicto
                         </button>
 
                         <span className='font-normal_2'>{image.explicacion === null ||
@@ -66,10 +66,10 @@ const VeredictModal = ({ image,refresh, setRefresh }) => {
                 <div className="estructura">
                     <div className="estructura-content">
                         <h4>¿Cambiar veredicto?</h4>
-                        <p>¿Estás seguro de que quieres cambiar el veredicto de la imágen?</p>
+                        <p>¿Estás seguro de que quieres cambiar el veredicto de la imagen?</p>
                         <TextField
                             fullWidth
-                            label="ingresa una explicación"
+                            label="Ingresa una explicación"
                             margin="normal"
                             name="password"
                             onChange={handleChange}

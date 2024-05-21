@@ -145,7 +145,7 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
                 <AlertDialog
                   color="error"
                   actionButton="Eliminar"
-                  title={'Estas seguro que deseas eliminar  registro de ' + subtitle + '?'}
+                  title={'Estás seguro que deseas eliminar el registro de ' + subtitle + '?'}
                   handleAction={() => deleteItem(item.id, 4)}
                   icon={<DeleteIcon />}
                 />
@@ -246,7 +246,7 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
               <AlertDialog
               color="error"
               actionButton="Desactivar"
-              title={'Estas seguro que deseas desactivar registro de ' + subtitle+'?'}
+              title={'Estás seguro que deseas desactivar el registro de ' + subtitle+'?'}
               handleAction={() => deleteItem(item.id, 2)}
               icon={<DoDisturbOnIcon />}
               />

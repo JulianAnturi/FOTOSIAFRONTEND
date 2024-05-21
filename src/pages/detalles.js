@@ -177,30 +177,6 @@ const detalles = (props) => {
     setCs([...newCs]);
   };
 
-  const updateVerdict = async () => {
-    if (explicacion.length == 0) {
-      return setError('por favor ingresa una explicación');
-    }
-    const data = {
-      id: image.id,
-      explicacion: explicacion
-    };
-    if (image.procesado > 0) {
-
-      const response = await Axios.patch('change-veredict', data)
-      if (response.status == 200) {
-        setMessage(response.data);
-        setRefresh(refresh + 1);
-      } else {
-        setError('algo salió mal');
-      }
-    } else {
-      setError('No se puede cambiar el veredicto por que esta imágen no esta procesada');
-    }
-
-  };
-
-
   useEffect(() => {
     getCoordinates();
     getImage();

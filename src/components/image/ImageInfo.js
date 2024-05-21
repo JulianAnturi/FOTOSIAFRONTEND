@@ -16,17 +16,17 @@ const ImageInfo = ({image}) => {
 
                 <Box >
                     <p className="font-negrilla">
-                        Mision:{" "}
+                        Misión:{" "}
                         <span className="font-normal_2">{image && image.mision.nombre && image.mision.nombre}</  span>
                     </p>
                     <p className="font-negrilla">
-                        Hora Captura:{" "}
+                        Hora captura:{" "}
                         <span className="font-normal_2">
                             {moment(image.fechaCaptura).format("h:mm a")}
                         </span>
                     </p>
                     <p className="font-negrilla">
-                        Fecha Captura:{" "}
+                        Fecha captura:{" "}
                         <span className="font-normal">
                             <span className="font-normal_2">{moment(image.fechaCaptura).format("D/MM/YYYY")}</span>
                         </span>
@@ -38,31 +38,31 @@ const ImageInfo = ({image}) => {
                         </span>
                     </p>
                     <p className="font-negrilla">
-                        Hora Procesada IA:{" "}
+                        Hora procesada IA:{" "}
                         <span className="font-normal_2">
                             {moment(image.fechaProcesado).format("h:mm a")}
                         </span>
                     </p>
                     <p className="font-negrilla">
-                        Fecha Procesada IA:{" "}
+                        Fecha procesada IA:{" "}
                         <span className="font-normal_2">
                             {moment(image.fechaProcesado).format("D/MM/YYYY")}
                         </span>
                     </p>
                     <p className="font-negrilla">
-                        Regional:
-                        <span className="font-normal_2">{image.nombreBodega}</span>
+                        Regional:{" "}
+                         <span className="font-normal_2">{image && image.users && image.users.regional && image.users.regional}</span> 
                     </p>
                     <p className="font-negrilla">
-                        Codigo de bodega:{" "}
+                        Código de bodega:{" "}
                         <span className="font-normal_2">{image.codBodega}</span>
                     </p>
                     <p className="font-negrilla">
-                        Codigo Cliente:{" "}
+                        Código cliente:{" "}
                         <span className="font-normal_2">{image.clienteId}</span>
                     </p>
                     <p className="font-negrilla">
-                        Nombre Cliente:{" "}
+                        Nombre cliente:{" "}
                         <span className="font-normal_2">{image.nombreCliente}</span>
                     </p>
                 </Box>

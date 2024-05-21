@@ -31,7 +31,7 @@ export const Sales = ({ props, semanasFotosProcesadas }) => {
     <Card sx={{ height: '100%' }} {...props}>
       <CardContent>
         <Typography variant="h6" component="div" sx={{mb: 6}}>
-          Imagenes procesadas día a día | Total = {totalCantidad}
+          Imágenes procesadas día a día | Total = {totalCantidad}
         </Typography>
         <div style={{ width: '100%', height: 300 }}>
           <ResponsiveContainer>

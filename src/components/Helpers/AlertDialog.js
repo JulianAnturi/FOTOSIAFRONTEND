@@ -3,6 +3,8 @@ import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogTitle from '@mui/material/DialogTitle';
+import DoDisturbOnIcon from '@mui/icons-material/DoDisturbOn';
+
 /**
  *este componente sirve para agregar dialogos a las vistas de cancelar/aceptar, si desea agregar un children que sea un texto puede copiar y pegar las siguientes 5 lineas.
 *           <DialogContent>
@@ -53,7 +55,7 @@ export default function AlertDialog({ title, handleAction, children = null, acti
                     <Button size='small' variant='contained' color='primary' onClick={() => handleClose(1)} autoFocus>
                         {icon} {actionButton}
                     </Button>
-                    <Button size='small' variant='contained' color='error' onClick={handleClose}>cancelar</Button>
+                    <Button size='small' variant='contained' color='error' onClick={handleClose}> <DoDisturbOnIcon/> Cancelar</Button>
                 </DialogActions>
             </Dialog>
         </React.Fragment>

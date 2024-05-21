@@ -7,9 +7,9 @@ import { useState, useEffect } from 'react';
 
 const titulo = 'Productos';
 const tituloSingular = 'producto';
-const tableHead = ['nombre', 'cod_producto'];
+const tableHead = ['nombre', 'código', 'Acciones'];
 const tableBody = ['nombre', 'cod_producto'];
-const modalKeys = ['nombre', 'cod_producto'];
+const modalKeys = ['nombre', 'código'];
 const modalValues = ['nombre', 'cod_producto'];
 
 const Page = () => {
@@ -63,6 +63,7 @@ const Page = () => {
           />
           <Box sx={{ mt: 3 }}>
             <Results2
+              subtitle={tituloSingular}
               endpoint={titulo.toLocaleLowerCase()}
               tableHead={tableHead}
               tableBody={tableBody}
