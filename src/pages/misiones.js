@@ -9,7 +9,7 @@ const titulo = 'Misiones';
 const tituloSingular = 'misión';
 const tableHead = ["Nombre", "estado", "Acciones"]
 const tableBody = ["nombre", "estado"]
-const modalKeys = ["Nombre", "Descripcion", "fecha inicial", "fecha final", "Semanas", "Estado"]
+const modalKeys = ["Nombre", "Descripción", "Fecha inicial", "Fecha final", "Semanas", "Estado"]
 const modalValues = ["nombre", "descripcion", "fechaInicial", "fechaFinal", "semanas", "estado"]
 
 const Page = () => {
@@ -63,6 +63,7 @@ const Page = () => {
           />
           <Box sx={{ mt: 3 }}>
             <Results2
+              subtitle={tituloSingular}
               endpoint={titulo.toLocaleLowerCase()}
               tableHead={tableHead}
               tableBody={tableBody}

@@ -5,6 +5,8 @@ import { useEffect, useState } from 'react';
 import { API } from '../../config/links';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Checkbox from '@mui/material/Checkbox';
+import SaveIcon from '@mui/icons-material/Save';
+
 // import { Filtro } from '../Filtro';
 import Axios from '../../config/axios';
 
@@ -175,7 +177,6 @@ export function Page3Content({ setEtiquetas, showMessage, setEtiquetasLogica, se
                                 });
                                 // setDetallesMisiones(detalleMisionesDatos)
                                 const res = await axios.get(`${API}mision-created/${misionCreated.misionId}`);
-                                console.log(res);
                                 setEtiquetasLogica(res.data[2]);
                                 setShowNextButton(true);
                                 setDetallesMisiones(res.data[1]);
@@ -191,7 +192,7 @@ export function Page3Content({ setEtiquetas, showMessage, setEtiquetasLogica, se
                     }}
                         variant='contained'
                         color='success'>
-                        Guardar Etiquetas
+                       <SaveIcon/> Guardar Etiquetas
                     </Button>
                 )}
 

@@ -62,11 +62,12 @@ function Page2Content({ selectedProductId, setSelectedProductId, formMision, set
               <Grid
                 item
                 key={product.id}
-                xl={3}
-                lg={4}
-                md={6}
-                sm={12}
-                xs={12}
+                xs={12} //0
+                sm={12} //600
+                md={6} //900
+                lg={6} //1200
+                xl={4} //1500
+                xxl={3} //1800
                 style={
                   {
                     display: 'flex',

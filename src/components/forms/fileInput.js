@@ -34,7 +34,7 @@ function FileInput( {setImage} ) {
       />
       <label htmlFor="contained-button-file">
         <Button variant="contained" component="span" color='secondary'>
-          Subir Imagen 
+          Subir imagen 
         </Button>
       </label>
     </div>

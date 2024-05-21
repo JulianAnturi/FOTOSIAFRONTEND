@@ -2,19 +2,20 @@ import { createTheme } from '@mui/material';
 
 export const theme = createTheme({
   breakpoints: {
-/*     values: {
-      xs: 0,
-      sm: 600,
-      md: 1000,
-      lg: 1200,
-      xl: 1920
-    } */
+    /*     values: {
+          xs: 0,
+          sm: 600,
+          md: 1000,
+          lg: 1200,
+          xl: 1920
+        } */
     values: {
       xs: 0,
       sm: 600,
-      md: 1000,
-      lg: 1450,
-      xl: 1800
+      md: 900,
+      lg: 1279,
+      xl: 1440,
+      xxl: 1800
     }
   },
   components: {
@@ -161,7 +162,7 @@ export const theme = createTheme({
     background: {
       default: '#f2f2f2',
       paper: '#fff',
-            // paper: '#F0EBF9'
+      // paper: '#F0EBF9'
     },
     divider: '#E6E8F0',
     primary: {
@@ -169,49 +170,49 @@ export const theme = createTheme({
       light: 'rgba(255,255,255, 0.08)',
       dark: '#3832A0',
       contrastText: '#fff',
-            // contrastText: '#F0EBF9'
+      // contrastText: '#F0EBF9'
     },
     secondary: {
       main: '#9E9E9E',
       light: '#3FC79A',
       dark: '#0B815A',
       contrastText: '#fff',
-            // contrastText: '#F0EBF9'
+      // contrastText: '#F0EBF9'
     },
     success: {
       main: '#14B8A6',
       light: '#43C6B7',
       dark: '#0E8074',
       contrastText: '#fff',
-            // contrastText: '#F0EBF9'
+      // contrastText: '#F0EBF9'
     },
     info: {
       main: '#2196F3',
       light: '#64B6F7',
       dark: '#0B79D0',
       contrastText: '#fff',
-            // contrastText: '#F0EBF9'
+      // contrastText: '#F0EBF9'
     },
     warning: {
       main: '#FFB020',
       light: '#FFBF4C',
       dark: '#B27B16',
       contrastText: '#fff',
-            // contrastText: '#F0EBF9'
+      // contrastText: '#F0EBF9'
     },
     error: {
       main: '#D14343',
       light: '#DA6868',
       dark: '#922E2E',
       contrastText: '#fff',
-            // contrastText: '#F0EBF9'
+      // contrastText: '#F0EBF9'
     },
     text: {
       primary: '#4A4A4A',
       secondary: '#65748B',
       disabled: 'rgba(55, 65, 81, 0.48)'
     },
-    white:{
+    white: {
       primary: '#fff',
       secondary: '#fff',
       disabled: '#fff'

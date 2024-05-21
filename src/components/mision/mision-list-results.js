@@ -31,8 +31,6 @@ export const MisionesListResults = ({ ...rest }) => {
       const data = await response.json();
 
       setMision(data);
-      console.log(mision);
-      console.log(data);
 
     }
     fetchData();

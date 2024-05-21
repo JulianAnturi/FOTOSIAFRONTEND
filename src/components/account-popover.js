@@ -18,7 +18,6 @@ export const AccountPopover = (props) => {
 
     try {
       const response = await axios.get(`${API}logout`)
-      console.log(response);
       localStorage.removeItem('user');
       const cookies = new Cookies(); 
 

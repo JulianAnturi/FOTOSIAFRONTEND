@@ -16,7 +16,6 @@ import ModalViideo from '../step-content-pages/ModalViideo';
 
 export const ProductCard = ({ product, onClick, setOpenDialog, openDialog, ...rest }) => {
   const capitalizeText = { textTransform: 'capitalize' }
-  console.log(product);
   const handleCloseDialog = () => {
     setOpenDialog(false);
   };

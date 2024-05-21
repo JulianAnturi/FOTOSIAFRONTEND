@@ -1,11 +1,13 @@
 import * as Yup from 'yup';
 import { useEffect, useState } from 'react';
-import { Button, Typography, TextField, RadioGroup, FormControlLabel, Radio, Checkbox } from '@mui/material';
+import { Button, Typography, TextField, Box, RadioGroup, FormControlLabel, Radio, Checkbox, Grid } from '@mui/material';
 import { Formik, useFormik } from 'formik';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
 import { DatePicker } from '@mui/x-date-pickers';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-import SendIcon from '@mui/icons-material/Send';
+import SaveIcon from '@mui/icons-material/Save';
+import { bgcolor, display, margin, width } from '@mui/system';
+
 
 const radioGroupStyles = {
   display: 'flex',
@@ -14,10 +16,9 @@ const radioGroupStyles = {
 };
 
 
-const radioValues = ['todos', 2, 5, 8, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60];
 const Page1Content = ({ setFormMision, setShowNextButton, message, showNextButton, setMessage, stepBack }) => {
   const [dias, setDias] = useState(0);
-  
+
 
   const formik = useFormik({
     initialValues: {
@@ -44,23 +45,21 @@ const Page1Content = ({ setFormMision, setShowNextButton, message, showNextButto
 
   }
 
-  
+
   const semanaSetter = () => {
-    // console.log(formik.values);
     if (formik.values.fechaInicial && formik.values.fechaFinal) {
       let inicio = new Date(formik.values.fechaInicial)
       let final = new Date(formik.values.fechaFinal)
       const diferencia = final - inicio;
-      setDias(diferencia / (1000*60*60*24)); 
+      setDias(diferencia / (1000 * 60 * 60 * 24));
       formik.values.semanas = Math.ceil(diferencia / (1000 * 60 * 60 * 24 * 7))
 
     }
 
   }
-  useEffect(()=>{
+  useEffect(() => {
     semanaSetter();
-  },[formik.values.fechaFinal, formik.values.fechaInicial])
-  console.log(formik.values);
+  }, [formik.values.fechaFinal, formik.values.fechaInicial])
   useEffect(() => {
     if (stepBack > 0) {
       const mision = JSON.parse(localStorage.getItem('misionItem'));
@@ -123,6 +122,41 @@ const Page1Content = ({ setFormMision, setShowNextButton, message, showNextButto
         value={formik.values.descripcion}
         variant="outlined"
       />
+      <LocalizationProvider dateAdapter={AdapterDayjs} >
+        <Grid container spacing={2} sx={{paddingTop: '10px'}} >
+          <Grid item xs={12} sm={6}> 
+            <DatePicker
+              label="Fecha Inicial"
+              value={formik.values.fechaInicial}
+              onChange={(value) => fechasSetter(value, 'fechaInicial')}
+              renderInput={(params) => (
+                <TextField
+                  sx={{ width: '100%' }}
+                  {...params}
+                  error={Boolean(formik.touched.fechaInicial && formik.errors.fechaInicial)}
+                  helperText={formik.touched.fechaInicial && formik.errors.fechaInicial}
+                />
+              )}
+            />
+          </Grid>
+          <Grid item xs={12} sm={6}> 
+            <DatePicker
+              label="Fecha De fin"
+              value={formik.values.fechaFinal}
+              onChange={(value) => fechasSetter(value, 'fechaFinal')}
+              renderInput={(params) => (
+                <TextField
+                  sx={{ width: '100%' }} 
+                  {...params}
+                  error={Boolean(formik.touched.fechaFinal && formik.errors.fechaFinal)}
+                  helperText={formik.touched.fechaFinal && formik.errors.fechaFinal}
+                />
+              )}
+            />
+          </Grid>
+        </Grid>
+      </LocalizationProvider>
+
       <TextField
         error={Boolean(formik.touched.semanas && formik.errors.semanas)}
         fullWidth
@@ -137,35 +171,8 @@ const Page1Content = ({ setFormMision, setShowNextButton, message, showNextButto
         disabled
       />
 
-      <LocalizationProvider dateAdapter={AdapterDayjs}>
-        <DatePicker
-          label="Fecha Inicial"
-          value={formik.values.fechaInicial}
-          onChange={(value) => fechasSetter(value, 'fechaInicial')}
-          renderInput={(params) => (
-            <TextField
-              {...params}
-              error={Boolean(formik.touched.fechaInicial && formik.errors.fechaInicial)}
-              helperText={formik.touched.fechaInicial && formik.errors.fechaInicial}
-            />
-          )}
-        />
 
-        <DatePicker
-          label="Fecha De fin"
-          value={formik.values.fechaFinal}
-          onChange={(value) => fechasSetter(value, 'fechaFinal')}
-          renderInput={(params) => (
-            <TextField
-              {...params}
-              error={Boolean(formik.touched.fechaFinal && formik.errors.fechaFinal)}
-              helperText={formik.touched.fechaFinal && formik.errors.fechaFinal}
-            />
-          )}
-        />
-      </LocalizationProvider>
-
-      <h2>Dias activos</h2>
+      {/*       <h2>Dias activos</h2>
       <RadioGroup
         name="dias"
         value={formik.values.dias}
@@ -195,7 +202,7 @@ const Page1Content = ({ setFormMision, setShowNextButton, message, showNextButto
           )
         })}
       </RadioGroup>
-
+ */}
       <Checkbox
         {...formik.getFieldProps('image')}
         className='MuiCheckbox-colorPrimary'
@@ -219,7 +226,7 @@ const Page1Content = ({ setFormMision, setShowNextButton, message, showNextButto
           type='submit'
           variant='contained'
           color='success'>
-          <SendIcon /> Guardar
+          <SaveIcon /> Guardar
         </Button>
       )}
     </form>

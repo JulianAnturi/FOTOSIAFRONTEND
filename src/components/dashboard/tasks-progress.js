@@ -1,7 +1,7 @@
 import { Avatar, Box, Card, CardContent, Grid, LinearProgress, Typography } from '@mui/material';
 import InsertChartIcon from '@mui/icons-material/InsertChartOutlined';
 
-export const TasksProgress = ({props, misionesPorcentaje}) => {
+export const TasksProgress = ({props, misionesActivas}) => {
   const capitaltext = {textTransform: 'capitalize'};
   return (
   <Card
@@ -27,7 +27,7 @@ export const TasksProgress = ({props, misionesPorcentaje}) => {
             color="textPrimary"
             variant="h4"
           >
-            {Math.floor(misionesPorcentaje)}%
+            {misionesActivas == null ? 0: misionesActivas}
           </Typography>
         </Grid>
         <Grid item>
@@ -42,12 +42,6 @@ export const TasksProgress = ({props, misionesPorcentaje}) => {
           </Avatar>
         </Grid>
       </Grid>
-      <Box sx={{ pt: 3 }}>
-        <LinearProgress
-          value={misionesPorcentaje}
-          variant="determinate"
-        />
-      </Box>
     </CardContent>
   </Card>
   )};

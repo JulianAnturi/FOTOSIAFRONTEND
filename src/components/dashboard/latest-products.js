@@ -14,10 +14,10 @@ import {
 export const LatestProducts = ({ultimasEtiquetas},props) => {
   const products = ultimasEtiquetas;
   return (
-    <Card {...props}>
+    <Card sx={{height: '100%'}} {...props}>
       <CardHeader
         subtitle={`${products.length} in total`}
-        title="Últimas Etiquetas"
+        title="Últimas etiquetas"
       />
       <Divider />
       <List>

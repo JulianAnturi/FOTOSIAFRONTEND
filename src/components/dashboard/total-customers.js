@@ -1,12 +1,13 @@
 import { Avatar, Box, Card, CardContent, Grid, Typography, capitalize } from '@mui/material';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import PeopleIcon from '@mui/icons-material/PeopleOutlined';
+import { height } from '@mui/system';
 
 export const TotalCustomers = ({props, misionesTotales}) => {
   const capitaltext = { textTransform: 'capitalize' };
   return (
 
-    <Card {...props}>
+    <Card  sx={{height: '100%'}} {...props}>
       <CardContent>
         <Grid
           container

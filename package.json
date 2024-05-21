@@ -23,6 +23,7 @@
     "@zalter/identity-js": "1.2.1",
     "axios": "^1.6.7",
     "chart.js": "3.9.1",
+    "crypto-js": "^4.2.0",
     "date-fns": "2.29.3",
     "dayjs": "^1.11.10",
     "formik": "2.2.9",
@@ -37,8 +38,10 @@
     "react-joyride": "^2.8.0",
     "react-perfect-scrollbar": "1.5.8",
     "react-shepherd": "^4.3.0",
+    "recharts": "^2.12.7",
     "universal-cookie": "^7.1.0",
     "uuid": "9.0.0",
     "yup": "0.32.11"
-  }
+  },
+  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
 }

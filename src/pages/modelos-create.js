@@ -1,5 +1,4 @@
 import Head from 'next/head';
-// import { CustomerListResults } from '../components/customer/customer-list-results';
 import { DashboardLayout } from '../components/dashboard-layout';
 import Alerta from '../components/alert';
 import FileInput from '../components/forms/fileInput';
@@ -17,6 +16,7 @@ import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { useRouter } from 'next/router';
 import Axios from '../config/axios';
+import { DecryptData } from '../config/Crypt';
 
 
 const Page = () => {
@@ -32,9 +32,9 @@ const Page = () => {
   const Router = useRouter();
 
   useEffect(()=>{
-    let userId = JSON.parse(localStorage.getItem('user')).id;
+    let userId = JSON.parse(DecryptData(localStorage.getItem('user'))).id ;
     setUserId(userId);
-  });
+  },[]);
   const cancel = () => {
     Router
       .push('/modelos')
@@ -60,7 +60,7 @@ const Page = () => {
         setError('Parece que algo ha salido mal' )
       }
     } catch (error) {
-      console.log(error)
+      console.error(error)
       throw error
     }
   }
