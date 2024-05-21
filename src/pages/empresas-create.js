@@ -38,7 +38,7 @@ const Page = () => {
       Nit: Yup
         .string()
         .max(255)
-        .required('El campo Nit es requerido'),
+        .required('El campo NIT es requerido'),
 
       web: Yup
         .string()
@@ -70,7 +70,7 @@ const Page = () => {
             sx={{ m: 1 }}
             variant="h4"
           >
-            Crear Empresa
+            Crear empresa
           </Typography>
           <Card>
             <CardContent>
@@ -93,7 +93,7 @@ const Page = () => {
                   error={Boolean(formik.touched.Nit && formik.errors.Nit)}
                   fullWidth
                   helperText={formik.touched.Nit && formik.errors.Nit}
-                  label="Nit"
+                  label="NIT"
                   margin="normal"
                   name="Nit"
                   onBlur={formik.handleBlur}

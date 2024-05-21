@@ -11,9 +11,9 @@ import { Toolbar2 } from '../components/Toolbar2';
 const titulo = 'Modelos';
 const tituloSingular = 'modelo';
 
-const tableHead = ["Nombre", "descripcion", "estado", "Acciones"]
+const tableHead = ["Nombre", "Descripción", "Estado", "Acciones"]
 const tableBody = ["nombre", "descripcion", 'estado']
-const modalKeys = ["Nombre", "descripcion", 'estado']
+const modalKeys = ["Nombre", "Descripción", 'Estado']
 const modalValues = ["nombre", "descripcion", 'estado']
 
 
@@ -81,6 +81,7 @@ const Page = () => {
               state={state}
               startDate={startDate}
               endDate={endDate}
+              subtitle={tituloSingular}
             />
           </Box>
         </Container>

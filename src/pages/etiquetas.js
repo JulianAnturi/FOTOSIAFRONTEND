@@ -18,7 +18,7 @@ const Page = () => {
   const [endDate, setEndDate] = useState('');
   const tableHead = ["Nombre","Estado", "Acciones"] 
   const tableBody = ["nombre", "estado"] 
-  const modalKeys =["Nombre","producto","modelo","Estado"]
+  const modalKeys =["Nombre","Producto","Modelo","Estado"]
   const modalValues =["nombre","productoId","modeloId","estado"]
   const [paginacion, setPaginacion] = useState({
     currentPage: 1,
@@ -74,6 +74,7 @@ const Page = () => {
               state={state}
               startDate={startDate}
               endDate={endDate}
+              subtitle="etiqueta"
             />
           </Box>
         </Container>

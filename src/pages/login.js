@@ -110,7 +110,7 @@ const Login = () => {
                 color="textPrimary"
                 variant="h4"
               >
-                Iniciar sesión
+                Iniciar Sesión
               </Typography>
               <TextField
                 error={Boolean(formik.touched.email && formik.errors.email)}
@@ -149,10 +149,10 @@ const Login = () => {
                   type="submit"
                   variant="contained"
                 >
-                  Iniciar sesión
+                  Iniciar Sesión
                 </Button>
               </Box>
-              <Typography
+            {/*   <Typography
                 color="textSecondary"
                 variant="body2"
               >
@@ -172,7 +172,7 @@ const Login = () => {
                     Registrate aquí
                   </Link>
                 </NextLink>
-              </Typography>
+              </Typography> */}
             </Box>
           </form>
           {error && (

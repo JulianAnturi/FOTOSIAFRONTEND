@@ -27,7 +27,7 @@ export const TasksProgress = ({props, misionesActivas}) => {
             color="textPrimary"
             variant="h4"
           >
-            {misionesActivas}
+            {misionesActivas == null ? 0: misionesActivas}
           </Typography>
         </Grid>
         <Grid item>

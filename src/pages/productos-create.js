@@ -58,7 +58,7 @@ const Page = () => {
             sx={{ m: 1 }}
             variant="h4"
           >
-            Crear Producto
+            Crear producto
           </Typography>
           <Card>
             <CardContent>
@@ -80,7 +80,7 @@ const Page = () => {
                   error={Boolean(formik.touched.cod_producto && formik.errors.cod_producto)}
                   fullWidth
                   helperText={formik.touched.cod_producto && formik.errors.cod_producto}
-                  label="cod_producto"
+                  label="Código de producto"
                   margin="normal"
                   name="cod_producto"
                   onBlur={formik.handleBlur}

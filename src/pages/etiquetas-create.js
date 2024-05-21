@@ -75,7 +75,7 @@ const Page = () => {
     <>
       <Head>
         <title>
-          Crear Etiquetas
+          Crear etiquetas
         </title>
       </Head>
       <Box
@@ -90,7 +90,7 @@ const Page = () => {
             sx={{ m: 1 }}
             variant="h4"
           >
-            Crear Etiqueta
+            Crear etiqueta
           </Typography>
           <Card>
             <CardContent>
