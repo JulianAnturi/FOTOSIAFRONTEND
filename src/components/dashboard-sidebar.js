@@ -13,10 +13,11 @@ import { ChartBar as ChartBarIcon } from '../icons/chart-bar';
 import { NavItem } from './nav-item';
 import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedIn';
 import { theme } from '../theme/index'
-import Axios from '../config/axios';
 import Joyride, { STATUS } from 'react-joyride'
 import { DecryptData } from '../config/Crypt';
 import img from '../../public/static/images/logo/logoBit.png';
+import PeopleAltIcon from '@mui/icons-material/PeopleAlt';
+
 
 const items = [
   {
@@ -66,6 +67,12 @@ const items = [
         icon: (<ShoppingBagIcon fontSize='lage' />),
         id: 'productos',
         title: 'Productos'
+      },
+      {
+        href: '/usuarios',
+        icon: (<PeopleAltIcon fontSize='lage' />),
+        id: 'users',
+        title: 'Usuarios'
       },
     ]
   },
@@ -147,19 +154,19 @@ export const DashboardSidebar = (props) => {
         target: '#configuracion'
       },
       {
-        content: <div><h2>empresas</h2><p>Aquí podrás encontrar todas las empresas</p> </div>,
+        content: <div><h2>Empresas</h2><p>Aquí podrás encontrar todas las empresas</p> </div>,
         locale: { skip: <strong>Saltar</strong> },
         placement: 'right',
         target: '#empresas'
       },
       {
-        content: <div><h2>etiquetas</h2><p>Aquí podrás encontrar todas las etiquetas </p> </div>,
+        content: <div><h2>Etiquetas</h2><p>Aquí podrás encontrar todas las etiquetas </p> </div>,
         locale: { skip: <strong>Saltar</strong> },
         placement: 'right',
         target: '#etiquetas'
       },
       {
-        content: <div><h2>modelos</h2><p>Aquí podrás encontrar todas los modelos </p> </div>,
+        content: <div><h2>Modelos</h2><p>Aquí podrás encontrar todas los modelos </p> </div>,
         locale: { skip: <strong>Saltar</strong> },
         placement: 'right',
         target: '#modelos'

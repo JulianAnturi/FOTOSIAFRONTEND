@@ -1,5 +1,5 @@
 import Head from 'next/head';
-import { Box, Container, Grid, TextField } from '@mui/material';
+import { Box, Card, Container, Grid, TextField } from '@mui/material';
 import { Budget } from '../components/dashboard/budget';
 import { LatestOrders } from '../components/dashboard/latest-orders';
 import { LatestProducts } from '../components/dashboard/latest-products';
@@ -82,7 +82,10 @@ const Page = () => {
             item
             mb={3}
           >
+            <Card sx={{py: '20px'}} >
+              
             <FiltersDate startDate={startDate} setStartDate={setStartDate} endDate={endDate} setEndDate={setEndDate} />
+            </Card>
           </Grid>
           <Grid
             container

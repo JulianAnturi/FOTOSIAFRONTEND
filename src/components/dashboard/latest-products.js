@@ -16,12 +16,11 @@ export const LatestProducts = ({ultimasEtiquetas},props) => {
   return (
     <Card sx={{height: '100%'}} {...props}>
       <CardHeader
-        subtitle={`${products.length} in total`}
         title="Últimas etiquetas"
       />
       <Divider />
       <List>
-        {products.map((product, i) => (
+        {products && products.length > 0 && products.map((product, i) => (
           <ListItem
             divider={i < products.length - 1}
             key={product.id}
