@@ -2,7 +2,7 @@ import * as React from 'react';
 import TextField from '@mui/material/TextField';
 import Autocomplete from '@mui/material/Autocomplete';
 import { useEffect, useState } from 'react';
-import axios from 'axios';
+import Axios from '../config/axios';
 
 
 export function SearchBar({ url, data, id, SetFetche,label}) {
@@ -25,7 +25,7 @@ export function SearchBar({ url, data, id, SetFetche,label}) {
 
   useEffect(() => {
     const fetchData = async (url) => {
-      const response = await axios.get(url)
+      const response = await Axios.get(url)
       const array = response.data;
 
       const transformedData = array.map(obj => {
@@ -47,7 +47,7 @@ export function SearchBar({ url, data, id, SetFetche,label}) {
       value={value}
       onChange={handleValues}
       getOptionLabel={(option) => option.name} // Usamos el nombre como la etiqueta a mostrar
-      sx={{ width: 300 }}
+      sx={{ width: '100%' }}
       renderInput={(params) => <TextField {...params} label={label} />}
     />
 
