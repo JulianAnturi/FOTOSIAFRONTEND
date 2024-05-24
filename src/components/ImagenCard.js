@@ -37,7 +37,7 @@ export function ImagenCard({ fetche, activate, startDate, endDate }) {
     const [image, setImage] = useState({})
     const [currentPage, setCurrentPage] = useState(1);
     const [totalPages, setTotalPages] = useState(0);
-    const [limit, setLimit] = useState(3);
+    const [limit, setLimit] = useState(9);
 
 
     const handlePageChange = (page) => {
