@@ -12,3 +12,8 @@ export  const EncryptData = (message) =>{
     return AES.encrypt(message, SECRET ).toString()}
 
 export const DecryptData= (data) =>{let info = AES.decrypt(data, SECRET); return info.toString(Utf8)}
+
+export const DecryptUser =() =>{
+    let item = localStorage.getItem('user');
+    return  JSON.parse(DecryptData(item));
+}

@@ -8,6 +8,9 @@ import axios from 'axios';
 import Alert from '@mui/material/Alert';
 import SendIcon from '@mui/icons-material/Send';
 import ModalViideo from './ModalViideo';
+import { DecryptUser } from '../../config/Crypt';
+import Axios from '../../config/axios';
+
 
 function Page2Content({ selectedProductId, setSelectedProductId, formMision, setFormMision, setShowNextButton, setMisionCreated, misionCreated, showNextButton, setStepBack, stepBack }) {
   const [message, setMessage] = useState('')
@@ -18,13 +21,13 @@ function Page2Content({ selectedProductId, setSelectedProductId, formMision, set
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
-    const user = JSON.parse(localStorage.getItem('user'));
+    const user = DecryptUser();
     const getModelos = async (user) => {
-      let response = await axios.get(`${API}modelos-por-usuario/${user}`);
+      let response = await Axios.get(`modelos-por-usuario/${user.id}`);
       setProducts(response.data);
     }
-    getModelos(user.id);
-
+    getModelos(user);
+console.log(user);
   }, []);
 
 
@@ -113,7 +116,7 @@ function Page2Content({ selectedProductId, setSelectedProductId, formMision, set
                 const res = await axios.post(`${url}/${stepBack}/${misionCreated.misionId}`, form);
 
                 ok('actualizada');
-                // setStepBack(0); 
+                // setStepBack(0);
               } else {
                 try {
                   const response = await axios.post(url, form);
