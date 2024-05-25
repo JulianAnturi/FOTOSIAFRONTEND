@@ -60,15 +60,6 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
     async function fetchData() {
 
       const response = await Axios.get(`${endpoint}?page=${page}&limit=${limit}&value=${searchItem}&state=${state}&startDate=${startDate}&endDate=${endDate}`);
-      const data = response.data
-
-      /*       if (state === undefined || state === null || state === '' || state === ' ' ||
-              startDate === undefined || startDate === null || startDate === '' || startDate === ' ' ||
-              endDate === undefined || endDate === null || endDate === '' || endDate === ' ') {
-              setData(data.data);
-            } else {
-              setData(data.data);
-            } */
       setData(data.data);
       setTotalPages(data.last_page);
       setPaginacion({
@@ -109,10 +100,6 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
       setError('ups! parece que algo ha salido mal');
     }
   }
-
-  const handleLimitChange = async (event) => {
-    setLimit(event.target.value);
-  };
 
   const handlePageChange = (e) => {
     setPage(e);

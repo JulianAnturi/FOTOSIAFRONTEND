@@ -1,13 +1,10 @@
 import { Button, Typography, Container, Box, Grid } from '@mui/material';
-let cookieMisionCreated = {}
 import { API } from '../../config/links';
-// import { products } from '../../__mocks__/products';
 import { ProductCard } from '../product/product-card';
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import Alert from '@mui/material/Alert';
 import SendIcon from '@mui/icons-material/Send';
-import ModalViideo from './ModalViideo';
 import { DecryptUser } from '../../config/Crypt';
 import Axios from '../../config/axios';
 

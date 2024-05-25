@@ -26,9 +26,6 @@ export const ProductCard = ({ product, onClick, setOpenDialog, openDialog, ...re
         openDialog={openDialog}
         handleCloseDialog={handleCloseDialog}
         dialogContent={product.urlVideo}
-
-        // se requiere un link para el video
-        // dialogContent={product.linkVideo}
       />
       <Card sx={{
         maxWidth: 345,
