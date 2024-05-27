@@ -58,8 +58,8 @@ export const Toolbar2 = ({  title, subtitle, urlButton, setSearchItem, state, se
                             <Grid container spacing={2}>
                                 <Grid container spacing={1} item xs={12} md={12}>
                                     <Grid item xs={12} sm={6} md={3} >
-                                        {/* buscar misión */}
-                                        <FiltroListas setSearchItem={setSearchItem} />
+                                        {/* buscar elemento */}
+                                        <FiltroListas setSearchItem={setSearchItem} subtitle={subtitle} />
                                     </Grid>
                                     <Grid bgcolor item xs={12} sm={6} md={3} sx={{marginBottom: '10px'}} >
                                         {/* Buscar estado  */}

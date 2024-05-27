@@ -1,6 +1,6 @@
 // import { Button, Input, makeStyles } from '@material-ui/core';
 import { Button, Input } from '@mui/material';
-
+import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 /**
  * 
  * @param {*} setImage aqui debes unar un useState asi, const [image, setImage] = useState(''); 
@@ -33,7 +33,8 @@ function FileInput( {setImage} ) {
         onChange={handleFileChange}
       />
       <label htmlFor="contained-button-file">
-        <Button variant="contained" component="span" color='secondary'>
+        <Button variant="contained" component="span"  color='secondary'>
+        <CloudUploadIcon sx={{mr: '5px'}}/> 
           Subir imagen 
         </Button>
       </label>
