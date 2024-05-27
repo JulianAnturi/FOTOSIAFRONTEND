@@ -7,6 +7,7 @@ import { DatePicker } from '@mui/x-date-pickers';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import SaveIcon from '@mui/icons-material/Save';
 import { bgcolor, display, margin, width } from '@mui/system';
+import { DecryptUser } from '../../config/Crypt';
 
 
 const radioGroupStyles = {
@@ -16,7 +17,7 @@ const radioGroupStyles = {
 };
 
 
-const Page1Content = ({ setFormMision, setShowNextButton, message, showNextButton, setMessage, stepBack }) => {
+const Page1Content = ({ setFormMision, setShowNextButton, showNextButton, stepBack }) => {
   const [dias, setDias] = useState(0);
 
 
@@ -69,7 +70,9 @@ const Page1Content = ({ setFormMision, setShowNextButton, message, showNextButto
     }
   }, []);
   const handleShowNextButton = async (e) => {
-    const user = JSON.parse(localStorage.getItem('user'));
+
+    const user = DecryptUser();
+    
     let response = await formik.validateForm();
 
     if (Object.keys(response).length === 0) {
@@ -123,8 +126,8 @@ const Page1Content = ({ setFormMision, setShowNextButton, message, showNextButto
         variant="outlined"
       />
       <LocalizationProvider dateAdapter={AdapterDayjs} >
-        <Grid container spacing={2} sx={{paddingTop: '10px'}} >
-          <Grid item xs={12} sm={6}> 
+        <Grid container spacing={2} sx={{ paddingTop: '10px' }} >
+          <Grid item xs={12} sm={6}>
             <DatePicker
               label="Fecha Inicial"
               value={formik.values.fechaInicial}
@@ -139,14 +142,14 @@ const Page1Content = ({ setFormMision, setShowNextButton, message, showNextButto
               )}
             />
           </Grid>
-          <Grid item xs={12} sm={6}> 
+          <Grid item xs={12} sm={6}>
             <DatePicker
               label="Fecha De fin"
               value={formik.values.fechaFinal}
               onChange={(value) => fechasSetter(value, 'fechaFinal')}
               renderInput={(params) => (
                 <TextField
-                  sx={{ width: '100%' }} 
+                  sx={{ width: '100%' }}
                   {...params}
                   error={Boolean(formik.touched.fechaFinal && formik.errors.fechaFinal)}
                   helperText={formik.touched.fechaFinal && formik.errors.fechaFinal}

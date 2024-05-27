@@ -26,7 +26,8 @@ import FeedIcon from '@mui/icons-material/Feed';
 import { LightTooltip } from './Helpers/Tooltip';
 import { DecryptData } from '../config/Crypt'
 import Axios from '../config/axios'
-export function ImagenCard({ fetche }) {
+
+export function ImagenCard({ fetche, activate, startDate, endDate }) {
 
     const [open, setOpen] = useState(false);
     const [expanded, setExpanded] = useState(false);
@@ -37,6 +38,7 @@ export function ImagenCard({ fetche }) {
     const [currentPage, setCurrentPage] = useState(1);
     const [totalPages, setTotalPages] = useState(0);
     const [limit, setLimit] = useState(9);
+
 
     const handlePageChange = (page) => {
         setCurrentPage(page);
@@ -61,63 +63,55 @@ export function ImagenCard({ fetche }) {
         borderStyle: 0,
         minWidth: 420,
     };
-
-
-    useEffect(() => {
+    const getUserNFaved = () => {
         let userFromStorage = DecryptData(localStorage.getItem('user'));
         userFromStorage = JSON.parse(userFromStorage)
-        setUser(userFromStorage);
-        const fetchData = async () => {
-            const response = await Axios.get(`image-cards?limit=${limit}&page=${currentPage}`);
+        let filterFaved = '';
+        activate == 1 ? filterFaved = '&filterFaved=1' : filterFaved = '';
+        return [userFromStorage.id, filterFaved];
 
-            // const response = await axios.get(`${API}image-cards?limit=${limit}&page=${currentPage}`);
+        setUser(userFromStorage);
+    };
+
+    useEffect(() => {
+        const fetchData = async () => {
+            let userNFaved = getUserNFaved();
+            console.log(userNFaved[1]);
+            let usuario = userNFaved[0];
+            let filterFaved = userNFaved[1];
+            let feche =''
+            fetche == 0 ? feche = feche: feche = `mision=${fetche}` 
+            const response = await Axios.get(`image-cards?${feche}&limit=${limit}&page=${currentPage}&user=${usuario}${filterFaved}&start=${startDate}&end=${endDate}`);
+            console.log(`image-cards?limit=${limit}&page=${currentPage}&user=${usuario}${filterFaved}&start=${startDate}&end=${endDate}`);
             setData(response.data.data);
             setCurrentPage(response.data.current_page);
             setTotalPages(response.data.last_page);
         }
-        if (fetche == 0) {
             fetchData();
-        }
 
-    }, [fetche, currentPage, faved])
+    }, [fetche, currentPage, faved, activate, startDate, endDate])
 
-    useEffect(() => {
-        const fetchData = async () => {
-            const res = await Axios.get(`image-by-mision/${fetche}?page=${currentPage}`)
-            setData(res.data.data);
-            setCurrentPage(res.data.current_page)
-            setTotalPages(res.data.last_page)
-        }
-        if (fetche > 0) {
-            fetchData();
-        }
-    }, [fetche, currentPage, faved])
-
-    const handleExpandClick = () => {
-        setExpanded(!expanded);
-    };
+   
     const favorite = async (imageId) => {
-        let response = await Axios.post(`favorites`, { 'userId': user.id, 'imageId': imageId });
-        setFaved((count) => count + 1);
+        let response = await Axios.post('favorites', { 'userId': user.id, 'imageId': imageId });
+        setFaved(faved + 1);
     }
 
     const handleVerMasClick = (id) => {
         localStorage.setItem("id-Im", id)
         window.open(`/detalles`, '_blank');
     };
-    // Calculamos la altura del body usando la proporción áurea
-    // const bodyHeight = Math.round(headerHeight * 1.618);
+
     const header = 110;
     const bodyHeight = Math.round(header * 1.618);
 
-    // Definimos las alturas del header y el footer como fracciones de la altura del body
     const headerHeight = Math.round(bodyHeight * 0.4); // El header será el 30% de la altura del body
     const footerHeight = Math.round(bodyHeight * 0.1); // El footer será el 20% de la altura del body
 
     return (
         <Grid container sx={{ textAlign: 'center' }}>
             <Grid container spacing={2} key='gridContainer' >
-                {data && data.length > 0 &&  data.map((item) => {
+                {data && data.length > 0 && data.map((item) => {
                     let color, icon;
                     if (item.procesado === 1) {
                         color = { bgcolor: green[500] };
@@ -134,8 +128,7 @@ export function ImagenCard({ fetche }) {
                                     sx={{
                                         display: 'grid',
                                         gridTemplateColumns: 'repeat(3,1fr)',
-
-                                        padding: '16px 16px', // ajusta el padding según sea necesario
+                                        padding: '16px 16px',
                                     }}
 
                                     height={headerHeight}
@@ -147,16 +140,16 @@ export function ImagenCard({ fetche }) {
                                         </Box>
                                     }
 
-
                                     action={
-                                        <Box sx={{ textAlign: 'right', maxWidth:'69' }}>
+                                        <Box sx={{ textAlign: 'right', maxWidth: '69' }}>
                                             <IconButton aria-label="settings" onClick={() => handleOpen(true, item)}>
                                                 <InfoIcon />
                                             </IconButton>
                                         </Box>
                                     }
+
                                     title={
-                                        <Box sx={{ maxWidth:'207', overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>
+                                        <Box sx={{ maxWidth: '207', overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>
                                             <LightTooltip title={item.nombre} placement="top">
                                                 <span style={{ fontSize: '16px' }}>  {item.nombre.substring(0, 13)}</span>
                                             </LightTooltip>
@@ -165,19 +158,17 @@ export function ImagenCard({ fetche }) {
                                 />
                                 <CardMedia
                                     component="img"
-                                    height={bodyHeight} // Usamos la altura calculada para el header
+                                    height={bodyHeight}
                                     image={item.url}
                                     alt={item.nombre}
                                 />
                                 <CardContent sx={{ padding: '5px 0 0 0' }} height={footerHeight} >
-                                    {/* <Typography variant="body2" color="text.secondary"> */}
                                     {item.descripcion}
-                                    {/* </Typography> */}
                                 </CardContent>
                                 <CardActions height={footerHeight} disableSpacing>
                                     <IconButton aria-label="add to favorites"
                                         onClick={() => favorite(item.id)}>
-                                        {item.userId === user.id ? (
+                                        {item.favorite == 1 ? (
                                             <FavoriteIcon
                                                 sx={{
                                                     color: '#fff',
@@ -206,7 +197,7 @@ export function ImagenCard({ fetche }) {
                 <MyPagination currentPage={currentPage} totalPages={totalPages} onPageChange={handlePageChange} />
             )}
             {data && data.length === 0 && (
-                <div>No hay datos...</div>
+                <Card sx={{ padding: '10px' }}>No hay datos, Ingresa un rango de fechas diferente. </Card>
             )}
             <Modal
                 open={open}

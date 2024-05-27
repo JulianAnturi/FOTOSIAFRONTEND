@@ -11,7 +11,10 @@ import {
   TextField,
   Typography
 } from '@mui/material';
-import React, { useEffect,useState } from 'react';
+import DoDisturbOnIcon from '@mui/icons-material/DoDisturbOn';
+import SaveIcon from '@mui/icons-material/Save';
+import AlertDialog from '../components/Helpers/AlertDialog';
+import React, { useEffect, useState } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { useRouter } from 'next/router';
@@ -31,17 +34,17 @@ const Page = () => {
 
   const Router = useRouter();
 
-  useEffect(()=>{
-    let userId = JSON.parse(DecryptData(localStorage.getItem('user'))).id ;
+  useEffect(() => {
+    let userId = JSON.parse(DecryptData(localStorage.getItem('user'))).id;
     setUserId(userId);
-  },[]);
+  }, []);
   const cancel = () => {
     Router
       .push('/modelos')
       .catch(console.error);
   };
 
-  const submit = async (e) => {
+  const submit = async () => {
     const formData = {
       'nombre': nombre,
       'descripcion': descripcion,
@@ -50,14 +53,13 @@ const Page = () => {
     }
     try {
 
-      e.preventDefault();
-      const response = await Axios.post(`modelos`, { nombre, descripcion,userId, image });
+      const response = await Axios.post(`modelos`, { nombre, descripcion, userId, image });
 
       if (response.status == 201) {
         setMessage(response.data.mensaje)
         cancel();
       } else {
-        setError('Parece que algo ha salido mal' )
+        setError('Parece que algo ha salido mal')
       }
     } catch (error) {
       console.error(error)
@@ -88,7 +90,7 @@ const Page = () => {
     <>
       <Head>
         <title>
-          Crear modelos 
+          Crear modelos
         </title>
       </Head>
       <Box
@@ -139,26 +141,22 @@ const Page = () => {
                   required
                 />
                 <FileInput setImage={setImage} />
-                <Box sx={{ display: 'flex', flexDirection: 'row', paddingTop: 2 }}>
-                  <Button sx={{ marginRight: 1 }}
-                    color="primary"
-                    variant="contained"
-                    onClick={submit}
-                  >
-                    Crear Modelo
-                  </Button>
-                  <Button
-                    color="error"
-                    variant="contained"
-                    onClick={cancel}
-                  >
-                    Cancelar
-                  </Button>
-                </Box>
+                <AlertDialog title="Estás seguro que deseas crear modelo" handleAction={submit} actionButton="Crear modelo" color="primary" icon={<SaveIcon />} >
+                  <Typography variant='text' padding={3} >Al crear el modelo serás redirigido a la tabla y podrás ver el modelo creado en el primer registro.</Typography>
+                </AlertDialog>
+                <Button
+                  sx={{ marginLeft: '10px' }}
+                  color="error"
+                  variant="contained"
+                  onClick={cancel}
+                >
+                  <DoDisturbOnIcon />
+                  Cancelar
+                </Button>
               </form>
               <br />
               <br />
-              <Alerta message={message} setMessage={setMessage} error={error} setError={setError}  />
+              <Alerta message={message} setMessage={setMessage} error={error} setError={setError} />
             </CardContent>
           </Card>
         </Container>

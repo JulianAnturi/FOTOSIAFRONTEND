@@ -226,13 +226,7 @@ export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage, m
                         <AlertDialog handleAction={handleAction} title="Finalizar misión" color="success" actionButton="Terminar" icon={<SendIcon/>} >
                                 <Typography variant='subtitle2' sx={{margin: '0 30px 20px 30px'}}>Nota: Al dar clic en el botón "Terminar", se activará tu misión y serás redireccionado a la tabla de misiones</Typography>
                         </AlertDialog>  
-{/*                         <Button
-                            onClick={submit}
-                            variant='contained'
-                            color='success'>
-                            <SendIcon />
-                            Terminar
-                        </Button> */}
+
                     </form >
                 </Container >
             </>

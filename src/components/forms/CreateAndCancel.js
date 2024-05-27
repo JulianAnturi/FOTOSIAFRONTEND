@@ -45,14 +45,15 @@ import {useRouter} from "next/router";
  * 
  * No olvide importar formik, useEffect y useState
  **/
-const CreateAndCancel = ({ model, data }) => {
+const CreateAndCancel = ({ model, data, endpoint = null }) => {
+    endpoint == null ? endpoint = model : endpoint = endpoint;
     const Router = useRouter();
     const [message, setMessage] = useState('');
     const [error, setError] = useState('');
     const submit = async (e) => {
         try {
             e.preventDefault();
-            const response = await Axios.post(`${model}s`, data);
+            const response = await Axios.post(`${endpoint}s`, data);
 
             if (response.status == 201 || response.status == 200) {
                 setMessage(response.data.mensaje)
