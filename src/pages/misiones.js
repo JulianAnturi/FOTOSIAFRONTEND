@@ -20,6 +20,9 @@ const Page = () => {
   const [state, setState] = useState('');
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
+  const [fetche, SetFetche] = useState('');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [results, setResults] = useState([]);
 
 
   const [paginacion, setPaginacion] = useState({
@@ -60,6 +63,10 @@ const Page = () => {
             setStartDate={setStartDate}
             endDate={endDate}
             setEndDate={setEndDate}
+            setSearchQuery={setSearchQuery}
+            searchQuery={searchQuery}
+            setData={setData}
+
           />
           <Box sx={{ mt: 3 }}>
             <Results2
@@ -81,6 +88,8 @@ const Page = () => {
               state={state}
               startDate={startDate}
               endDate={endDate}
+              setSearchQuery={setSearchQuery}
+              searchQuery={searchQuery}
             />
           </Box>
         </Container>

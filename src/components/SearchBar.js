@@ -7,13 +7,12 @@ import Axios from '../config/axios';
 
 export function SearchBar({ url, data, id, SetFetche,label}) {
   const [searchArray, SetSearchArray] = useState([]);
-  // const [fetched, SetFetched] = useState(false);
   const [value, SetValue] = useState(null);
 
   const handleValues = (event, newValue) => {
     if (newValue) {
       SetValue(newValue);
-      SetFetche(newValue.id);
+      SetFetche(newValue.id) ;
     } else {
       // Si newValue es null, establecer el valor en cero
       SetValue(null);
