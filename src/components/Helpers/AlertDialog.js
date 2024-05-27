@@ -38,7 +38,7 @@ export default function AlertDialog({ title, handleAction, children = null, acti
 
     return (
         <React.Fragment>
-            <Button size='small' variant="contained" color={color} onClick={handleClickOpen} autoFocus>
+            <Button  variant="contained" color={color} onClick={handleClickOpen} autoFocus>
                 {icon} {actionButton}
             </Button>
             <Dialog
@@ -52,10 +52,10 @@ export default function AlertDialog({ title, handleAction, children = null, acti
                 </DialogTitle>
                 {children && children}
                 <DialogActions>
-                    <Button size='small' variant='contained' color='primary' onClick={() => handleClose(1)} autoFocus>
+                    <Button  variant='contained' color='primary' onClick={() => handleClose(1)} autoFocus>
                         {icon} {actionButton}
                     </Button>
-                    <Button size='small' variant='contained' color='error' onClick={handleClose}> <DoDisturbOnIcon/> Cancelar</Button>
+                    <Button  variant='contained' color='error' onClick={handleClose}> <DoDisturbOnIcon/> Cancelar</Button>
                 </DialogActions>
             </Dialog>
         </React.Fragment>
