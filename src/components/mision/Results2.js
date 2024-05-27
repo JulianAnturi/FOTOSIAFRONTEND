@@ -56,7 +56,6 @@ export const Results2 = ({ endpoint, tableHead, tableBody,  modalKeys, modalValu
           params: { value: searchItem }
         });
         setData(response.data.data);
-        console.log(response);
         // // console.log(response.data.data);
         setTotalPages(response.data.last_page);
         setPaginacion({
