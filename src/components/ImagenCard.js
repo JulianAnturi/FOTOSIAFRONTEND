@@ -66,6 +66,7 @@ export function ImagenCard({ fetche, activate, startDate, endDate }) {
     const getUserNFaved = () => {
         let userFromStorage = DecryptData(localStorage.getItem('user'));
         userFromStorage = JSON.parse(userFromStorage)
+        setUser(userFromStorage);
         let filterFaved = '';
         activate == 1 ? filterFaved = '&filterFaved=1' : filterFaved = '';
         return [userFromStorage.id, filterFaved];
@@ -93,6 +94,7 @@ export function ImagenCard({ fetche, activate, startDate, endDate }) {
 
    
     const favorite = async (imageId) => {
+        console.log(user);
         let response = await Axios.post('favorites', { 'userId': user.id, 'imageId': imageId });
         setFaved(faved + 1);
     }
