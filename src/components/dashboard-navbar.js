@@ -1,24 +1,34 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import styled from '@emotion/styled';
-import { AppBar, Avatar, Badge, Box, IconButton, Toolbar, Tooltip } from '@mui/material';
-import MenuIcon from '@mui/icons-material/Menu';
-import SearchIcon from '@mui/icons-material/Search';
-import { Bell as BellIcon } from '../icons/bell';
+import { AppBar, Box, IconButton, Toolbar, Tooltip, Badge } from '@mui/material';
+import { LightTooltip } from './Helpers/Tooltip';
 import { UserCircle as UserCircleIcon } from '../icons/user-circle';
-import { Users as UsersIcon } from '../icons/users';
+import FormSwitch from './forms/Switch';
 import { AccountPopover } from './account-popover';
-
+import MenuIcon from '@mui/icons-material/Menu';
+import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
+import { helpTourCookie, cookies } from '../utils/cookies';
 const DashboardNavbarRoot = styled(AppBar)(({ theme }) => ({
   backgroundColor: theme.palette.background.paper,
   boxShadow: theme.shadows[3]
 }));
+import { theme } from '../theme';
+import Tour from './Tour';
 
 export const DashboardNavbar = (props) => {
   const { onSidebarOpen, ...other } = props;
   const settingsRef = useRef(null);
   const [openAccountPopover, setOpenAccountPopover] = useState(false);
+  const [formSwitch, setFormSwith] = useState(false);
+  const showNHideTour = () => {
 
+    setFormSwith(!formSwitch);
+
+  };
+  useEffect(() => {
+    formSwitch ? helpTourCookie() : cookies.remove('help');
+  }, [formSwitch]);
   return (
     <>
       <DashboardNavbarRoot
@@ -39,6 +49,7 @@ export const DashboardNavbar = (props) => {
             px: 2
           }}
         >
+          <Tour formSwitch={formSwitch} item="DashboardSidebarItems" />
           <IconButton
             onClick={onSidebarOpen}
             sx={{
@@ -51,24 +62,20 @@ export const DashboardNavbar = (props) => {
             <MenuIcon fontSize="small" />
           </IconButton>
 
-           <Box sx={{ flexGrow: 1 }} />
-         {/* <Tooltip title="Contacts">
+          <Box sx={{ flexGrow: 1 }} />
+          <Tooltip title="Contacts">
             <IconButton sx={{ ml: 1 }}>
-              <UsersIcon fontSize="small" />
             </IconButton>
           </Tooltip>
-          <Tooltip title="Notifications">
-            <IconButton sx={{ ml: 1 }}>
-              <Badge
-                badgeContent={4}
-                color="primary"
-                variant="dot"
-              >
-                <BellIcon fontSize="small" />
-              </Badge>
-            </IconButton>
-          </Tooltip> */}
-          <Avatar
+          <LightTooltip title={formSwitch ? 'Desactivar tour' : 'Activar tour'} placement="left">
+            <div>
+              <FormSwitch
+                clickFunction={showNHideTour}
+                enabled
+              />
+            </div>
+          </LightTooltip>
+          <IconButton
             onClick={() => setOpenAccountPopover(true)}
             ref={settingsRef}
             sx={{
@@ -77,10 +84,10 @@ export const DashboardNavbar = (props) => {
               width: 40,
               ml: 1
             }}
-            src="/static/images/avatars/avatar_1.png"
+
           >
-            <UserCircleIcon fontSize="small" />
-          </Avatar>
+            <ArrowDropDownIcon sx={{ color: theme.palette.primary.main }} fontSize='large' />
+          </IconButton>
         </Toolbar>
       </DashboardNavbarRoot>
       <AccountPopover
@@ -95,3 +102,4 @@ export const DashboardNavbar = (props) => {
 DashboardNavbar.propTypes = {
   onSidebarOpen: PropTypes.func
 };
+

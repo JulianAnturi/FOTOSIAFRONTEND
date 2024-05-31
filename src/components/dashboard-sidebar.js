@@ -13,12 +13,12 @@ import { ChartBar as ChartBarIcon } from '../icons/chart-bar';
 import { NavItem } from './nav-item';
 import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedIn';
 import { theme } from '../theme/index'
-import Joyride, { STATUS } from 'react-joyride'
+
 import { DecryptData } from '../config/Crypt';
 import img from '../../public/static/images/logo/logoBit.png';
 import PeopleAltIcon from '@mui/icons-material/PeopleAlt';
-
-
+// import { DashboardSidebarItems } from './Helpers/steps/Steps';
+// import DashboardSidebarItems from '../components/Helpers/Tour'
 const items = [
   {
     href: '/',
@@ -79,10 +79,9 @@ const items = [
 ];
 
 export const DashboardSidebar = (props) => {
-
   const [help, setHelp] = useState(false);
+
   const [empresa, setEmpresa] = useState();
-  const [tried, setTry] = useState(0);
   const colors = theme.palette;
   const primary = colors.primary.main;
   const primaryLigth = colors.primary.light;
@@ -92,29 +91,22 @@ export const DashboardSidebar = (props) => {
     defaultMatches: true,
     noSsr: false
   });
-  const [sidebarItems,setSidebarItems] = useState([]);
-
+  const [sidebarItems, setSidebarItems] = useState([]);
 
   useEffect(() => {
     let item = localStorage.getItem('user');
     const user = JSON.parse(DecryptData(item));
-    
+
     setEmpresa(user.empresa.nombre);
     const helpCookie = document.cookie.split(';').find(cookie => cookie.trim().startsWith('help='));
     if (helpCookie) {
       setHelp(true);
     }
-    if(user.role[0].id != 1){
+    if (user.role[0].id != 1) {
       setSidebarItems(items.slice(0, -1));
-    }else(
+    } else (
       setSidebarItems(items)
     )
-  
-    const handleLoad = () => {
-      const dashboard = document.getElementById('dashboard');
-    };
-
-    window.onload = handleLoad;
 
     // Limpiar el efecto para remover el manejador onload
     return () => {
@@ -173,7 +165,7 @@ export const DashboardSidebar = (props) => {
       },
     ],
   });
-  
+
   const content = (
     <>
       <Box
@@ -186,29 +178,13 @@ export const DashboardSidebar = (props) => {
       >
         <div>
 
-          {help &&  (
-            <Joyride
-              styles={{
-                options: {
-                  zIndex: 101, // Asegúrate de que este valor es más alto que cualquier otro z-index en tu app
-                },
-              }}
-              continuous
-              run={true}
-              steps={steps}
-              hideCloseButton
-              scrollToFirstStep
-              showSkipButton
-              showProgress
-              locale={{ skip: <strong>Saltar</strong>, next: 'Siguiente', back: 'Atrás', close: 'Cerrar', last: 'Cerrar' }}
-            />
-          )}
+
           <Box sx={{ p: 3, position: 'relative' }}>
             <NextLink
               href="/"
               passHref
             >
-            <img src={img.src} alt='logo-vision' style={{width: '67%'}}/>
+              <img src={img.src} alt='logo-vision' style={{ width: '67%' }} />
             </NextLink>
           </Box>
           <Box sx={{ px: 2 }}>
