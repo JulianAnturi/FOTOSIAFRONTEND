@@ -63,7 +63,7 @@ export const NavItem = ({ href, icon, title, children }) => {
   const handleClick = (event) => { setAnchorEL(event.currentTarget) };
   const handleClose = () => { setAnchorEL(null) };
   const router = useRouter();
-    const pathname = router.pathname;
+  const pathname = router.pathname;
   const active = href ? pathname === href : isChildActive(children || [], pathname);
   const buttonStyle = {
     backgroundColor: active && 'rgba(255,255,255, 0.08)',
@@ -77,7 +77,7 @@ export const NavItem = ({ href, icon, title, children }) => {
     fontSize: 16,
     width: '100%',
     '& .MuiButton-startIcon': {
-      color:active ? '#fff' : 'neutral.300'
+      color: active ? '#fff' : 'neutral.300'
     },
     '&:hover': {
       backgroundColor: 'rgba(255,255,255, 0.08)'
