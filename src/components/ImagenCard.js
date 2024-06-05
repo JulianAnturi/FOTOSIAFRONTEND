@@ -42,7 +42,6 @@ export function ImagenCard({ fetche, activate, startDate, endDate }) {
 
     const handlePageChange = (page) => {
         setCurrentPage(page);
-
     };
 
     function toCapitalCase(str) {
@@ -112,7 +111,7 @@ export function ImagenCard({ fetche, activate, startDate, endDate }) {
 
     return (
         <Grid container sx={{ textAlign: 'center' }}>
-            <Grid container spacing={2} key='gridContainer' >
+            <Grid container spacing={2} key='gridContainer' data-tour-step-img="paso-3">
                 {data && data.length > 0 && data.map((item) => {
                     let color, icon;
                     if (item.procesado === 1) {
@@ -123,8 +122,8 @@ export function ImagenCard({ fetche, activate, startDate, endDate }) {
                         icon = <CloseIcon />;
                     }
                     return (
-                        <Grid sx={{ display: 'flex', justifyContent: 'center' }} item xs={12} sm={6} md={4} lg={3} key={item.id}>
-                            <Card sx={{ width: 345, textTransform: 'capitalize' }}>
+                        <Grid sx={{ display: 'flex', justifyContent: 'center' }}  item xs={12} sm={6} md={4} lg={3} key={item.id}>
+                            <Card sx={{ width: 345, textTransform: 'capitalize' }} data-tour-step-img="paso-4">
                                 <CardHeader
 
                                     sx={{

@@ -9,7 +9,7 @@ import axios from 'axios';
 import Page1Content from '../components/step-content-pages/page1';
 import Page2Content from '../components/step-content-pages/page2';
 import { Page32Content } from './step-content-pages/page32';
-import { Page3Content } from '../components/step-content-pages/page3'
+// import { Page3Content } from '../components/step-content-pages/page3'
 import { Page4Content } from './step-content-pages/page4';
 import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import { ColorlibConnector, ColorlibStepIcon } from '../components/step-content-pages/stylesContet'

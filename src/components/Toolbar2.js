@@ -43,6 +43,7 @@ export const Toolbar2 = ({ title, subtitle, urlButton, setSearchItem, state, set
                 <Box sx={{ m: 1 }}>
 
                     <Button
+                        data-tour-step-general="paso-1"
                         color="primary"
                         variant="contained"
                         onClick={() => redirectCreate(urlButton)}
@@ -51,13 +52,13 @@ export const Toolbar2 = ({ title, subtitle, urlButton, setSearchItem, state, set
                     </Button>
                 </Box>
             </Box>
-            <Box sx={{ mt: 3 }}>
+            <Box sx={{ mt: 3 }} data-tour-step-general="paso-2">
                 <Card>
                     <CardContent>
                         <Box >
                             <Grid container spacing={2}>
                                 {/* <Grid container spacing={1} item xs={12} md={12}> */}
-                                <Grid item xs={12} sm={6} md={3} >
+                                <Grid item xs={12} sm={6} md={3} data-tour-step-general="paso-2-2">
                                     {/* buscar elemento */}
                                     <FiltroListas setSearchItem={setSearchItem} subtitle={subtitle} />
                                 </Grid>
@@ -66,7 +67,7 @@ export const Toolbar2 = ({ title, subtitle, urlButton, setSearchItem, state, set
                                     <Select sx={{ width: '100%' }}
                                         // sx={{ paddingX: 1 }}
                                         //   autoFocus
-
+                                        data-tour-step-general="paso-2-3"
                                         margin="dense"
                                         id="name"
                                         value={state}
@@ -85,12 +86,11 @@ export const Toolbar2 = ({ title, subtitle, urlButton, setSearchItem, state, set
                                 </Grid>
 
                                 <Grid item xs={12} sm={12} md={6} pl={1} >
-                                    <Grid container spacing={1}>
+                                    <Grid container spacing={1} data-tour-step-general="paso-2-4">
                                         <Grid item xs={12} sm={6} md={6} sx={{ marginBottom: '10px' }}>
 
                                             <TextField
                                                 sx={{ width: '100%' }}
-
                                                 id="startDate"
                                                 label="Fecha de inicio"
                                                 type="date"

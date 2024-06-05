@@ -10,11 +10,14 @@ import { theme } from '../theme';
 
 import { FiltersDate } from '../components/dashboard/FiltersDate';
 import { SearchBar } from '../components/SearchBar';
+import Tour from '../components/Tour';
+import { ImageItems } from '../components/TourSteps/imagenesStep';
 
 
 const Page = () => {
 
   const isMd = useMediaQuery(theme.breakpoints.up('md'));
+  let steps = ImageItems
 
   const [fetche, SetFetche] = useState(0);
   const [favoriteFilter, setFavoriteFilter] = useState(0);
@@ -37,7 +40,7 @@ const Page = () => {
   const fnfull = () => {
     setActivate(!activate);
   }
-  
+
   return (
     <>
       <Head>
@@ -45,6 +48,7 @@ const Page = () => {
           Imagenes
         </title>
       </Head>
+      <Tour steps={steps} />
       <Box
         component="main"
         sx={{
@@ -57,17 +61,16 @@ const Page = () => {
 
             <Grid container spacing={2}>
               <Grid container spacing={1} item xs={12} md={12}>
-                <Grid item xs={12} sm={8} md={3} >
+                <Grid item xs={12} sm={8} md={3} data-tour-step-img="paso-1">
                   {/* <Filtro url="misiones-imagenes" data="nombre" fetche={fetche} SetFetche={SetFetche} label="Selecciona una misión" /> */}
                   <SearchBar url="misiones-imagenes" data="nombre" id="id" SetFetche={SetFetche} label="Selecciona una misión" />
-
                 </Grid>
                 <Grid bgcolor item xs={4} sm={2} md={2} sx={{ paddingLeft: '20px', paddingTop: '20px' }}>
                   <FormSwitch clickFunction={fnfull} label="favoritos" setActivate={setActivate} activate={activate} />
                 </Grid>
-                <Grid item xs={12} sm={12} md={7}>
-                   <FiltersDate  justify={isMd ? 0 : 1}  startDate={startDate} setStartDate={setStartDate} endDate={endDate} setEndDate={setEndDate} /> 
-                  </Grid>
+                <Grid item xs={12} sm={12} md={7} data-tour-step-img="paso-2">
+                  <FiltersDate justify={isMd ? 0 : 1} startDate={startDate} setStartDate={setStartDate} endDate={endDate} setEndDate={setEndDate} />
+                </Grid>
               </Grid>
             </Grid>
           </Card>
