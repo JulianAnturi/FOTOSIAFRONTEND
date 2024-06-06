@@ -7,6 +7,8 @@ import { DashboardLayout } from '../components/dashboard-layout';
 import { useState } from 'react';
 import { Results2 } from '../components/mision/Results2';
 import { Toolbar2 } from '../components/Toolbar2';
+import Tour from '../components/Tour';
+import { ModeloItems } from '../components/TourSteps/modeloStep';
 
 const titulo = 'Modelos';
 const tituloSingular = 'modelo';
@@ -23,7 +25,7 @@ const Page = () => {
   const [state, setState] = useState('');
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
-
+  let steps = ModeloItems
 
   const [paginacion, setPaginacion] = useState({
     currentPage: 1,
@@ -41,6 +43,7 @@ const Page = () => {
           Modelos
         </title>
       </Head>
+      <Tour steps={steps} />
       <Box
         component="main"
         sx={{
@@ -49,7 +52,7 @@ const Page = () => {
         }}
       >
         <Container maxWidth={false}>
-        <Toolbar2
+          <Toolbar2
             searchItem={searchItem}
             setSearchItem={setSearchItem}
             title={titulo}
@@ -62,7 +65,7 @@ const Page = () => {
             endDate={endDate}
             setEndDate={setEndDate}
           />
-          <Box sx={{ mt: 3 }}>
+          <Box sx={{ mt: 3 }} data-tour-step-model="paso-3">
             <Results2
               endpoint={titulo.toLocaleLowerCase()}
               tableHead={tableHead}

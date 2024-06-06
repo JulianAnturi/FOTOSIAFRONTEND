@@ -135,7 +135,7 @@ export function Page32Content({ setEtiquetas, showMessage, setEtiquetasLogica, s
                         <Grid container spacing={2}>
                             {etiquetasFiltradas.map((item) => (
 
-                                <Grid item xs={12} sm={6} md={4} key={item.id}>
+                                <Grid item xs={12} sm={12} md={6} lg={6} xl={4} xxl={3}  key={item.id}>
                                     <EtiquetasCard
                                         onClick={() => handleCardClick(product.id)}
                                         sx={{

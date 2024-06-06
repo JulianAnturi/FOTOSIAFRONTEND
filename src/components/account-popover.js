@@ -51,17 +51,7 @@ export const AccountPopover = (props) => {
       }}
       {...other}
     >
-      <Box
-        sx={{
-          py: 1.5,
-          px: 2
-        }}
-      >
-        <Typography variant="overline">
-          Cuenta
-        </Typography>
-     
-      </Box>
+  
       <MenuList
         disablePadding
         sx={{
@@ -76,7 +66,7 @@ export const AccountPopover = (props) => {
         }}
       >
         <MenuItem onClick={handleSignOut}>
-          Cerrar Sesión
+          Cerrar sesión
         </MenuItem>
       </MenuList>
     </Popover>

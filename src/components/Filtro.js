@@ -1,6 +1,4 @@
-import Grid from '@mui/material/Unstable_Grid2';
 import * as React from 'react';
-import { Card } from '@mui/material';
 import { SearchBar } from './SearchBar';
 import { useState } from 'react';
 import { API } from '../config/links';
@@ -13,9 +11,9 @@ import { API } from '../config/links';
  *  
  * @returns 
  */
-export const Filtro = ({ SetFetche, url, label, data,setActivate,activate }) => {
+export const Filtro = ({ SetFetche, url, label, data, setActivate, activate }) => {
 
   return (
-            <SearchBar url={API + url} data={data} id="id" SetFetche={SetFetche} label={label} />
+    <SearchBar url={API + url} data={data} id="id" SetFetche={SetFetche} label={label} />
   );
 }

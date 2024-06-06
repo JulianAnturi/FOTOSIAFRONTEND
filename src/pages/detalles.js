@@ -5,6 +5,9 @@ import HeaderImage from '../components/image/Header';
 import ImageInfo from '../components/image/ImageInfo';
 import CoordinatesList from '../components/image/CoordinatesList';
 import VeredictModal from '../components/image/VeredictModal';
+import Tour from '../components/Tour';
+import { ImageDetailsItems } from '../components/TourSteps/imagenesStep';
+
 const detalles = (props) => {
   let id_im = parseInt(localStorage.getItem("id-Im"));
 
@@ -17,7 +20,7 @@ const detalles = (props) => {
   const [refresh, setRefresh] = useState(0);
   const canvasRef = useRef(null);
   const [dataCoordinates, setDataCoordinates] = useState([]);
-
+  let steps = ImageDetailsItems
 
   const getImage = async () => {
     try {
@@ -184,10 +187,11 @@ const detalles = (props) => {
 
   return (
     <>
+      <Tour steps={steps} />
       <HeaderImage title='detalle de imagen' id={id_im} />
-      <Card sx={{ ml: 3, mr: 3, padding: 2, height: '80vh', border: 'solid 2px white', background: '#e4ecff57', borderRadius: 2, overflow: 'auto' }}>
+      <Card data-tour-step-img-details="paso-initial" sx={{ ml: 3, mr: 3, padding: 2, height: '80vh', border: 'solid 2px white', background: '#e4ecff57', borderRadius: 2, overflow: 'auto' }}>
         <Box sx={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' }}>
-          <Box sx={{ width: '38%', minWidth: '300px' }}>
+          <Box sx={{ width: '38%', minWidth: '300px' }} data-tour-step-img-details="paso-2">
             <canvas
               id="myCanvas"
               width="640"
