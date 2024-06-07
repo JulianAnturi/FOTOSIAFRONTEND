@@ -8,7 +8,10 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import SaveIcon from '@mui/icons-material/Save';
 import { bgcolor, display, margin, width } from '@mui/system';
 import { DecryptUser } from '../../config/Crypt';
+// import { MisionItemsPage1 } from '../components/TourSteps/misionStep';
 
+import Tour from '../Tour';
+import { MisionItemsPage1 } from '../TourSteps/misionStep';
 
 const radioGroupStyles = {
   display: 'flex',
@@ -20,7 +23,7 @@ const radioGroupStyles = {
 const Page1Content = ({ setFormMision, setShowNextButton, showNextButton, stepBack }) => {
   const [dias, setDias] = useState(0);
 
-
+  let steps = MisionItemsPage1
   const formik = useFormik({
     initialValues: {
       nombre: '',
@@ -90,119 +93,134 @@ const Page1Content = ({ setFormMision, setShowNextButton, showNextButton, stepBa
     }
   };
 
-  return <div>
-    <Typography
-      sx={{ m: 1 }}
-      variant="h4"
-    >
-      Misión
-    </Typography>
-    <form onSubmit={formik.handleSubmit}>
-      <TextField
-        id='nombre'
-        key='nombre'
-        error={Boolean(formik.touched.nombre && formik.errors.nombre)}
-        fullWidth
-        helperText={formik.touched.nombre && formik.errors.nombre}
-        label="Nombre de Misión"
-        margin="normal"
-        name="nombre"
-        onBlur={formik.handleBlur}
-        onChange={formik.handleChange}
-        value={formik.values.nombre}
-        variant="outlined"
-      />
+  return (
 
-      <TextField
-        error={Boolean(formik.touched.descripcion && formik.errors.descripcion)}
-        fullWidth
-        helperText={formik.touched.descripcion && formik.errors.descripcion}
-        label="Descripción"
-        margin="normal"
-        name="descripcion"
-        onBlur={formik.handleBlur}
-        onChange={formik.handleChange}
-        value={formik.values.descripcion}
-        variant="outlined"
-      />
-      <LocalizationProvider dateAdapter={AdapterDayjs} >
-        <Grid container spacing={2} sx={{ paddingTop: '10px' }} >
-          <Grid item xs={12} sm={6}>
-            <DatePicker
-              label="Fecha Inicial"
-              value={formik.values.fechaInicial}
-              onChange={(value) => fechasSetter(value, 'fechaInicial')}
-              renderInput={(params) => (
-                <TextField
-                  sx={{ width: '100%' }}
-                  {...params}
-                  error={Boolean(formik.touched.fechaInicial && formik.errors.fechaInicial)}
-                  helperText={formik.touched.fechaInicial && formik.errors.fechaInicial}
-                />
-              )}
-            />
+    <>
+      <Typography
+        sx={{ m: 1 }}
+        variant="h4"
+      >
+        Misión
+      </Typography>
+      <Tour steps={steps} />
+      <form onSubmit={formik.handleSubmit}>
+
+          <TextField
+          data-tour-step-mision-page1="paso-1"
+            id='nombre'
+            key='nombre'
+            error={Boolean(formik.touched.nombre && formik.errors.nombre)}
+            fullWidth
+            helperText={formik.touched.nombre && formik.errors.nombre}
+            label="Nombre de Misión"
+            margin="normal"
+            name="nombre"
+            onBlur={formik.handleBlur}
+            onChange={formik.handleChange}
+            value={formik.values.nombre}
+            variant="outlined"
+          />
+
+        <TextField
+          data-tour-step-mision-page1="paso-2"
+
+          error={Boolean(formik.touched.descripcion && formik.errors.descripcion)}
+          fullWidth
+          helperText={formik.touched.descripcion && formik.errors.descripcion}
+          label="Descripción"
+          margin="normal"
+          name="descripcion"
+          onBlur={formik.handleBlur}
+          onChange={formik.handleChange}
+          value={formik.values.descripcion}
+          variant="outlined"
+        />
+        <LocalizationProvider dateAdapter={AdapterDayjs} >
+          <Grid container spacing={2} sx={{ paddingTop: '10px' }} >
+            <Grid item xs={12} sm={6}>
+              <DatePicker
+          data-tour-step-mision-page1="paso-3"
+
+                label="Fecha Inicial"
+                value={formik.values.fechaInicial}
+                onChange={(value) => fechasSetter(value, 'fechaInicial')}
+                renderInput={(params) => (
+                  <TextField
+                    sx={{ width: '100%' }}
+                    {...params}
+                    error={Boolean(formik.touched.fechaInicial && formik.errors.fechaInicial)}
+                    helperText={formik.touched.fechaInicial && formik.errors.fechaInicial}
+                  />
+                )}
+              />
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <DatePicker
+          data-tour-step-mision-page1="paso-4"
+
+                label="Fecha De fin"
+                value={formik.values.fechaFinal}
+                onChange={(value) => fechasSetter(value, 'fechaFinal')}
+                renderInput={(params) => (
+                  <TextField
+                    sx={{ width: '100%' }}
+                    {...params}
+                    error={Boolean(formik.touched.fechaFinal && formik.errors.fechaFinal)}
+                    helperText={formik.touched.fechaFinal && formik.errors.fechaFinal}
+                  />
+                )}
+              />
+            </Grid>
           </Grid>
-          <Grid item xs={12} sm={6}>
-            <DatePicker
-              label="Fecha De fin"
-              value={formik.values.fechaFinal}
-              onChange={(value) => fechasSetter(value, 'fechaFinal')}
-              renderInput={(params) => (
-                <TextField
-                  sx={{ width: '100%' }}
-                  {...params}
-                  error={Boolean(formik.touched.fechaFinal && formik.errors.fechaFinal)}
-                  helperText={formik.touched.fechaFinal && formik.errors.fechaFinal}
-                />
-              )}
-            />
-          </Grid>
-        </Grid>
-      </LocalizationProvider>
+        </LocalizationProvider>
 
-      <TextField
-        error={Boolean(formik.touched.semanas && formik.errors.semanas)}
-        fullWidth
-        helperText={formik.touched.semanas && formik.errors.semanas}
-        label="Número de semanas"
-        margin="normal"
-        name="semanas"
-        onBlur={formik.handleBlur}
-        onChange={formik.handleChange}
-        value={formik.values.semanas}
-        variant="outlined"
-        disabled
-      />
+        <TextField
+        data-tour-step-mision-page1="paso-5"
+          error={Boolean(formik.touched.semanas && formik.errors.semanas)}
+          fullWidth
+          helperText={formik.touched.semanas && formik.errors.semanas}
+          label="Número de semanas"
+          margin="normal"
+          name="semanas"
+          onBlur={formik.handleBlur}
+          onChange={formik.handleChange}
+          value={formik.values.semanas}
+          variant="outlined"
+          disabled
+        />
 
-      <Checkbox
-        {...formik.getFieldProps('image')}
-        className='MuiCheckbox-colorPrimary'
-        name='image'
-        checked={formik.values.image} // Asegura que el checkbox refleje el estado de Formik
-        onChange={(event) => {
-          formik.setFieldValue('image', event.target.checked); // Establece el valor del checkbox como true o false
-        }}
-      />Esta misión contiene imagenes?
-
-      <br /><br />
-      {!showNextButton && (
-
-        <Button
-          onClick={async () => {
-            let response = await formik.validateForm(); // valida todos los campos
-            if (Object.keys(response).length === 0) {
-              handleShowNextButton();
-            }
+        <Checkbox
+        data-tour-step-mision-page1="paso-6"
+          {...formik.getFieldProps('image')}
+          className='MuiCheckbox-colorPrimary'
+          name='image'
+          checked={formik.values.image} // Asegura que el checkbox refleje el estado de Formik
+          onChange={(event) => {
+            formik.setFieldValue('image', event.target.checked); // Establece el valor del checkbox como true o false
           }}
-          type='submit'
-          variant='contained'
-          color='success'>
-          <SaveIcon /> Guardar
-        </Button>
-      )}
-    </form>
+        />Esta misión contiene imagenes?
 
-  </div>
+        <br /><br />
+        {!showNextButton && (
+
+          <Button
+        data-tour-step-mision-page1="paso-7"
+
+            onClick={async () => {
+              let response = await formik.validateForm(); // valida todos los campos
+              if (Object.keys(response).length === 0) {
+                handleShowNextButton();
+              }
+            }}
+            type='submit'
+            variant='contained'
+            color='success'>
+            <SaveIcon /> Guardar
+          </Button>
+        )}
+      </form>
+    </>
+  )
 }
 
 export default Page1Content;
