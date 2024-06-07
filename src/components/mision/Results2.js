@@ -1,3 +1,4 @@
+import EditIcon from '@mui/icons-material/Edit';
 import { useState, useEffect } from 'react';
 import PerfectScrollbar from 'react-perfect-scrollbar';
 import Alerta from '../alert';
@@ -109,7 +110,7 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
               <Box display="flex" justifyContent="space-around" alignItems="center">
                 <Button
                   color="primary"
-                  size="small"
+                  
                   variant="contained"
                   onClick={() => handleOpen(item)}
                 >
@@ -124,13 +125,14 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
                 />
                 {endpoint == 'modelos' &&
 
-                  <Button size="small" variant="contained" color="primary" onClick={() => {
+                  <Button variant="contained" color="success" onClick={() => {
                     router.push({
                       pathname: `/${endpoint}-edit`,
                       query: { item: JSON.stringify(item) },
                     });
                   }}>
-                    editar
+                    <EditIcon />
+                    Editar
                   </Button>
                 }
 

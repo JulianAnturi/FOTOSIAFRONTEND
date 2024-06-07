@@ -53,7 +53,7 @@ console.log(user);
         Modelo
       </Typography>
       <Container maxWidth={false}>
-      <Tour steps={steps} />
+      <Tour steps={MisionItemsPage2} />
 
 
         <Box sx={{ pt: 3 }}>
