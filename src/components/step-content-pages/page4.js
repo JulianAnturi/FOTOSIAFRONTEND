@@ -71,6 +71,7 @@ const EtiquetaRow = ({ formik, item, index }) => {
                         value={formik.values[`logica${index}`]}
                         variant="outlined"
                     >
+                        <option value="null">seleccione una</option>
                         <option value="1">Mayor</option>
                         <option value="2">Menor</option>
                         <option value="3">Igual</option>

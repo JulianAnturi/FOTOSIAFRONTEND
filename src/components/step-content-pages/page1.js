@@ -72,7 +72,7 @@ const Page1Content = ({ setFormMision, setShowNextButton, showNextButton, stepBa
   const handleShowNextButton = async (e) => {
 
     const user = DecryptUser();
-    
+
     let response = await formik.validateForm();
 
     if (Object.keys(response).length === 0) {
@@ -174,38 +174,6 @@ const Page1Content = ({ setFormMision, setShowNextButton, showNextButton, stepBa
         disabled
       />
 
-
-      {/*       <h2>Dias activos</h2>
-      <RadioGroup
-        name="dias"
-        value={formik.values.dias}
-        onChange={(e) => formik.setFieldValue('dias', e.target.value)}
-        style={radioGroupStyles}
-      >
-        {radioValues.map((value) => {
-
-          if(value == 'todos'){
-            
-            return (
-              <FormControlLabel
-                key={value}
-                value={String(dias)} // Convertir a string para asegurar compatibilidad
-                control={<Radio />}
-                label={value}
-              />
-            )
-          }
-          return (
-            <FormControlLabel
-              key={value}
-              value={String(value)} // Convertir a string para asegurar compatibilidad
-              control={<Radio />}
-              label={value}
-            />
-          )
-        })}
-      </RadioGroup>
- */}
       <Checkbox
         {...formik.getFieldProps('image')}
         className='MuiCheckbox-colorPrimary'
