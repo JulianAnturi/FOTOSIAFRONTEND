@@ -3,11 +3,9 @@ import { Box, Card, Container } from '@mui/material';
 import FormSwitch from '../components/forms/Switch';
 import { DashboardLayout } from '../components/dashboard-layout';
 import { ImagenCard } from '../components/ImagenCard';
-import { useEffect, useState } from 'react';
-// import Grid from '@mui/material/Unstable_Grid2';
+import { useState } from 'react';
 import { Grid, useMediaQuery } from '@mui/material';
 import { theme } from '../theme';
-
 import { FiltersDate } from '../components/dashboard/FiltersDate';
 import { SearchBar } from '../components/SearchBar';
 import Tour from '../components/Tour';

@@ -1,3 +1,4 @@
+import EditIcon from '@mui/icons-material/Edit';
 import { useState, useEffect } from 'react';
 import PerfectScrollbar from 'react-perfect-scrollbar';
 import Alerta from '../alert';
@@ -14,7 +15,7 @@ import Axios from '../../config/axios';
 import AlertDialog from '../Helpers/AlertDialog';
 import DoDisturbOnIcon from '@mui/icons-material/DoDisturbOn';
 
-export const Results2 = ({ endpoint, tableHead, tableBody,  modalKeys, modalValues, setPage, setLimit, page, limit, data, setData, subtitle, paginacion, setPaginacion, searchItem, state, startDate, endDate }) => {
+export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValues, setPage, setLimit, page, limit, data, setData, subtitle, paginacion, setPaginacion, searchItem, state, startDate, endDate }) => {
   const router = useRouter();
   const [refresh, setRefresh] = useState(0);
   const [limite, setLimite] = useState(limit);
@@ -51,8 +52,8 @@ export const Results2 = ({ endpoint, tableHead, tableBody,  modalKeys, modalValu
 
     const fetchData = async () => {
       try {
-        
-        const response = await Axios.get(`${endpoint}?page=${page}&limit=${limit}&value=${searchItem}&state=${state}&startDate=${startDate}&endDate=${endDate}`,{
+
+        const response = await Axios.get(`${endpoint}?page=${page}&limit=${limit}&value=${searchItem}&state=${state}&startDate=${startDate}&endDate=${endDate}`, {
           params: { value: searchItem }
         });
         setData(response.data.data);
@@ -109,7 +110,7 @@ export const Results2 = ({ endpoint, tableHead, tableBody,  modalKeys, modalValu
               <Box display="flex" justifyContent="space-around" alignItems="center">
                 <Button
                   color="primary"
-                  size="small"
+                  
                   variant="contained"
                   onClick={() => handleOpen(item)}
                 >
@@ -122,6 +123,19 @@ export const Results2 = ({ endpoint, tableHead, tableBody,  modalKeys, modalValu
                   handleAction={() => deleteItem(item.id, 4)}
                   icon={<DeleteIcon />}
                 />
+                {endpoint == 'modelos' &&
+
+                  <Button variant="contained" color="success" onClick={() => {
+                    router.push({
+                      pathname: `/${endpoint}-edit`,
+                      query: { item: JSON.stringify(item) },
+                    });
+                  }}>
+                    <EditIcon />
+                    Editar
+                  </Button>
+                }
+
               </Box>
             </TableCell>
           </TableRow>
