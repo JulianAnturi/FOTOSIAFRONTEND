@@ -40,7 +40,7 @@ const VeredictModal = ({ image,refresh, setRefresh }) => {
     return (
         <>
             <Box sx={{ marginBottom: 3, width: '100%', marginLeft: 2 }}>
-                <Card sx={{ padding: 2, height: '17vh' }}>
+                <Card sx={{ padding: 2, height: '17vh' }} data-tour-step-img-details="paso-5">
                     <Typography style={{ color: '#0033a1', marginBottom: 3 }}>
                         Información de veredicto
                     </Typography>

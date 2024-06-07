@@ -4,6 +4,8 @@ import { Toolbar2 } from '../components/Toolbar2';
 import { DashboardLayout } from '../components/dashboard-layout';
 import { Results2 } from '../components/mision/Results2';
 import { useState, useEffect } from 'react';
+import Tour from '../components/Tour';
+import { EtiquetaItems } from '../components/TourSteps/etiquetasStep';
 
 const titulo = 'Etiquetas';
 const tituloSingular = 'etiqueta';
@@ -20,6 +22,8 @@ const Page = () => {
   const tableBody = ["nombre", "estado"] 
   const modalKeys =["Nombre","Producto","Modelo","Estado"]
   const modalValues =["nombre","productoId","modeloId","estado"]
+  let steps = EtiquetaItems
+
   const [paginacion, setPaginacion] = useState({
     currentPage: 1,
     lastPage: 1,
@@ -34,6 +38,7 @@ const Page = () => {
           {titulo}
         </title>
       </Head>
+      <Tour steps={steps} />
       <Box
         component="main"
         sx={{
@@ -55,7 +60,7 @@ const Page = () => {
             endDate={endDate}
             setEndDate={setEndDate}
           />
-          <Box sx={{ mt: 3 }}>
+          <Box sx={{ mt: 3 }} data-tour-step-eti="paso-3">
             <Results2
               endpoint={titulo.toLocaleLowerCase()}
               tableHead={tableHead}

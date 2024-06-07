@@ -72,7 +72,7 @@ export default function CustomizedSteppers({ activeStep, mision }) {
       }
       parseInt(mision);
       continueMision(mision.misionId);
-      if (stepBack == 0)
+      if(stepBack == 0)
         setStep(step)
     }
 

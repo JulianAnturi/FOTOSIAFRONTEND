@@ -13,6 +13,8 @@ import { useState, useEffect } from 'react';
 import Axios from '../config/axios';
 import { DecryptData, EncryptData } from '../config/Crypt';
 import { FiltersDate } from '../components/dashboard/FiltersDate';
+import Tour from '../components/Tour';
+import { DashboardItems } from '../components/TourSteps/dashboardStep';
 const Page = () => {
 
   const [fetche, SetFetche] = useState(0);
@@ -24,6 +26,8 @@ const Page = () => {
   const [ultimasEtiquetas, setultimasEtiquetas] = useState([]);
   const [cumplimiento, setCumplimiento] = useState([]);
   const [uPTabla, setUPTabla] = useState([]);
+  let steps = DashboardItems
+
 
   const getStartOfMonth = () => {
     const now = new Date();
@@ -42,7 +46,7 @@ const Page = () => {
 
   useEffect(() => {
     const fetchData = async () => {
-   
+
       let item = localStorage.getItem('user');
       const user = JSON.parse(DecryptData(item));
       const res = await Axios.get(`dashboard/${user.empresaId}?start=${startDate}&end=${endDate}`);
@@ -70,6 +74,7 @@ const Page = () => {
           Dashboard
         </title>
       </Head>
+
       <Box
         component="main"
         sx={{
@@ -77,14 +82,14 @@ const Page = () => {
           py: 8
         }}
       >
+        <Tour steps={steps} />
         <Container maxWidth={false}>
           <Grid
             item
             mb={3}
           >
-            <Card sx={{py: '20px'}} >
-              
-            <FiltersDate startDate={startDate} setStartDate={setStartDate} endDate={endDate} setEndDate={setEndDate} />
+            <Card sx={{ py: '20px' }} data-tour-step="paso-1">
+              <FiltersDate startDate={startDate} setStartDate={setStartDate} endDate={endDate} setEndDate={setEndDate} />
             </Card>
           </Grid>
           <Grid
@@ -97,6 +102,7 @@ const Page = () => {
               sm={6}
               lg={3}
               xl={3}
+              data-tour-step="paso-2"
             >
               <Budget imagenesProcesadas={imagenesProcesadas} />
             </Grid>
@@ -106,6 +112,7 @@ const Page = () => {
               sm={6}
               lg={3}
               xl={3}
+              data-tour-step="paso-3"
             >
               <TotalCustomers misionesTotales={misionesTotales} />
             </Grid>
@@ -115,6 +122,7 @@ const Page = () => {
               sm={6}
               lg={3}
               xl={3}
+              data-tour-step="paso-4"
             >
               <TasksProgress misionesActivas={misionesActivas} />
             </Grid>
@@ -124,6 +132,7 @@ const Page = () => {
               sm={6}
               lg={3}
               xl={3}
+              data-tour-step="paso-5"
             >
               <TotalProfit totalUsuarios={totalUsuarios} sx={{ height: '100%' }} />
             </Grid>
@@ -133,6 +142,7 @@ const Page = () => {
               md={12}
               lg={12}
               xl={6}
+              data-tour-step="paso-6"
             >
               <Sales semanasFotosProcesadas={semanasFotosProcesadas} />
             </Grid>
@@ -142,6 +152,7 @@ const Page = () => {
               md={6}
               lg={6}
               xl={6}
+              data-tour-step="paso-7"
             >
               <TrafficByDevice cumplimiento={cumplimiento} sx={{ height: '100%' }} />
             </Grid>
@@ -151,6 +162,7 @@ const Page = () => {
               md={6}
               xl={3}
               xs={12}
+              data-tour-step="paso-8"
             >
               <LatestProducts ultimasEtiquetas={ultimasEtiquetas} sx={{ height: '100%' }} />
             </Grid>
@@ -160,6 +172,7 @@ const Page = () => {
               md={12}
               xl={9}
               xs={12}
+              data-tour-step="paso-9"
             >
               <LatestOrders uPTabla={uPTabla} />
             </Grid>
