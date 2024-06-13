@@ -14,6 +14,7 @@ import MyPagination from '../pagination';
 import Axios from '../../config/axios';
 import AlertDialog from '../Helpers/AlertDialog';
 import DoDisturbOnIcon from '@mui/icons-material/DoDisturbOn';
+import { DecryptUser } from '../../config/Crypt';
 
 export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValues, setPage, setLimit, page, limit, data, setData, subtitle, paginacion, setPaginacion, searchItem, state, startDate, endDate }) => {
   const router = useRouter();
@@ -52,12 +53,13 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
 
     const fetchData = async () => {
       try {
+        let enterprise = DecryptUser();
 
-        const response = await Axios.get(`${endpoint}?page=${page}&limit=${limit}&value=${searchItem}&state=${state}&startDate=${startDate}&endDate=${endDate}`, {
+        const response = await Axios.get(`${endpoint}?page=${page}&limit=${limit}&value=${searchItem}&state=${state}&startDate=${startDate}&endDate=${endDate}&enterprise=${enterprise.empresa.id}`, {
           params: { value: searchItem }
         });
         setData(response.data.data);
-        // // console.log(response.data.data);
+        
         setTotalPages(response.data.last_page);
         setPaginacion({
           currentPage: response.data.current_page,
@@ -110,7 +112,7 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
               <Box display="flex" justifyContent="space-around" alignItems="center">
                 <Button
                   color="primary"
-                  
+
                   variant="contained"
                   onClick={() => handleOpen(item)}
                 >
