@@ -53,9 +53,7 @@ const Page = ({ item }) => {
 
   const submit = async (values) => {
     image.length > 10 ? formik.values.image = image : '';
-    console.log(formik.values.image);
     const response = await Axios.patch(`modelos/${model.id}`, formik.values);
-    console.log(response);
     if (response.status == 200) {
       setMessage(response.data.mensaje)
       cancel();

@@ -67,6 +67,7 @@ const Page = () => {
           />
           <Box sx={{ mt: 3 }} data-tour-step-user="paso-3">
             <Results2
+            subtitle='usuario'
               endpoint='users'
               tableHead={tableHead}
               tableBody={tableBody}

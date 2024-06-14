@@ -85,7 +85,7 @@ const CreateAndCancel = ({ model, data, endpoint = null }) => {
                     Crear {model}
                 </Button> */}
                 <AlertDialog handleAction={submit} sx={{ marginRight: '30px' }} title={`Crear`} color="primary" actionButton="Crear" icon={<SaveIcon />} >
-                <Typography variant='subtitle2' sx={{ margin: '0 30px 20px 30px' }}>Estas seguro que quieres crear  </Typography>
+                <Typography variant='subtitle2' sx={{ margin: '0 30px 20px 30px' }}>Estás seguro que quieres crear  </Typography>
             </AlertDialog>
                 <Button
                 sx={{marginLeft: '10px`'}}

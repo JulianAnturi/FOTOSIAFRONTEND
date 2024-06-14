@@ -118,13 +118,10 @@ export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage, m
         const formik = useFormik({
             initialValues: initialValues,
             onSubmit: values => {
-                console.log('funcionando aqui');
-                // Código para manejar la presentación de formulario
             },
         });
         const handleAction = async () => {
             let values = formik.values
-            console.log(values);
             values.explicacionF = incumplimiento
             values.explicacionT = cumplimiento
         

@@ -11,7 +11,6 @@ function FileInput({ setImage, type }) {
   //   const classes = useStyles();
   let data = '';
   type === 'image/*' || type === undefined ?  data = 'imagen':data = 'video' ;
-  console.log(type);
 
   const handleFileChange = (e) => {
     const file = e.target.files[0];
@@ -20,7 +19,7 @@ function FileInput({ setImage, type }) {
       return;
     }
     if (file) {
-
+        
       setImage(e.target.files[0]);
     }
     const reader = new FileReader();
