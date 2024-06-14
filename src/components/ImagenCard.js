@@ -27,7 +27,7 @@ import { LightTooltip } from './Helpers/Tooltip';
 import { DecryptData } from '../config/Crypt'
 import Axios from '../config/axios'
 
-export function ImagenCard({ fetche, activate, startDate, endDate }) {
+export function ImagenCard({ processed,fetche, activate, startDate, endDate }) {
 
     const [open, setOpen] = useState(false);
     const [expanded, setExpanded] = useState(false);
@@ -76,13 +76,11 @@ export function ImagenCard({ fetche, activate, startDate, endDate }) {
     useEffect(() => {
         const fetchData = async () => {
             let userNFaved = getUserNFaved();
-            console.log(userNFaved[1]);
             let usuario = userNFaved[0];
             let filterFaved = userNFaved[1];
             let feche =''
             fetche == 0 ? feche = feche: feche = `mision=${fetche}` 
             const response = await Axios.get(`image-cards?${feche}&limit=${limit}&page=${currentPage}&user=${usuario}${filterFaved}&start=${startDate}&end=${endDate}`);
-            console.log(`image-cards?limit=${limit}&page=${currentPage}&user=${usuario}${filterFaved}&start=${startDate}&end=${endDate}`);
             setData(response.data.data);
             setCurrentPage(response.data.current_page);
             setTotalPages(response.data.last_page);
@@ -93,7 +91,6 @@ export function ImagenCard({ fetche, activate, startDate, endDate }) {
 
    
     const favorite = async (imageId) => {
-        console.log(user);
         let response = await Axios.post('favorites', { 'userId': user.id, 'imageId': imageId });
         setFaved(faved + 1);
     }
