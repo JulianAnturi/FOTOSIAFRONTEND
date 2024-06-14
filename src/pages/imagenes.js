@@ -10,12 +10,15 @@ import { FiltersDate } from '../components/dashboard/FiltersDate';
 import { SearchBar } from '../components/SearchBar';
 import Tour from '../components/Tour';
 import { ImageItems } from '../components/TourSteps/imagenesStep';
+import { DecryptUser } from '../config/Crypt';
 
 
 const Page = () => {
 
   const isMd = useMediaQuery(theme.breakpoints.up('md'));
   let steps = ImageItems
+const user = DecryptUser();
+const empresaId = user.empresaId
 
   const [fetche, SetFetche] = useState(0);
   const [favoriteFilter, setFavoriteFilter] = useState(0);
@@ -61,7 +64,7 @@ const Page = () => {
               <Grid container spacing={1} item xs={12} md={12}>
                 <Grid item xs={12} sm={8} md={3} data-tour-step-img="paso-1">
                   {/* <Filtro url="misiones-imagenes" data="nombre" fetche={fetche} SetFetche={SetFetche} label="Selecciona una misión" /> */}
-                  <SearchBar url="misiones-imagenes" data="nombre" id="id" SetFetche={SetFetche} label="Selecciona una misión" />
+                  <SearchBar url={`misiones-imagenes/${empresaId}`} data="nombre" id="id" SetFetche={SetFetche} label="Selecciona una misión" />
                 </Grid>
                 <Grid bgcolor item xs={4} sm={2} md={2} sx={{ paddingLeft: '20px', paddingTop: '20px' }}>
                   <FormSwitch clickFunction={fnfull} label="favoritos" setActivate={setActivate} activate={activate} />
