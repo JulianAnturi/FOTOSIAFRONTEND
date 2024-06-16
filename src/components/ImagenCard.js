@@ -68,19 +68,21 @@ export function ImagenCard({ processed,fetche, activate, startDate, endDate }) {
         setUser(userFromStorage);
         let filterFaved = '';
         activate == 1 ? filterFaved = '&filterFaved=1' : filterFaved = '';
-        return [userFromStorage.id, filterFaved];
+        return [userFromStorage.id, filterFaved,userFromStorage.empresa.empresaIdCeluweb ];
 
-        setUser(userFromStorage);
     };
 
     useEffect(() => {
         const fetchData = async () => {
             let userNFaved = getUserNFaved();
             let usuario = userNFaved[0];
+             
             let filterFaved = userNFaved[1];
+            let celuwebId = userNFaved[2];
             let feche =''
             fetche == 0 ? feche = feche: feche = `mision=${fetche}` 
-            const response = await Axios.get(`image-cards?${feche}&limit=${limit}&page=${currentPage}&user=${usuario}${filterFaved}&start=${startDate}&end=${endDate}`);
+            
+            const response = await Axios.get(`image-cards?${feche}&limit=${limit}&page=${currentPage}&user=${usuario}${filterFaved}&start=${startDate}&end=${endDate}&celuwebId=${celuwebId}`);
             setData(response.data.data);
             setCurrentPage(response.data.current_page);
             setTotalPages(response.data.last_page);
