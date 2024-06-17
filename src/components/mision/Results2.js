@@ -125,7 +125,7 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
                   handleAction={() => deleteItem(item.id, 4)}
                   icon={<DeleteIcon />}
                 />
-                {endpoint == 'modelos' &&
+                {endpoint == 'modelos' || endpoint == 'empresas' && 
 
                   <Button variant="contained" color="success" onClick={() => {
                     router.push({
