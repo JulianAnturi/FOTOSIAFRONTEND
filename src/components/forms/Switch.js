@@ -12,7 +12,7 @@ import Switch from '@mui/material/Switch';
  * @returns
  */
 export default function FormSwitch({ label, clickFunction, enabled }) {
-  if (enabled)
+  
     return (
       <FormGroup>
         <FormControlLabel
@@ -36,7 +36,7 @@ export default function FormSwitch({ label, clickFunction, enabled }) {
               backgroundColor: theme.palette.error.main,
             },
           }}
-          required control={<Switch defaultChecked={enabled ? 'true' : 'false'} dsx={{ marginX: 'auto' }} id='formSwitch' onChange={clickFunction} />} label={label} />
+          required control={<Switch defaultChecked={enabled ? true : false} dsx={{ marginX: 'auto' }} id='formSwitch' onChange={clickFunction} />} label={label} />
 
       </FormGroup>
     );
