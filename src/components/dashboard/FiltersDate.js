@@ -1,8 +1,6 @@
-import React, { useState } from 'react';
-import Card from '@mui/material/Card';
 import TextField from '@mui/material/TextField';
 import { Box } from '@mui/material';
-let styles = {
+const defaultStyles = {
     backdropFilter: `saturate(200%) blur(30px)`,
     px: 3,
     display: 'flex',
@@ -15,11 +13,14 @@ let styles = {
     flexWrap: 'wrap',
     position: 'sticky',
     top: 0
-}
+};
+export const FiltersDate = ({ startDate, setStartDate, endDate, setEndDate, justify , sx}) => {
 
-export const FiltersDate = ({ startDate, setStartDate, endDate, setEndDate, justify }) => {
-    if (justify == 1)
-        delete styles.justifyContent
+    const combinedStyles = justify == 1 
+    ? { ...defaultStyles, justifyContent: undefined, ...sx }
+    : { ...defaultStyles, ...sx };
+
+
 
 
     const handleStartDateChange = (event) => {
@@ -30,7 +31,7 @@ export const FiltersDate = ({ startDate, setStartDate, endDate, setEndDate, just
     };
 
     return (
-        <Box sx={styles}>
+        <Box sx={combinedStyles}>
             <TextField
                 id="start-date"
                 label="Fecha de inicio"
@@ -43,6 +44,7 @@ export const FiltersDate = ({ startDate, setStartDate, endDate, setEndDate, just
                 }}
             />
             <TextField
+
                 id="end-date"
                 label="Fecha de fin"
                 type="date"
