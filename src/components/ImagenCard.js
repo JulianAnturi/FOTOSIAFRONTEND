@@ -27,23 +27,21 @@ import { LightTooltip } from './Helpers/Tooltip';
 import { DecryptData } from '../config/Crypt'
 import Axios from '../config/axios'
 
-export function ImagenCard({ processed,fetche, activate, startDate, endDate }) {
-
+export function ImagenCard({ processed, fetche, activate, startDate, endDate, complies }) {
     const [open, setOpen] = useState(false);
     const [expanded, setExpanded] = useState(false);
     const [faved, setFaved] = useState(0);
     const [data, setData] = useState([]);
     const [user, setUser] = useState({})
     const [image, setImage] = useState({})
-    const [currentPage, setCurrentPage] = useState(1);
+    const [currentPage, setCurrentPage] = useState('1');
     const [totalPages, setTotalPages] = useState(0);
     const [limit, setLimit] = useState(9);
 
-
+    console.log(currentPage);
     const handlePageChange = (page) => {
         setCurrentPage(page);
     };
-
     function toCapitalCase(str) {
         return str.charAt(0).toUpperCase() + str.slice(1);
     }
@@ -68,28 +66,30 @@ export function ImagenCard({ processed,fetche, activate, startDate, endDate }) {
         setUser(userFromStorage);
         let filterFaved = '';
         activate == 1 ? filterFaved = '&filterFaved=1' : filterFaved = '';
-        return [userFromStorage.id, filterFaved];
+        return [userFromStorage.id, filterFaved, userFromStorage.empresa.empresaIdCeluweb];
 
-        setUser(userFromStorage);
     };
 
     useEffect(() => {
         const fetchData = async () => {
             let userNFaved = getUserNFaved();
             let usuario = userNFaved[0];
+
             let filterFaved = userNFaved[1];
-            let feche =''
-            fetche == 0 ? feche = feche: feche = `mision=${fetche}` 
-            const response = await Axios.get(`image-cards?${feche}&limit=${limit}&page=${currentPage}&user=${usuario}${filterFaved}&start=${startDate}&end=${endDate}`);
+            let celuwebId = userNFaved[2];
+            let feche = ''
+            fetche == 0 ? feche = feche : feche = `mision=${fetche}`
+            // console.log(`image-cards?${feche}&limit=${limit}&page=${currentPage}&user=${usuario}${filterFaved}&start=${startDate}&end=${endDate}&celuwebId=${celuwebId}${complies}`);
+            const response = await Axios.get(`image-cards?${feche}&limit=${limit}&page=${currentPage}&user=${usuario}${filterFaved}&start=${startDate}&end=${endDate}&celuwebId=${celuwebId}${complies}`);
+            console.log(response);
             setData(response.data.data);
-            setCurrentPage(response.data.current_page);
             setTotalPages(response.data.last_page);
         }
-            fetchData();
+        fetchData();
 
-    }, [fetche, currentPage, faved, activate, startDate, endDate])
+    }, [ fetche, currentPage, faved, activate, startDate, endDate, complies])
 
-   
+
     const favorite = async (imageId) => {
         let response = await Axios.post('favorites', { 'userId': user.id, 'imageId': imageId });
         setFaved(faved + 1);
@@ -119,7 +119,7 @@ export function ImagenCard({ processed,fetche, activate, startDate, endDate }) {
                         icon = <CloseIcon />;
                     }
                     return (
-                        <Grid sx={{ display: 'flex', justifyContent: 'center' }}  item xs={12} sm={6} md={4} lg={3} key={item.id}>
+                        <Grid sx={{ display: 'flex', justifyContent: 'center' }} item xs={12} sm={6} md={4} lg={3} key={item.id}>
                             <Card sx={{ width: 345, textTransform: 'capitalize' }} data-tour-step-img="paso-4">
                                 <CardHeader
 
@@ -299,4 +299,4 @@ export function ImagenCard({ processed,fetche, activate, startDate, endDate }) {
             </Modal>
         </Grid>
     );
-}
+}    

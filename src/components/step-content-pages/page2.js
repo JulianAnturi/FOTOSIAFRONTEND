@@ -26,7 +26,6 @@ function Page2Content({ selectedProductId, setSelectedProductId, formMision, set
       setProducts(response.data);
     }
     getModelos(user);
-console.log(user);
   }, []);
 
 
