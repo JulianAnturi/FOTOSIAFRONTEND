@@ -4,6 +4,8 @@ import { Toolbar2 } from '../components/Toolbar2';
 import { DashboardLayout } from '../components/dashboard-layout';
 import { Results2 } from '../components/mision/Results2';
 import { useState, useEffect } from 'react';
+import Tour from '../components/Tour';
+import { ProductosItems } from '../components/TourSteps/productoStep';
 
 const titulo = 'Productos';
 const tituloSingular = 'producto';
@@ -20,7 +22,7 @@ const Page = () => {
   const [state, setState] = useState('');
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
-
+  let steps = ProductosItems
 
   const [paginacion, setPaginacion] = useState({
     currentPage: 1,
@@ -40,6 +42,7 @@ const Page = () => {
           {titulo}
         </title>
       </Head>
+      <Tour steps={steps} />
       <Box
         component="main"
         sx={{
@@ -61,7 +64,7 @@ const Page = () => {
             endDate={endDate}
             setEndDate={setEndDate}
           />
-          <Box sx={{ mt: 3 }}>
+          <Box sx={{ mt: 3 }} data-tour-step-product="paso-3">
             <Results2
               subtitle={tituloSingular}
               endpoint={titulo.toLocaleLowerCase()}

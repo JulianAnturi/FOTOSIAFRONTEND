@@ -7,6 +7,8 @@ import Alert from '@mui/material/Alert';
 import SendIcon from '@mui/icons-material/Send';
 import { DecryptUser } from '../../config/Crypt';
 import Axios from '../../config/axios';
+import Tour from '../Tour';
+import { MisionItemsPage2 } from '../TourSteps/misionStep';
 
 
 function Page2Content({ selectedProductId, setSelectedProductId, formMision, setFormMision, setShowNextButton, setMisionCreated, misionCreated, showNextButton, setStepBack, stepBack }) {
@@ -24,7 +26,6 @@ function Page2Content({ selectedProductId, setSelectedProductId, formMision, set
       setProducts(response.data);
     }
     getModelos(user);
-console.log(user);
   }, []);
 
 
@@ -51,9 +52,12 @@ console.log(user);
         Modelo
       </Typography>
       <Container maxWidth={false}>
+      <Tour steps={MisionItemsPage2} />
+
 
         <Box sx={{ pt: 3 }}>
           <Grid
+          data-tour-step-mision-page2="paso-1"
             container
             spacing={3}
           >
@@ -133,7 +137,7 @@ console.log(user);
             color='success'
           >
             <SendIcon />
-            Crear Mision
+            Crear Misión
           </Button>
         )}
         {message && (

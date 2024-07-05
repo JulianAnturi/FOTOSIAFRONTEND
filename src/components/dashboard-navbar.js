@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import styled from '@emotion/styled';
-import { AppBar, Box, IconButton, Toolbar, Tooltip, Badge } from '@mui/material';
+import { AppBar, Box, IconButton, Toolbar, Tooltip, Badge, Switch } from '@mui/material';
 import { LightTooltip } from './Helpers/Tooltip';
 import { UserCircle as UserCircleIcon } from '../icons/user-circle';
 import FormSwitch from './forms/Switch';
@@ -9,26 +9,49 @@ import { AccountPopover } from './account-popover';
 import MenuIcon from '@mui/icons-material/Menu';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import { helpTourCookie, cookies } from '../utils/cookies';
+import { theme } from '../theme';
+import Tour from './Tour';
+import { DashboardSidebarItems } from './TourSteps/MenuStep';
+
 const DashboardNavbarRoot = styled(AppBar)(({ theme }) => ({
   backgroundColor: theme.palette.background.paper,
   boxShadow: theme.shadows[3]
 }));
-import { theme } from '../theme';
-import Tour from './Tour';
 
 export const DashboardNavbar = (props) => {
   const { onSidebarOpen, ...other } = props;
   const settingsRef = useRef(null);
+
+  let steps = DashboardSidebarItems
+
   const [openAccountPopover, setOpenAccountPopover] = useState(false);
-  const [formSwitch, setFormSwith] = useState(false);
-  const showNHideTour = () => {
+  const [helpEnabled, setHelpEnabled] = useState(false);
 
-    setFormSwith(!formSwitch);
-
-  };
   useEffect(() => {
-    formSwitch ? helpTourCookie() : cookies.remove('help');
-  }, [formSwitch]);
+    const helpCookie = document.cookie.split(';').find(cookie => cookie.trim().startsWith('help='));
+    if (helpCookie) {
+      setHelpEnabled(true);
+    }
+  }, []);
+
+  const setHelpCookie = (enabled) => {
+    const expirationDate = new Date();
+    expirationDate.setTime(expirationDate.getTime() + (12 * 60 * 60 * 1000));
+
+    if (enabled) {
+      document.cookie = `help=true; expires=${expirationDate.toUTCString()}; path=/`;
+    } else {
+      document.cookie = "help=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+    }
+  };
+
+  const handleSwitchChange = (event) => {
+    const enabled = event.target.checked;
+    setHelpEnabled(enabled);
+    setHelpCookie(enabled);
+  };
+
+
   return (
     <>
       <DashboardNavbarRoot
@@ -49,7 +72,7 @@ export const DashboardNavbar = (props) => {
             px: 2
           }}
         >
-          <Tour formSwitch={formSwitch} item="DashboardSidebarItems" />
+          <Tour steps={steps} />
           <IconButton
             onClick={onSidebarOpen}
             sx={{
@@ -67,12 +90,9 @@ export const DashboardNavbar = (props) => {
             <IconButton sx={{ ml: 1 }}>
             </IconButton>
           </Tooltip>
-          <LightTooltip title={formSwitch ? 'Desactivar tour' : 'Activar tour'} placement="left">
+          <LightTooltip title={helpEnabled ? 'Desactivar tour' : 'Activar tour'} placement="left">
             <div>
-              <FormSwitch
-                clickFunction={showNHideTour}
-                enabled
-              />
+              <Switch  checked={helpEnabled} onChange={handleSwitchChange} />
             </div>
           </LightTooltip>
           <IconButton

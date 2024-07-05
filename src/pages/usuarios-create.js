@@ -50,7 +50,6 @@ const Page = () => {
   });
   useEffect(() => {
     setData(formik.values);
-    console.log(formik.values);
   }, [formik])
   
   useEffect(() => {
@@ -58,7 +57,6 @@ const Page = () => {
       try {
         const enterprise = await Axios.get('empresas');
         setEnterprise(enterprise.data);
-        console.log(enterprise);
       } catch (error) {
         console.error("Error al obtener los datos de empresas: ", error  );
       }

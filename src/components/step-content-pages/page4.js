@@ -71,6 +71,7 @@ const EtiquetaRow = ({ formik, item, index }) => {
                         value={formik.values[`logica${index}`]}
                         variant="outlined"
                     >
+                        <option value="null">seleccione una</option>
                         <option value="1">Mayor</option>
                         <option value="2">Menor</option>
                         <option value="3">Igual</option>
@@ -117,13 +118,10 @@ export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage, m
         const formik = useFormik({
             initialValues: initialValues,
             onSubmit: values => {
-                console.log('funcionando aqui');
-                // Código para manejar la presentación de formulario
             },
         });
         const handleAction = async () => {
             let values = formik.values
-            console.log(values);
             values.explicacionF = incumplimiento
             values.explicacionT = cumplimiento
         

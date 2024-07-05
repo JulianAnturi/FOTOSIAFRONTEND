@@ -5,8 +5,8 @@ const ImageInfo = ({ image }) => {
 
     return (
         <>
+            <Card sx={{ padding: 2,  height: '50vh', minHeight: '30vh', fontSize: 13 }} data-tour-step-img-details="paso-3">
 
-            <Card sx={{ padding: 2, height: '50vh', minHeight: '30vh', fontSize: 13 }}>
                 <Typography style={{ color: '#0033a1', marginBottom: 3 }}>
                     Información de la imagen
                 </Typography>
