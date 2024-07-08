@@ -38,7 +38,12 @@ const items = [
     title: 'Imágenes',
     id: 'imagenes',
   },
-
+  {
+    href: '/usuarios',
+    icon: (<PeopleAltIcon fontSize='lage' />),
+    id: 'users',
+    title: 'Usuarios'
+  },
   {
     icon: (<SettingsIcon fontSize='lage' />),
     title: 'Configuración',
@@ -68,12 +73,7 @@ const items = [
         id: 'productos',
         title: 'Productos'
       },
-      {
-        href: '/usuarios',
-        icon: (<PeopleAltIcon fontSize='lage' />),
-        id: 'users',
-        title: 'Usuarios'
-      },
+ 
     ]
   },
 ];

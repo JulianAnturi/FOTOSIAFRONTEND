@@ -14,10 +14,9 @@ export function middleware(req: NextRequest) {
   // middlewareAdmin 
   if (roleCookie) {
     let role = roleCookie.value
-    role = JSON.parse(role);
-    const roleId = role.id
+    let data = role = JSON.parse(role);
+    const roleId = data.id
     if (adminRoutes.includes(req.nextUrl.pathname) && parseInt(roleId) !== 1 && userCookie) {
-
       return NextResponse.redirect(new URL('/404', req.url))
     }
   };
@@ -37,5 +36,4 @@ export function middleware(req: NextRequest) {
 // Archivos que requieren el middleware
 export const config = {
   matcher: ['/', '/misiones', '/misiones-create', '/imagenes', '/empresas', '/empresas-create', '/modelos', '/detalles', '/etiquetas', '/etiquetas-create', '/modelos', '/modelos-create'],
-
 }

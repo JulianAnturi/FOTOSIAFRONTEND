@@ -33,7 +33,7 @@ import DoDisturbOnIcon from "@mui/icons-material/DoDisturbOn";
  *       .required('El campo campo2 es requerido'),
  *
  *     campo3: Yup
- *       .string()
+ *       .string()  
  *       .max(255)
  *       .required('El campo campo3 es requerido'),
  *
@@ -76,7 +76,7 @@ const CreateAndCancel = ({ model, data, endpoint = null }) => {
     };
     return (
         <>
-            <Box sx={{ display: 'flex', flexDirection: 'row', paddingTop: 2,gap: '3', textTransform: 'capitalize' }}>
+            <Box sx={{ display: 'flex', flexDirection: 'row', paddingTop: 2,gap: '10px', textTransform: 'capitalize' }}>
 {/*                 <Button sx={{ marginRight: 1 }}
                     color="primary"
                     variant="contained"
@@ -88,7 +88,6 @@ const CreateAndCancel = ({ model, data, endpoint = null }) => {
                 <Typography variant='subtitle2' sx={{ margin: '0 30px 20px 30px' }}>Estás seguro que quieres crear  </Typography>
             </AlertDialog>
                 <Button
-                sx={{marginLeft: '10px`'}}
                     color="error"
                     variant="contained"
                     onClick={cancel}
