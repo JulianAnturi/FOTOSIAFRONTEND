@@ -42,6 +42,7 @@ export default function CustomizedSteppers({ activeStep, mision }) {
   const [etiquetasLogica, setEtiquetasLogica] = useState([]);
   const [detallesMisiones, setDetallesMisiones] = useState({});
   const [message, setMessage] = useState('');
+  const [dataFormStep2, setDataFormStep2] = useState('');
   const [error, setError] = useState('');
   const [formMision, setFormMision] = useState({});
   const [stepBack, setStepBack] = useState(0);
@@ -66,6 +67,7 @@ export default function CustomizedSteppers({ activeStep, mision }) {
     if (step > 0) {
       const continueMision = async (misionId) => {
         const res = await axios.get(`${API}mision-created/${misionId}`);
+        setDataFormStep2(res.data[0].misionForm)
         setMisionCreated(res.data[0].misionCreated);
         setEtiquetasLogica(res.data[2]);
         setDetallesMisiones(res.data[1]);
@@ -109,6 +111,7 @@ export default function CustomizedSteppers({ activeStep, mision }) {
           misionCreated={misionCreated}
           setStepBack={setStepBack}
           stepBack={stepBack}
+          dataFormStep2={dataFormStep2}
         />}
 
         {step === 2 && misionCreated && <Page32Content

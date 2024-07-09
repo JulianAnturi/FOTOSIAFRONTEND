@@ -61,7 +61,7 @@ export const ProductCard = ({ product, onClick, setOpenDialog, openDialog, ...re
           </CardContent>
         </CardActionArea>
         <CardActions>
-          Ultima Actualización: {product.updated_at.slice(0, -17)}
+          Ultima Actualización: {product.updated_at?.slice(0, -17)}
         </CardActions>
       </Card>
     </>

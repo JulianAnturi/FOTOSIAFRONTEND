@@ -13,12 +13,13 @@ import { MisionItemsPage2 } from '../TourSteps/misionStep';
 import AlertDialog from '../Helpers/AlertDialog';
 
 
-function Page2Content({ selectedProductId, setSelectedProductId, formMision, setFormMision, setShowNextButton, setMisionCreated, misionCreated, showNextButton, setStepBack, stepBack }) {
+function Page2Content({ dataFormStep2, selectedProductId, setSelectedProductId, formMision, setFormMision, setShowNextButton, setMisionCreated, misionCreated, showNextButton, setStepBack, stepBack }) {
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [openDialog, setOpenDialog] = useState(false)
 
-  const form = formMision
+  const form = dataFormStep2
+  console.log(form);
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
@@ -48,6 +49,7 @@ function Page2Content({ selectedProductId, setSelectedProductId, formMision, set
     const url = `${API}misiones`;
 
     try {
+      console.log(form);
       const response = await axios.post(url, form);
       console.log('Response:', response);
       Router.push('/misiones');
@@ -57,7 +59,7 @@ function Page2Content({ selectedProductId, setSelectedProductId, formMision, set
   };
 
   return (
-    <> 
+    <>
 
       <Typography
         sx={{ m: 1 }}
@@ -95,18 +97,20 @@ function Page2Content({ selectedProductId, setSelectedProductId, formMision, set
             >
               {products && products.map((product) =>
               (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  openDialog={openDialog}
-                  setOpenDialog={setOpenDialog}
-                  onClick={() => handleCardClick(product.id)}
-                  sx={{
-                    minWidth: 340,
-                    cursor: 'pointer',
-                    border: selectedProductId === product.id ? '2px solid #460BAD' : 'none',
+                product.id === 6 ? null
+                  : <ProductCard
+                    key={product.id}
+                    product={product}
+                    openDialog={openDialog}
+                    setOpenDialog={setOpenDialog}
+                    onClick={() => handleCardClick(product.id)}
+                    sx={{
+                      minWidth: 340,
+                      cursor: 'pointer',
+                      border: selectedProductId === product.id ? '2px solid #460BAD' : 'none',
 
-                  }} />
+                    }} />
+
               ))}
               <Card sx={{
                 minWidth: 340,
@@ -125,7 +129,7 @@ function Page2Content({ selectedProductId, setSelectedProductId, formMision, set
                   <CardMedia
                     component="img"
                     height="140"
-                    // image={product.url}
+                    image='https://blob-fotos-ia-dev.s3.us-east-2.amazonaws.com/VisionIA/OCR.jpeg'
                     alt='imagenOCR'
                   />
                   <CardContent>
