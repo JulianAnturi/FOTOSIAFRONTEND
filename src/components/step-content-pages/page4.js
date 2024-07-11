@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Button, Typography, TextField, Container, Box, Table, TableBody, TableCell, TableHead, TableRow } from '@mui/material';
 import { useFormik } from 'formik';
 import axios from 'axios';
@@ -108,6 +108,7 @@ export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage, m
     const [cumplimiento, setCumplimiento] = useState('');
     const [incumplimiento, setIncumplimiento] = useState('');
     const [error, setError] = useState(false);
+    const [misionData, setMisionData] = useState('');
 
     if (etiquetasLogica) {
         const initialValues = etiquetasLogica.reduce((acc, item, index) => {
@@ -124,12 +125,12 @@ export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage, m
             let values = formik.values
             values.explicacionF = incumplimiento
             values.explicacionT = cumplimiento
-        
+
             const returnedTarget = Object.assign(values, detallesMisiones);
             const { 0: firstPart, ...rest } = returnedTarget;
             const mergedObj = { ...firstPart, ...rest };
             const ObjectFormated = formatObjectToSend(initialValues, mergedObj);
-        
+
             if (!cumplimiento || !incumplimiento) {
                 setError(true);
                 return;
@@ -143,13 +144,34 @@ export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage, m
                 const response = await Axios.post('detalle-misiones-log', ObjectFormated);
                 showMessage(response.data.mensaje)
                 if (response.data.mensaje) {
-                        Router.push('/misiones');
+                    Router.push('/misiones');
                 }
-        
+
             } catch (err) {
                 console.error(err)
             }
         };
+
+        useEffect(() => {
+            const getTableDataMision = async () => {
+                try {
+                    const tableData = await Axios.get(`mision-resumen/${misionCreated.misionId}`);
+                    if (tableData.status === 200) {
+                        setMisionData(tableData.data);
+                    } else {
+                        console.error('Error al obtener los datos de la misión:', tableData.status);
+                    }
+                } catch (error) {
+                    console.error('Error en la solicitud de la misión:', error);
+                }
+            };
+
+            if (misionCreated && misionCreated.misionId) {
+                getTableDataMision();
+            } else {
+                console.warn('misionCreated o misionId no están definidos');
+            }
+        }, [misionCreated]);
 
         return (
             <>
@@ -220,11 +242,27 @@ export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage, m
                                     helperText={error && !incumplimiento ? 'Campo requerido' : ''}
                                 />
                             </Box>
-                      </Container>
-                        <AlertDialog handleAction={handleAction} title="Finalizar misión" color="success" actionButton="Terminar" icon={<SendIcon/>} >
-                                <Typography variant='subtitle2' sx={{margin: '0 30px 20px 30px'}}>Nota: Al dar clic en el botón "Terminar", se activará tu misión y serás redireccionado a la tabla de misiones</Typography>
-                        </AlertDialog>  
-
+                        </Container>
+                        <AlertDialog handleAction={handleAction} title="Finalizar misión" color="success" actionButton="Terminar" icon={<SendIcon />} >
+                            <Typography variant='subtitle2' sx={{ fontSize: 20, fontWeight: 'bold', margin: '0 30px 20px 30px' }}>Resumen de tu misión</Typography>
+                            <Typography variant='body1' sx={{ margin: '0 30px 10px 30px' }}><strong>Misión:</strong> {misionData.mision}</Typography>
+                            <Typography variant='body1' sx={{ margin: '0 30px 10px 30px' }}><strong>Descripción:</strong> {misionData.descripcion}</Typography>
+                            <Typography variant='body1' sx={{ margin: '0 30px 10px 30px' }}><strong>Días:</strong> {misionData.dias ? misionData.dias : 'No se tiene registro'}</Typography>
+                            <Typography variant='body1' sx={{ margin: '0 30px 10px 30px' }}><strong>Fecha Inicial:</strong> {misionData.fechaInicial}</Typography>
+                            <Typography variant='body1' sx={{ margin: '0 30px 10px 30px' }}><strong>Fecha Final:</strong> {misionData.fechaFinal}</Typography>
+                            <Typography variant='body1' sx={{ margin: '0 30px 10px 30px' }}><strong>Semanas:</strong> {misionData.semanas}</Typography>
+                            <Typography variant='body1' sx={{ margin: '0 30px 10px 30px' }}><strong>Modelo:</strong> {misionData.modelo}</Typography>
+                            <Typography variant='body1' sx={{ margin: '0 30px 10px 30px' }}><strong>Detalles:</strong></Typography>
+                            <Typography variant='subtitle2' sx={{ fontSize: 20, fontWeight: 'bold', margin: '0 30px 20px 30px' }}>Etiquetas seleccionadas</Typography>
+                            {misionData.detalles?.map((detalle, index) => (
+                                <Typography key={index} variant='body1' sx={{ margin: '0 30px 20px 30px' }}>
+                                    <strong>Etiquetas:</strong> {detalle.etiquetas} <br />
+                                    <strong>Lógica:</strong> {detalle.logica ? detalle.logica : 'No se tiene registro'} <br />
+                                    <strong>Cantidad:</strong> {detalle.cantidad ? detalle.cantidad : 'No se tiene registro'}
+                                </Typography>
+                            ))}
+                            <Typography variant='subtitle2' sx={{ margin: '0 30px 20px 30px' }}>Nota: Al dar clic en el botón "Terminar", se activará tu misión y serás redireccionado a la tabla de misiones</Typography>
+                        </AlertDialog>
                     </form >
                 </Container >
             </>

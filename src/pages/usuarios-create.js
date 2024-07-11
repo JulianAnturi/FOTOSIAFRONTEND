@@ -14,6 +14,7 @@ import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import CreateAndCancel from '../components/forms/CreateAndCancel';
 import Axios from '../config/axios';
+import ImportAndExport from '../components/forms/ImportAndExport';
 
 const Page = () => {
 
@@ -22,7 +23,7 @@ const Page = () => {
   const [data, setData] = useState({});
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
-  const [enterprise,setEnterprise] = useState('');
+  const [enterprise, setEnterprise] = useState('');
   const formik = useFormik({
     initialValues: {
       username: '',
@@ -51,14 +52,14 @@ const Page = () => {
   useEffect(() => {
     setData(formik.values);
   }, [formik])
-  
+
   useEffect(() => {
     const getEnterprises = async () => {
       try {
         const enterprise = await Axios.get('empresas');
         setEnterprise(enterprise.data);
       } catch (error) {
-        console.error("Error al obtener los datos de empresas: ", error  );
+        console.error("Error al obtener los datos de empresas: ", error);
       }
     };
     getEnterprises();
@@ -68,7 +69,7 @@ const Page = () => {
     <>
       <Head>
         <title>
-          Crear usuarios 
+          Crear usuarios
         </title>
       </Head>
       <Box
@@ -148,7 +149,7 @@ const Page = () => {
                   // onInput={e => setTelefono(e.target.value)}
                   variant="outlined"
                 />
-{/*                 <TextField
+                {/*                 <TextField
                   error={Boolean(formik.touched.empresaId && formik.errors.empresaId)}
                   fullWidth
                   helperText={formik.touched.empresaId && formik.errors.empresaId}
@@ -160,7 +161,7 @@ const Page = () => {
                   // onInput={e => setEmpresaId(e.target.value)}
                   variant="outlined"
                 /> */}
-                 {enterprise && enterprise.length > 0 && (
+                {enterprise && enterprise.length > 0 && (
                   <TextField
                     fullWidth
                     label="Empresa"
@@ -183,7 +184,7 @@ const Page = () => {
                   </TextField>
 
                 )}
-{/*                 <TextField
+                {/*                 <TextField
                   error={Boolean(formik.touched.empresaIdCeluweb && formik.errors.empresaIdCeluweb)}
                   fullWidth
                   helperText={formik.touched.empresaIdCeluweb && formik.errors.empresaIdCeluweb}
@@ -196,13 +197,21 @@ const Page = () => {
                   variant="outlined"
                 />
  */}
-                <CreateAndCancel model="usuario" endpoint="user"  data={formik.values} />
+
+                <Box sx={{ display: 'flex', gap: 3, flexDirection: 'column' }}>
+                  <CreateAndCancel model="usuario" endpoint="user" data={formik.values} />
+                  <div>
+                    <p>Puedes descarga e importa tus usarios en excel</p>
+                    <hr />
+                  </div>
+                  <ImportAndExport model="usuario" endpoint="user" />
+                </Box>
               </form>
             </CardContent>
           </Card>
 
         </Container>
-      </Box>
+      </Box >
     </>
   )
 }
