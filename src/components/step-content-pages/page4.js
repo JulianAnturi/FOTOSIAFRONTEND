@@ -116,10 +116,42 @@ export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage, m
             acc[`cantidad${index}`] = 0; // Valor inicial para cantidad
             return acc;
         }, {});
+        const getOperatorFromValue = (value) => {
+            switch (value) {
+                case '1':
+                    return 'Mayor';
+                case '2':
+                    return 'Menor';
+                case '3':
+                    return 'Igual';
+                case '4':
+                    return 'Mayor o Igual';
+                case '5':
+                    return 'Menor o Igual';
+                case '6':
+                    return 'verdadero';
+                case '7':
+                    return 'falso';
+                case '8':
+                    return 'esquemas';
+                default:
+                    return 'No se tiene registro';
+            }
+        };
         const formik = useFormik({
             initialValues: initialValues,
             onSubmit: values => {
             },
+        });
+        const combinedData = misionData.detalles?.map((detalle, index) => {
+            const logicaValue = formik.values[`logica${index}`];
+            const logica = getOperatorFromValue(logicaValue) || detalle.logica;
+
+            return {
+                ...detalle,
+                cantidad: formik.values[`cantidad${index}`] || detalle.cantidad,
+                logica: logica,
+            };
         });
         const handleAction = async () => {
             let values = formik.values
@@ -252,11 +284,10 @@ export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage, m
                             <Typography variant='body1' sx={{ margin: '0 30px 10px 30px' }}><strong>Fecha Final:</strong> {misionData.fechaFinal}</Typography>
                             <Typography variant='body1' sx={{ margin: '0 30px 10px 30px' }}><strong>Semanas:</strong> {misionData.semanas}</Typography>
                             <Typography variant='body1' sx={{ margin: '0 30px 10px 30px' }}><strong>Modelo:</strong> {misionData.modelo}</Typography>
-                            <Typography variant='body1' sx={{ margin: '0 30px 10px 30px' }}><strong>Detalles:</strong></Typography>
                             <Typography variant='subtitle2' sx={{ fontSize: 20, fontWeight: 'bold', margin: '0 30px 20px 30px' }}>Etiquetas seleccionadas</Typography>
-                            {misionData.detalles?.map((detalle, index) => (
+                            {combinedData?.map((detalle, index) => (
                                 <Typography key={index} variant='body1' sx={{ margin: '0 30px 20px 30px' }}>
-                                    <strong>Etiquetas:</strong> {detalle.etiquetas} <br />
+                                    <strong>Etiqueta:</strong> {detalle.etiquetas} <br />
                                     <strong>Lógica:</strong> {detalle.logica ? detalle.logica : 'No se tiene registro'} <br />
                                     <strong>Cantidad:</strong> {detalle.cantidad ? detalle.cantidad : 'No se tiene registro'}
                                 </Typography>
