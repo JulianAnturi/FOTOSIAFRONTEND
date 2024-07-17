@@ -18,8 +18,10 @@ function Page2Content({ dataFormStep2, selectedProductId, setSelectedProductId, 
   const [error, setError] = useState('')
   const [openDialog, setOpenDialog] = useState(false)
 
-  const form = dataFormStep2
-  console.log(form);
+  let form = formMision ;
+  // let form = dataFormStep2 ==! null ? formMision : dataFormStep2;
+
+  // console.log( form);
   const [products, setProducts] = useState([]);
 
   useEffect(() => {

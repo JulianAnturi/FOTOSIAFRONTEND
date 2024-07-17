@@ -67,7 +67,9 @@ export default function CustomizedSteppers({ activeStep, mision }) {
     if (step > 0) {
       const continueMision = async (misionId) => {
         const res = await axios.get(`${API}mision-created/${misionId}`);
-        setDataFormStep2(res.data[0].misionForm)
+        // setDataFormStep2(res.data[0].misionForm)
+        setFormMision(res.data[0].misionForm)
+        
         setMisionCreated(res.data[0].misionCreated);
         setEtiquetasLogica(res.data[2]);
         setDetallesMisiones(res.data[1]);
