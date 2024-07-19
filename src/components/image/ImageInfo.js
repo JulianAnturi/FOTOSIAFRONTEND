@@ -18,7 +18,7 @@ const ImageInfo = ({ image }) => {
                 <Box >
                     <p className="font-negrilla">
                         Mision:{" "}
-                        <span className="font-normal_2">{image.nombre}</  span>
+                        <span className="font-normal_2">{image.nombre && image.mision.nombre && image.mision.nombre}</  span>
                     </p>
                     <p className="font-negrilla">
                         Hora Captura:{" "}
