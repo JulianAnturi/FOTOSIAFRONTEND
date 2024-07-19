@@ -6,16 +6,17 @@ import Switch from '@mui/material/Switch';
 
 
 /**
- * 
- * @param {string} label Es el encabezado que va a tener el elemento. 
+ *
+ * @param {string} label Es el encabezado que va a tener el elemento.
  * @param {fn} clickFunction Es la función que va a ejecutar el botón cuando se active.
- * @returns 
+ * @returns
  */
-export default function FormSwitch({label, clickFunction }) {
+export default function FormSwitch({ label, clickFunction, enabled }) {
+  
     return (
-    <FormGroup>
-      <FormControlLabel  
-        sx={{
+      <FormGroup>
+        <FormControlLabel
+          sx={{
             '& .MuiSwitch-switchBase': {
               color: theme.palette.primary.main,
               '&:hover': {
@@ -35,7 +36,8 @@ export default function FormSwitch({label, clickFunction }) {
               backgroundColor: theme.palette.error.main,
             },
           }}
-      required control={<Switch sx={{marginX: 'auto'}} id='formSwitch' onChange={clickFunction} />} label={label} />
-    </FormGroup>
-  );
+          required control={<Switch defaultChecked={enabled ? true : false} dsx={{ marginX: 'auto' }} id='formSwitch' onChange={clickFunction} />} label={label} />
+
+      </FormGroup>
+    );
 }

@@ -7,24 +7,52 @@ import {
   Card,
   CardContent,
   TextField,
-  Typography, Alert
+  Typography, 
+
 } from '@mui/material';
+import { useRouter } from 'next/router';
+import SaveIcon from '@mui/icons-material/Save';
+import AlertDialog from '../components/Helpers/AlertDialog';
 import React, { useEffect, useState } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import Axios from '../config/axios';
 import FileInput from '../components/forms/fileInput';
 import CreateAndCancel from '../components/forms/CreateAndCancel';
+import DoDisturbOnIcon from '@mui/icons-material/DoDisturbOn';
 
 const Page = () => {
-  
+const Router = useRouter();
   const [nombre, setNombre] = useState('');
   const [modelos, setModelos] = useState({});
   const [productos, setProductos] = useState({});
   const [modeloId, setModeloId] = useState('');
   const [productoId, setProductoId] = useState('');
   const [image, setImage] = useState('');
-  const [data,setData] = useState({});
+  const [data, setData] = useState({});
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+
+  const submit = async () => {
+    try {
+      const response = await Axios.post(`etiquetas`, data);
+
+      if (response.status == 201 || response.status == 200) {
+        setMessage(response.data.mensaje)
+        cancel();
+      } else {
+        setError('Parece que algo ha salido mal')
+      }
+    } catch (error) {
+      throw error
+    }
+
+  }
+  const cancel = () => {
+    Router
+      .push('/etiquetas')
+      .catch(console.error);
+  };
 
   useEffect(() => {
     const obtenerModelos = async () => {
@@ -34,7 +62,7 @@ const Page = () => {
         const products = await Axios.get('productos');
         setProductos(products.data);
       } catch (error) {
-        console.error("Error al obtener los modelos o  productos: "  );
+        console.error("Error al obtener los modelos o  productos: ");
       }
     };
     obtenerModelos();
@@ -64,11 +92,11 @@ const Page = () => {
 
   });
 
-   
-     useEffect(()=>{
-      formik.values.image = image;
+
+  useEffect(() => {
+    formik.values.image = image;
     setData(formik.values);
-   },[formik])
+  }, [formik])
 
   return (
 
@@ -107,7 +135,7 @@ const Page = () => {
                 variant="outlined"
                 required
               />
-              <Box sx={{paddingBottom: '10px'}}>
+              <Box sx={{ paddingBottom: '10px' }}>
 
                 {modelos && modelos.length > 0 && (
                   <TextField
@@ -159,8 +187,19 @@ const Page = () => {
               )}
 
               <FileInput setImage={setImage} />
-              <CreateAndCancel data={data} model="etiqueta" />
 
+              <AlertDialog title="Estás seguro que deseas crear etiqueta" handleAction={submit} actionButton="Crear etiqueta" color="primary" icon={<SaveIcon />} sx={{mr: '10px'}} >
+                <Typography variant='text' padding={3} >Al crear la etiquetas serás redirigido a la tabla y podrás ver la etiqueta creada en el primer registro.</Typography>
+                </AlertDialog>
+                <Button
+                sx={{marginLeft: '10px'}}
+                    color="error"
+                    variant="contained"
+                    onClick={cancel}
+                >
+                    <DoDisturbOnIcon/>
+                    Cancelar
+                </Button>
             </CardContent>
           </Card>
 

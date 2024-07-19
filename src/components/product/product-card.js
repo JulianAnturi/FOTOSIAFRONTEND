@@ -15,7 +15,7 @@ import ModalViideo from '../step-content-pages/ModalViideo';
 
 
 export const ProductCard = ({ product, onClick, setOpenDialog, openDialog, ...rest }) => {
-  const capitalizeText = { textTransform: 'capitalize' }
+  const capitalizeText = { textTransform: 'inital' }
   const handleCloseDialog = () => {
     setOpenDialog(false);
   };
@@ -26,16 +26,12 @@ export const ProductCard = ({ product, onClick, setOpenDialog, openDialog, ...re
         openDialog={openDialog}
         handleCloseDialog={handleCloseDialog}
         dialogContent={product.urlVideo}
-
-        // se requiere un link para el video
-        // dialogContent={product.linkVideo}
       />
       <Card sx={{
-        maxWidth: 345,
+        maxWidth: 330,
         display: 'flex',
         gap: 2,
         flexDirection: 'column',
-        height: '100%',
         '&:hover': {
           boxShadow: '0 4px 8px 0 rgba(0,0,0,0.2)', // Opcional: Efecto de sombra al pasar el mouse
         },
@@ -65,11 +61,9 @@ export const ProductCard = ({ product, onClick, setOpenDialog, openDialog, ...re
           </CardContent>
         </CardActionArea>
         <CardActions>
-          Ultima Actualización: {product.updated_at.slice(0, -17)}
+          Ultima Actualización: {product.updated_at?.slice(0, -17)}
         </CardActions>
-
       </Card>
-
     </>
   );
 }

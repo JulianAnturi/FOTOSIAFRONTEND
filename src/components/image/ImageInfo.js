@@ -1,57 +1,66 @@
 
 import { Card, Typography, Box } from "@mui/material";
 import moment from "moment";
-const ImageInfo = ({image}) => {
+const ImageInfo = ({ image }) => {
 
     return (
         <>
+            <Card sx={{ padding: 2,  height: '50vh', minHeight: '30vh', fontSize: 13 }} data-tour-step-img-details="paso-3">
 
-            <Card sx={{ padding: 2,  height: '50vh', minHeight: '30vh', fontSize: 13 }}>
                 <Typography style={{ color: '#0033a1', marginBottom: 3 }}>
                     Información de la imagen
                 </Typography>
                 <Typography style={{ color: 'gray' }}>
                     <span className="font-normal_2">{image.nombreVendedor}</span>
+                    <span className="font-normal_2">{image.nombreCliente}</span>
                 </Typography>
 
                 <Box >
                     <p className="font-negrilla">
-                        Misión:{" "}
-                        <span className="font-normal_2">{image && image.mision.nombre && image.mision.nombre}</  span>
+                        Mision:{" "}
+                        <span className="font-normal_2">{image.nombre && image.mision.nombre && image.mision.nombre}</  span>
                     </p>
                     <p className="font-negrilla">
-                        Hora captura:{" "}
+                        Hora Captura:{" "}
                         <span className="font-normal_2">
-                            {moment(image.fechaCaptura).format("h:mm a")}
+                            {image.fechaCaptura
+                                ? moment(image.fechaCaptura).format("h:mm a")
+                                : "Hora no proporcionada"}
                         </span>
                     </p>
                     <p className="font-negrilla">
-                        Fecha captura:{" "}
-                        <span className="font-normal">
-                            <span className="font-normal_2">{moment(image.fechaCaptura).format("D/MM/YYYY")}</span>
+                        Fecha Captura:{" "}
+                        <span className="font-normal_2">
+                            {image.fechaCaptura
+                                ? moment(image.fechaCaptura).format("D/MM/YYYY")
+                                : "Fecha no proporcionada"}
                         </span>
                     </p>
                     <p className="font-negrilla">
                         Procesado por IA:{" "}
                         <span className="font-normal_2">
-                            {image.procesado ? "Procesado" : "Sin Procesar"}
+                            {image.procesado === 1 ? "Procesado" : "Sin Procesar"}
                         </span>
                     </p>
                     <p className="font-negrilla">
-                        Hora procesada IA:{" "}
+                        Hora Procesada IA:{" "}
                         <span className="font-normal_2">
-                            {moment(image.fechaProcesado).format("h:mm a")}
+                            {image.fechaProcesado
+                                ? moment(image.fechaProcesado).format("h:mm a")
+                                : "Hora no proporcionada"}
                         </span>
                     </p>
                     <p className="font-negrilla">
-                        Fecha procesada IA:{" "}
+                        Fecha Procesada IA:{" "}
                         <span className="font-normal_2">
-                            {moment(image.fechaProcesado).format("D/MM/YYYY")}
+                            {image.fechaProcesado
+                                ? moment(image.fechaProcesado).format("D/MM/YYYY")
+                                : "Fecha no proporcionada"}
                         </span>
                     </p>
                     <p className="font-negrilla">
                         Regional:{" "}
-                         <span className="font-normal_2">{image && image.users && image.users.regional && image.users.regional}</span> 
+                        <span className="font-normal_2">{image && image.users && image.users.regional && image.users.regional}</span>
                     </p>
                     <p className="font-negrilla">
                         Código de bodega:{" "}

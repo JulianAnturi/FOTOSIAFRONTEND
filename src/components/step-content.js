@@ -9,7 +9,6 @@ import axios from 'axios';
 import Page1Content from '../components/step-content-pages/page1';
 import Page2Content from '../components/step-content-pages/page2';
 import { Page32Content } from './step-content-pages/page32';
-import { Page3Content } from '../components/step-content-pages/page3'
 import { Page4Content } from './step-content-pages/page4';
 import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import { ColorlibConnector, ColorlibStepIcon } from '../components/step-content-pages/stylesContet'
@@ -43,6 +42,7 @@ export default function CustomizedSteppers({ activeStep, mision }) {
   const [etiquetasLogica, setEtiquetasLogica] = useState([]);
   const [detallesMisiones, setDetallesMisiones] = useState({});
   const [message, setMessage] = useState('');
+  const [dataFormStep2, setDataFormStep2] = useState('');
   const [error, setError] = useState('');
   const [formMision, setFormMision] = useState({});
   const [stepBack, setStepBack] = useState(0);
@@ -66,7 +66,10 @@ export default function CustomizedSteppers({ activeStep, mision }) {
     let step = parseInt(activeStep);
     if (step > 0) {
       const continueMision = async (misionId) => {
-        const res = await axios.get(`${API}mision-created/${misionId}`);      
+        const res = await axios.get(`${API}mision-created/${misionId}`);
+        // setDataFormStep2(res.data[0].misionForm)
+        setFormMision(res.data[0].misionForm)
+        
         setMisionCreated(res.data[0].misionCreated);
         setEtiquetasLogica(res.data[2]);
         setDetallesMisiones(res.data[1]);
@@ -74,7 +77,7 @@ export default function CustomizedSteppers({ activeStep, mision }) {
       parseInt(mision);
       continueMision(mision.misionId);
       if(stepBack == 0)
-      setStep(step)
+        setStep(step)
     }
 
   }, [stepBack])
@@ -110,6 +113,7 @@ export default function CustomizedSteppers({ activeStep, mision }) {
           misionCreated={misionCreated}
           setStepBack={setStepBack}
           stepBack={stepBack}
+          dataFormStep2={dataFormStep2}
         />}
 
         {step === 2 && misionCreated && <Page32Content

@@ -5,14 +5,16 @@ import { DashboardLayout } from '../components/dashboard-layout';
 import { useState } from 'react';
 import { Results2 } from '../components/mision/Results2';
 import { Toolbar2 } from '../components/Toolbar2';
+import Tour from '../components/Tour';
+import { UsuarioItems } from '../components/TourSteps/usuariosStep';
 
 const titulo = 'Usuarios';
 const tituloSingular = 'usuario';
 
-const tableHead = ['Nombre','Email',  'regional','Estado', 'Acciones']
-const tableBody = ['username','email','regional', 'estado'];
+const tableHead = ['Nombre', 'Email', 'regional', 'Estado', 'Acciones']
+const tableBody = ['username', 'email', 'regional', 'estado'];
 
-const modalKeys = ['Nombre','Email', 'Estado', 'Teléfono', 'EmpresaIdCeluweb'];
+const modalKeys = ['Nombre', 'Email', 'Estado', 'Teléfono', 'EmpresaIdCeluweb'];
 const modalValues = ['username', 'email', 'estado', 'telefono', 'empresaIdCeluweb'];
 
 
@@ -23,7 +25,7 @@ const Page = () => {
   const [state, setState] = useState('');
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
-
+  let steps = UsuarioItems
 
   const [paginacion, setPaginacion] = useState({
     currentPage: 1,
@@ -38,9 +40,10 @@ const Page = () => {
     <>
       <Head>
         <title>
-          Usuarios 
+          Usuarios
         </title>
       </Head>
+      <Tour steps={steps} />
       <Box
         component="main"
         sx={{
@@ -49,7 +52,7 @@ const Page = () => {
         }}
       >
         <Container maxWidth={false}>
-        <Toolbar2
+          <Toolbar2
             searchItem={searchItem}
             setSearchItem={setSearchItem}
             title={titulo}
@@ -62,8 +65,9 @@ const Page = () => {
             endDate={endDate}
             setEndDate={setEndDate}
           />
-          <Box sx={{ mt: 3 }}>
+          <Box sx={{ mt: 3 }} data-tour-step-user="paso-3">
             <Results2
+            subtitle='usuario'
               endpoint='users'
               tableHead={tableHead}
               tableBody={tableBody}

@@ -9,11 +9,15 @@ import {
   TextField,
   Typography
 } from '@mui/material';
-
+import { useRouter } from 'next/router';
+import Axios from '../config/axios';
 import React, { useEffect, useState } from 'react';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
+import SaveIcon from '@mui/icons-material/Save';
 import CreateAndCancel from '../components/forms/CreateAndCancel';
+import AlertDialog from '../components/Helpers/AlertDialog';
+import DoDisturbOnIcon from '@mui/icons-material/DoDisturbOn';
 
 const Page = () => {
   const [nombre, setNombre] = React.useState('');
@@ -22,6 +26,7 @@ const Page = () => {
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [data, setData] = useState({});
+  const Router = useRouter();
   const formik = useFormik({
     initialValues: {
       nombre: '',
@@ -47,6 +52,29 @@ const Page = () => {
 
     }),
   });
+
+  const submit = async () => {
+    try {
+      const response = await Axios.post('empresas', data);
+
+      if (response.status == 201 || response.status == 200) {
+        setMessage(response.data.mensaje)
+        cancel();
+      } else {
+        setError('Parece que algo ha salido mal')
+      }
+    } catch (error) {
+      throw error
+    }
+
+  }
+  const cancel = () => {
+    Router
+      .push('/empresas')
+      .catch(console.error);
+  };
+
+
   useEffect(() => {
     setData(formik.values);
   }, [formik])
@@ -118,7 +146,20 @@ const Page = () => {
                   variant="outlined"
                 />
 
-                <CreateAndCancel model="empresa" data={formik.values} />
+                {/* <CreateAndCancel model="empresa" data={formik.values} />
+                 */}
+                <AlertDialog title="Estás seguro que deseas crear empresa" handleAction={submit} actionButton="Crear empresa" color="primary" icon={<SaveIcon />} >
+                  <Typography variant='text' padding={3} >Al crear la empresa serás redirigido a la tabla y podrás ver la empresa creada en el primer registro.</Typography>
+                </AlertDialog>
+                <Button
+                sx={{marginLeft: '10px'}}
+                    color="error"
+                    variant="contained"
+                    onClick={cancel}
+                >
+                    <DoDisturbOnIcon/>
+                    Cancelar
+                </Button>
               </form>
             </CardContent>
           </Card>

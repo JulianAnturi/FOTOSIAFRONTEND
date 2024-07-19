@@ -4,6 +4,8 @@ import { Toolbar2 } from '../components/Toolbar2';
 import { DashboardLayout } from '../components/dashboard-layout';
 import { Results2 } from '../components/mision/Results2';
 import { useState, useEffect } from 'react';
+import Tour from '../components/Tour';
+import { EmpresaItems } from '../components/TourSteps/empresaStep';
 
 const titulo = 'Empresas';
 const tituloSingular = 'empresa';
@@ -11,7 +13,7 @@ const tableHead = ["NIT", "Nombre", "Web", "Estado", "Acciones"]
 const tableBody = ["Nit", "nombre", "web", "estado"]
 const modalKeys = ["Nombre", "NIT", "Web", "Estado"]
 const modalValues = ["nombre", "Nit", "web", "estado"]
-
+let steps = EmpresaItems
 
 const Page = () => {
   const [page, setPage] = useState(1);
@@ -41,6 +43,7 @@ const Page = () => {
           {titulo}
         </title>
       </Head>
+      <Tour steps={steps} />
       <Box
         component="main"
         sx={{
@@ -62,7 +65,7 @@ const Page = () => {
             endDate={endDate}
             setEndDate={setEndDate}
           />
-          <Box sx={{ mt: 3 }}>
+          <Box sx={{ mt: 3 }} data-tour-step-empresa="paso-3">
             <Results2
               endpoint={titulo.toLocaleLowerCase()}
               subtitle='empresa'

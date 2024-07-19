@@ -4,29 +4,21 @@ import {
     Card,
     CardContent,
     TextField,
-    InputAdornment,
-    SvgIcon, Typography,
+    Typography,
     MenuItem,
-    Select
+    Select,
+    Grid
 } from '@mui/material';
-import { Search as SearchIcon } from '../icons/search';
-import { Upload as UploadIcon } from '../icons/upload';
-import { Download as DownloadIcon } from '../icons/download';
-import { redirect } from 'next/dist/server/api-utils';
 import Router from 'next/router';
 import AddIcon from '@mui/icons-material/Add';
-import InfoIcon from '@mui/icons-material/Info';
-import SearchInput from '../pages/searchInput';
-import React from 'react';
-import { flexbox } from '@mui/system';
-
+import FiltroListas from './FiltroListas';
 const redirectCreate = (url) => {
     Router.push(url);
 }
-export const Toolbar2 = ({ title, subtitle, urlButton, searchItem, setSearchItem, state, setState, startDate, setStartDate, endDate, setEndDate }) => {
+export const Toolbar2 = ({ title, subtitle, urlButton, setSearchItem, state, setState, startDate, setStartDate, endDate, setEndDate }) => {
 
 
-    const handleSubmitStateChange = (event) => {
+    const handleStateChange = (event) => {
         event.preventDefault();
         setState(event.target.value);
     };
@@ -51,6 +43,7 @@ export const Toolbar2 = ({ title, subtitle, urlButton, searchItem, setSearchItem
                 <Box sx={{ m: 1 }}>
 
                     <Button
+                        data-tour-step-general="paso-1"
                         color="primary"
                         variant="contained"
                         onClick={() => redirectCreate(urlButton)}
@@ -59,57 +52,76 @@ export const Toolbar2 = ({ title, subtitle, urlButton, searchItem, setSearchItem
                     </Button>
                 </Box>
             </Box>
-            <Box sx={{ mt: 3 }}>
+            <Box sx={{ mt: 3 }} data-tour-step-general="paso-2">
                 <Card>
                     <CardContent>
-                        <Box sx={{ maxWidth:'100%', display: 'flex', gap: 10, alignItems: 'center' }}>
-                            <SearchInput
-                                searchItem={searchItem}
-                                setSearchItem={setSearchItem}
-                                title={title}
-                            />
-                            <Select
-                                sx={{ marginTop: 2.5, paddingX: 1, width: '50%' }}
-                                //   autoFocus
+                        <Box >
+                            <Grid container spacing={2}>
+                                {/* <Grid container spacing={1} item xs={12} md={12}> */}
+                                <Grid item xs={12} sm={6} md={3} data-tour-step-general="paso-2-2">
+                                    {/* buscar elemento */}
+                                    <FiltroListas setSearchItem={setSearchItem} subtitle={subtitle} />
+                                </Grid>
+                                <Grid item xs={12} sm={6} md={3} sx={{ marginBottom: '10px' }} >
+                                    {/* Buscar estado  */}
+                                    <Select sx={{ width: '100%' }}
+                                        // sx={{ paddingX: 1 }}
+                                        //   autoFocus
+                                        data-tour-step-general="paso-2-3"
+                                        margin="dense"
+                                        id="name"
+                                        value={state}
+                                        onChange={handleStateChange}
+                                        displayEmpty
+                                        variant='outlined'
+                                    >
+                                        <MenuItem value=''>Filtro de estados</MenuItem>
 
-                                margin="dense"
-                                id="name"
-                                value={state}
-                                onChange={handleSubmitStateChange}
-                                displayEmpty
-                                variant='standard'
-                            >
-                                <MenuItem value=''>Filtro de estados</MenuItem>
+                                        <MenuItem value={1}>Activo</MenuItem>
+                                        <MenuItem value={2}>Inactivo</MenuItem>
+                                        {title == 'Misiones' && (
+                                            <MenuItem value={3}>Incompleto</MenuItem>
+                                        )}
+                                    </Select>
+                                </Grid>
 
-                                <MenuItem value={1}>Activo</MenuItem>
-                                <MenuItem value={2}>Inactivo</MenuItem>
-                                {title == 'Misiones' && (
-                                    <MenuItem value={3}>Incompleto</MenuItem>
-                                )}
-                            </Select>
+                                <Grid item xs={12} sm={12} md={6} pl={1} >
+                                    <Grid container spacing={1} data-tour-step-general="paso-2-4">
+                                        <Grid item xs={12} sm={6} md={6} sx={{ marginBottom: '10px' }}>
 
-                            <TextField
-                                id="startDate"
-                                label="Fecha de inicio"
-                                type="date"
-                                value={startDate}
-                                onChange={(e) => setStartDate(e.target.value)}
-                                InputLabelProps={{
-                                    shrink: true,
-                                }}
-                                variant='standard'
-                            />
-                            <TextField
-                                id="endDate"
-                                label="Fecha de fin"
-                                type="date"
-                                value={endDate}
-                                onChange={(e) => setEndDate(e.target.value)}
-                                InputLabelProps={{
-                                    shrink: true,
-                                }}
-                                variant='standard'
-                            />
+                                            <TextField
+                                                sx={{ width: '100%' }}
+                                                id="startDate"
+                                                label="Fecha de inicio"
+                                                type="date"
+                                                value={startDate}
+                                                onChange={(e) => setStartDate(e.target.value)}
+                                                InputLabelProps={{
+                                                    shrink: true,
+                                                }}
+                                                variant='outlined'
+                                            />
+                                        </Grid>
+                                        <Grid item xs={12} sm={6} md={6} sx={{ marginBottom: '10px' }}>
+                                            <TextField
+                                                sx={{ width: '100%' }}
+                                                id="endDate"
+                                                label="Fecha de fin"
+                                                type="date"
+                                                value={endDate}
+                                                onChange={(e) => setEndDate(e.target.value)}
+                                                InputLabelProps={{
+                                                    shrink: true,
+                                                }}
+                                                variant='outlined'
+                                            />
+
+                                        </Grid>
+                                    </Grid>
+                                </Grid>
+                            </Grid>
+                            {/* setSearchQuery={setSearchQuery}  searchQuery={searchQuery} setSearchItem={setSearchItem} */}
+
                         </Box>
 
                     </CardContent>

@@ -6,7 +6,7 @@ export const CoordinatesList = ({ coordinates, setCoordinates, deleteObject, dra
   return (
 
     <Box sx={{ marginBottom: 3, '@media (max-width: 390px) and (max-height: 840px)': { width: '100%' }, marginLeft: 2 }}>
-      <Card sx={{ padding: 2, width: '100%', height: '50vh', minWidth: '280px' }}>
+      <Card sx={{ padding: 2, width: '100%', height: '50vh', minWidth: '280px' }} data-tour-step-img-details="paso-4">
         <Typography style={{ color: '#0033a1' }}>
           Etiquetas
         </Typography>
