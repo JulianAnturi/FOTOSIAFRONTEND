@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Button, Typography, TextField, Container, Box, Table, TableBody, TableCell, TableHead, TableRow } from '@mui/material';
+import { useEffect, useState } from 'react';
+import { Button, Typography, TextField, Container, Box, Table, TableBody, TableCell, TableHead, TableRow, FormControl, InputLabel, Select, MenuItem } from '@mui/material';
 import { useFormik } from 'formik';
 import axios from 'axios';
 import SendIcon from '@mui/icons-material/Send';
@@ -57,30 +57,33 @@ const EtiquetaRow = ({ formik, item, index }) => {
     return (
         <>
             <TableRow>
-                {index > 1}
+                {/* {index > 1} */}
                 <TableCell>{item.nombre}</TableCell>
                 <TableCell>
-                    <TextField
-                        fullWidth
-                        label="Lógica"
-                        name={`logica${index}`}
-                        required
-                        select
-                        SelectProps={{ native: true }}
-                        onChange={handleLogicaChange} // Usa el manejador personalizado
-                        value={formik.values[`logica${index}`]}
-                        variant="outlined"
-                    >
-                        <option value="null">seleccione una</option>
-                        <option value="1">Mayor</option>
-                        <option value="2">Menor</option>
-                        <option value="3">Igual</option>
-                        <option value="4">Mayor o Igual</option>
-                        <option value="5">Menor o Igual</option>
-                        <option value="6">Verdadero</option>
-                        <option value="7">Falso</option>
-                        <option value="8">Esquemas</option>
-                    </TextField>
+                    <FormControl fullWidth variant="outlined" required>
+                        <InputLabel>Lógica</InputLabel>
+                        <Select
+                            name={`logica${index}`}
+                            value={formik.values[`logica${index}`] || ""}
+                            onChange={(e) => {
+                                formik.handleChange(e);
+                                handleLogicaChange(e);
+                            }}
+                            label="Lógica"
+                        >
+                            <MenuItem value="">
+                                <em>Seleccione una</em>
+                            </MenuItem>
+                            <MenuItem value="1">Mayor</MenuItem>
+                            <MenuItem value="2">Menor</MenuItem>
+                            <MenuItem value="3">Igual</MenuItem>
+                            <MenuItem value="4">Mayor o Igual</MenuItem>
+                            <MenuItem value="5">Menor o Igual</MenuItem>
+                            <MenuItem value="6">Verdadero</MenuItem>
+                            <MenuItem value="7">Falso</MenuItem>
+                            <MenuItem value="8">Esquemas</MenuItem>
+                        </Select>
+                    </FormControl>
                 </TableCell>
 
                 {mostrarCantidad && (
@@ -108,6 +111,7 @@ export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage, m
     const [cumplimiento, setCumplimiento] = useState('');
     const [incumplimiento, setIncumplimiento] = useState('');
     const [error, setError] = useState(false);
+    const [misionData, setMisionData] = useState('');
 
     if (etiquetasLogica) {
         const initialValues = etiquetasLogica.reduce((acc, item, index) => {
@@ -115,21 +119,54 @@ export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage, m
             acc[`cantidad${index}`] = 0; // Valor inicial para cantidad
             return acc;
         }, {});
+        const getOperatorFromValue = (value) => {
+            switch (value) {
+                case '1':
+                    return 'Mayor';
+                case '2':
+                    return 'Menor';
+                case '3':
+                    return 'Igual';
+                case '4':
+                    return 'Mayor o Igual';
+                case '5':
+                    return 'Menor o Igual';
+                case '6':
+                    return 'verdadero';
+                case '7':
+                    return 'falso';
+                case '8':
+                    return 'esquemas';
+                default:
+                    return 'Mayor';
+            }
+        };
         const formik = useFormik({
             initialValues: initialValues,
             onSubmit: values => {
             },
         });
+        const combinedData = misionData.detalles?.map((detalle, index) => {
+            const logicaValue = formik.values[`logica${index}`];
+            const logica = getOperatorFromValue(logicaValue) || detalle.logica;
+
+            return {
+                ...detalle,
+                cantidad: formik.values[`cantidad${index}`] || detalle.cantidad,
+                logica: logica,
+            };
+        });
+
         const handleAction = async () => {
             let values = formik.values
             values.explicacionF = incumplimiento
             values.explicacionT = cumplimiento
-        
+
             const returnedTarget = Object.assign(values, detallesMisiones);
             const { 0: firstPart, ...rest } = returnedTarget;
             const mergedObj = { ...firstPart, ...rest };
             const ObjectFormated = formatObjectToSend(initialValues, mergedObj);
-        
+            console.log(ObjectFormated);
             if (!cumplimiento || !incumplimiento) {
                 setError(true);
                 return;
@@ -143,13 +180,34 @@ export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage, m
                 const response = await Axios.post('detalle-misiones-log', ObjectFormated);
                 showMessage(response.data.mensaje)
                 if (response.data.mensaje) {
-                        Router.push('/misiones');
+                    Router.push('/misiones');
                 }
-        
+
             } catch (err) {
                 console.error(err)
             }
         };
+
+        useEffect(() => {
+            const getTableDataMision = async () => {
+                try {
+                    const tableData = await Axios.get(`mision-resumen/${misionCreated.misionId}`);
+                    if (tableData.status === 200) {
+                        setMisionData(tableData.data);
+                    } else {
+                        console.error('Error al obtener los datos de la misión:', tableData.status);
+                    }
+                } catch (error) {
+                    console.error('Error en la solicitud de la misión:', error);
+                }
+            };
+
+            if (misionCreated && misionCreated.misionId) {
+                getTableDataMision();
+            } else {
+                console.warn('misionCreated o misionId no están definidos');
+            }
+        }, [misionCreated]);
 
         return (
             <>
@@ -220,11 +278,26 @@ export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage, m
                                     helperText={error && !incumplimiento ? 'Campo requerido' : ''}
                                 />
                             </Box>
-                      </Container>
-                        <AlertDialog handleAction={handleAction} title="Finalizar misión" color="success" actionButton="Terminar" icon={<SendIcon/>} >
-                                <Typography variant='subtitle2' sx={{margin: '0 30px 20px 30px'}}>Nota: Al dar clic en el botón "Terminar", se activará tu misión y serás redireccionado a la tabla de misiones</Typography>
-                        </AlertDialog>  
-
+                        </Container>
+                        <AlertDialog handleAction={handleAction} title="Finalizar misión" color="success" actionButton="Terminar" icon={<SendIcon />} >
+                            <Typography variant='subtitle2' sx={{ fontSize: 20, fontWeight: 'bold', margin: '0 30px 20px 30px' }}>Resumen de tu misión</Typography>
+                            <Typography variant='body1' sx={{ margin: '0 30px 10px 30px' }}><strong>Misión:</strong> {misionData.mision}</Typography>
+                            <Typography variant='body1' sx={{ margin: '0 30px 10px 30px' }}><strong>Descripción:</strong> {misionData.descripcion}</Typography>
+                            <Typography variant='body1' sx={{ margin: '0 30px 10px 30px' }}><strong>Días:</strong> {misionData.dias ? misionData.dias : 'No se tiene registro'}</Typography>
+                            <Typography variant='body1' sx={{ margin: '0 30px 10px 30px' }}><strong>Fecha Inicial:</strong> {misionData.fechaInicial}</Typography>
+                            <Typography variant='body1' sx={{ margin: '0 30px 10px 30px' }}><strong>Fecha Final:</strong> {misionData.fechaFinal}</Typography>
+                            <Typography variant='body1' sx={{ margin: '0 30px 10px 30px' }}><strong>Semanas:</strong> {misionData.semanas}</Typography>
+                            <Typography variant='body1' sx={{ margin: '0 30px 10px 30px' }}><strong>Modelo:</strong> {misionData.modelo}</Typography>
+                            <Typography variant='subtitle2' sx={{ fontSize: 20, fontWeight: 'bold', margin: '0 30px 20px 30px' }}>Etiquetas seleccionadas</Typography>
+                            {combinedData?.map((detalle, index) => (
+                                <Typography key={index} variant='body1' sx={{ margin: '0 30px 20px 30px' }}>
+                                    <strong>Etiqueta:</strong> {detalle.etiquetas} <br />
+                                    <strong>Lógica:</strong> {detalle.logica ? detalle.logica : 'No se tiene registro'} <br />
+                                    <strong>Cantidad:</strong> {detalle.cantidad ? detalle.cantidad : 'No se tiene registro'}
+                                </Typography>
+                            ))}
+                            <Typography variant='subtitle2' sx={{ margin: '0 30px 20px 30px' }}>Nota: Al dar clic en el botón "Terminar", se activará tu misión y serás redireccionado a la tabla de misiones</Typography>
+                        </AlertDialog>
                     </form >
                 </Container >
             </>

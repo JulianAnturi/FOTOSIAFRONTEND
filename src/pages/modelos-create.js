@@ -51,9 +51,16 @@ const Page = () => {
       'userId': userId,
       'image': image
     }
-    try {
 
-      const response = await Axios.post(`modelos`, { nombre, descripcion, userId, image });
+    const allFieldsFilled = Object.values(formData).every(value => value !== '' && value !== null && value !== undefined);
+
+    if (!allFieldsFilled) {
+        setError('Por favor rellena todos los campos para continuar.');
+        return;
+    }
+
+    try {
+      const response = await Axios.post(`modelos`, formData);
 
       if (response.status == 201) {
         setMessage(response.data.mensaje)

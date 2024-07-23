@@ -55,11 +55,8 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
       try {
         let enterprise = DecryptUser();
 
-        const response = await Axios.get(`${endpoint}?page=${page}&limit=${limit}&value=${searchItem}&state=${state}&startDate=${startDate}&endDate=${endDate}&enterprise=${enterprise.empresa.id}`, {
-          params: { value: searchItem }
-        });
+        const response = await Axios.get(`${endpoint}?page=${page}&limit=${limit}&value=${searchItem}&state=${state}&startDate=${startDate}&endDate=${endDate}&enterprise=${enterprise.empresa.id}`);
         setData(response.data.data);
-        
         setTotalPages(response.data.last_page);
         setPaginacion({
           currentPage: response.data.current_page,
@@ -125,7 +122,7 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
                   handleAction={() => deleteItem(item.id, 4)}
                   icon={<DeleteIcon />}
                 />
-                {endpoint == 'modelos' || endpoint == 'empresas' && 
+                {endpoint === 'modelos' || endpoint === 'empresas' || endpoint != 'ocr' || endpoint === 'usuario'  && 
 
                   <Button variant="contained" color="success" onClick={() => {
                     router.push({
