@@ -24,6 +24,10 @@ const Page = () => {
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const [enterprise, setEnterprise] = useState('');
+  // const [user, setUser] = useState('');
+  
+ 
+  // console.log(setEnterprise());
   const formik = useFormik({
     initialValues: {
       username: '',
@@ -32,8 +36,10 @@ const Page = () => {
       regional: '',
       telefono: '',
       estado: 1,
+
       empresaId: User.empresaId,
       empresaIdCeluweb: User.empresa.empresaIdCeluweb
+
     },
 
     validationSchema: Yup.object({
@@ -49,22 +55,15 @@ const Page = () => {
 
     }),
   });
+ 
+  useEffect(()=>{
+    formik.values.empresaId = DecryptUser().empresaId;
+  },[]);
+  
   useEffect(() => {
     setData(formik.values);
   }, [formik])
-
-  useEffect(() => {
-    const getEnterprises = async () => {
-      try {
-        const enterprise = await Axios.get('empresas');
-        setEnterprise(enterprise.data);
-      } catch (error) {
-        console.error("Error al obtener los datos de empresas: ", error);
-      }
-    };
-    getEnterprises();
-  }, [])
-
+  
   return (
     <>
       <Head>
@@ -163,6 +162,7 @@ const Page = () => {
                   variant="outlined"
                 /> */}
                 {/* {enterprise && enterprise.length > 0 && (
+
                   <TextField
                     fullWidth
                     label="Empresa"
@@ -184,6 +184,7 @@ const Page = () => {
                     ))}
                   </TextField>
                 )} */}
+
                 {/*                 <TextField
                   error={Boolean(formik.touched.empresaIdCeluweb && formik.errors.empresaIdCeluweb)}
                   fullWidth
@@ -201,10 +202,10 @@ const Page = () => {
                 <Box sx={{ display: 'flex', gap: 3, flexDirection: 'column' }}>
                   <CreateAndCancel model="usuario" endpoint="user" data={formik.values} />
                   <div>
-                    <p>Puedes descarga e importa tus usarios en excel</p>
+                    <p>Puedes descargar el formato para exportar los usuarios en excel</p>
                     <hr />
                   </div>
-                  <ImportAndExport model="usuario" endpoint="user" />
+                  <ImportAndExport model="usuarios" urlFile="plantilla_usuario.xlsx" endpoint="import-users" />
                 </Box>
               </form>
             </CardContent>
