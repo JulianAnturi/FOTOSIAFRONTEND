@@ -16,10 +16,10 @@ import CreateAndCancel from '../components/forms/CreateAndCancel';
 import Axios from '../config/axios';
 import ImportAndExport from '../components/forms/ImportAndExport';
 import { DecryptUser } from '../config/Crypt';
+
 const Page = () => {
 
-
-
+  const User = DecryptUser()
   const [data, setData] = useState({});
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
@@ -36,8 +36,10 @@ const Page = () => {
       regional: '',
       telefono: '',
       estado: 1,
-      empresaId: enterprise, 
-      empresaIdCeluweb: ''
+
+      empresaId: User.empresaId,
+      empresaIdCeluweb: User.empresa.empresaIdCeluweb
+
     },
 
     validationSchema: Yup.object({
@@ -140,6 +142,7 @@ const Page = () => {
                   helperText={formik.touched.telefono && formik.errors.telefono}
                   label="Teléfono"
                   margin="normal"
+                  type='number'
                   name="telefono"
                   onBlur={formik.handleBlur}
                   onChange={formik.handleChange}
@@ -158,8 +161,8 @@ const Page = () => {
                   // onInput={e => setEmpresaId(e.target.value)}
                   variant="outlined"
                 /> */}
-{/* 
-                {enterprise && enterprise.length > 0 && (
+                {/* {enterprise && enterprise.length > 0 && (
+
                   <TextField
                     fullWidth
                     label="Empresa"
@@ -180,7 +183,6 @@ const Page = () => {
                       </option>
                     ))}
                   </TextField>
-
                 )} */}
 
                 {/*                 <TextField

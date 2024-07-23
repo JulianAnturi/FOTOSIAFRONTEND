@@ -38,7 +38,7 @@ export function ImagenCard({ processed, fetche, activate, startDate, endDate, co
     const [totalPages, setTotalPages] = useState(0);
     const [limit, setLimit] = useState(9);
 
-    console.log(currentPage);
+    // console.log(currentPage);
     const handlePageChange = (page) => {
         setCurrentPage(page);
     };
@@ -81,7 +81,7 @@ export function ImagenCard({ processed, fetche, activate, startDate, endDate, co
             fetche == 0 ? feche = feche : feche = `mision=${fetche}`
             // console.log(`image-cards?${feche}&limit=${limit}&page=${currentPage}&user=${usuario}${filterFaved}&start=${startDate}&end=${endDate}&celuwebId=${celuwebId}${complies}`);
             const response = await Axios.get(`image-cards?${feche}&limit=${limit}&page=${currentPage}&user=${usuario}${filterFaved}&start=${startDate}&end=${endDate}&celuwebId=${celuwebId}${complies}`);
-            console.log(response);
+            // console.log(response);
             setData(response.data.data);
             setTotalPages(response.data.last_page);
         }

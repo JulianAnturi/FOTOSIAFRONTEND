@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Button, Typography, TextField, Container, Box, Table, TableBody, TableCell, TableHead, TableRow } from '@mui/material';
+import { Button, Typography, TextField, Container, Box, Table, TableBody, TableCell, TableHead, TableRow, FormControl, InputLabel, Select, MenuItem } from '@mui/material';
 import { useFormik } from 'formik';
 import axios from 'axios';
 import SendIcon from '@mui/icons-material/Send';
@@ -57,30 +57,33 @@ const EtiquetaRow = ({ formik, item, index }) => {
     return (
         <>
             <TableRow>
-                {index > 1}
+                {/* {index > 1} */}
                 <TableCell>{item.nombre}</TableCell>
                 <TableCell>
-                    <TextField
-                        fullWidth
-                        label="Lógica"
-                        name={`logica${index}`}
-                        required
-                        select
-                        SelectProps={{ native: true }}
-                        onChange={handleLogicaChange} // Usa el manejador personalizado
-                        value={formik.values[`logica${index}`]}
-                        variant="outlined"
-                    >
-                        <option value="null">seleccione una</option>
-                        <option value="1">Mayor</option>
-                        <option value="2">Menor</option>
-                        <option value="3">Igual</option>
-                        <option value="4">Mayor o Igual</option>
-                        <option value="5">Menor o Igual</option>
-                        <option value="6">Verdadero</option>
-                        <option value="7">Falso</option>
-                        <option value="8">Esquemas</option>
-                    </TextField>
+                    <FormControl fullWidth variant="outlined" required>
+                        <InputLabel>Lógica</InputLabel>
+                        <Select
+                            name={`logica${index}`}
+                            value={formik.values[`logica${index}`] || ""}
+                            onChange={(e) => {
+                                formik.handleChange(e);
+                                handleLogicaChange(e);
+                            }}
+                            label="Lógica"
+                        >
+                            <MenuItem value="">
+                                <em>Seleccione una</em>
+                            </MenuItem>
+                            <MenuItem value="1">Mayor</MenuItem>
+                            <MenuItem value="2">Menor</MenuItem>
+                            <MenuItem value="3">Igual</MenuItem>
+                            <MenuItem value="4">Mayor o Igual</MenuItem>
+                            <MenuItem value="5">Menor o Igual</MenuItem>
+                            <MenuItem value="6">Verdadero</MenuItem>
+                            <MenuItem value="7">Falso</MenuItem>
+                            <MenuItem value="8">Esquemas</MenuItem>
+                        </Select>
+                    </FormControl>
                 </TableCell>
 
                 {mostrarCantidad && (
@@ -135,7 +138,7 @@ export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage, m
                 case '8':
                     return 'esquemas';
                 default:
-                    return 'No se tiene registro';
+                    return 'Mayor';
             }
         };
         const formik = useFormik({
@@ -153,6 +156,7 @@ export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage, m
                 logica: logica,
             };
         });
+
         const handleAction = async () => {
             let values = formik.values
             values.explicacionF = incumplimiento
@@ -162,7 +166,7 @@ export function Page4Content({ etiquetasLogica, detallesMisiones, showMessage, m
             const { 0: firstPart, ...rest } = returnedTarget;
             const mergedObj = { ...firstPart, ...rest };
             const ObjectFormated = formatObjectToSend(initialValues, mergedObj);
-
+            console.log(ObjectFormated);
             if (!cumplimiento || !incumplimiento) {
                 setError(true);
                 return;

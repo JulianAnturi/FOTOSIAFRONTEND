@@ -21,7 +21,7 @@ import { useEffect, useState } from 'react';
 import { useFormik } from 'formik';
 
 const Page = ({ item }) => {
-  console.log(item);
+  // console.log(item);
   const router = useRouter();
 
   const [image, setImage] = useState('');
@@ -55,7 +55,7 @@ const Page = ({ item }) => {
   const submit = async (values) => {
     image.length > 10 ? formik.values.image = image : '';
     const response = await Axios.patch(`empresas/${model.id}`, formik.values);
-    console.log(response);
+    // console.log(response);
     if (response.status == 200) {
       setMessage(response.data.mensaje)
       cancel();
