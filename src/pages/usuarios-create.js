@@ -15,11 +15,11 @@ import * as Yup from 'yup';
 import CreateAndCancel from '../components/forms/CreateAndCancel';
 import Axios from '../config/axios';
 import ImportAndExport from '../components/forms/ImportAndExport';
+import { DecryptUser } from '../config/Crypt';
 
 const Page = () => {
 
-
-
+  const User = DecryptUser()
   const [data, setData] = useState({});
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
@@ -32,8 +32,8 @@ const Page = () => {
       regional: '',
       telefono: '',
       estado: 1,
-      empresaId: '',
-      empresaIdCeluweb: ''
+      empresaId: User.empresaId,
+      empresaIdCeluweb: User.empresa.empresaIdCeluweb
     },
 
     validationSchema: Yup.object({
@@ -44,7 +44,7 @@ const Page = () => {
       regional: Yup.string().max(255).required('El campo regional es requerido'),
       telefono: Yup.string().max(255).required('El campo teléfono es requerido'),
       estado: Yup.string().max(255).required('El campo estado es requerido'),
-      empresaId: Yup.number().required('Por favor seleccione una empresa'),
+      // empresaId: Yup.number().required('Por favor seleccione una empresa'),
       // empresaIdCeluweb: Yup.string().max(255).required('El campo empresaIdCeluweb es requerido'),
 
     }),
@@ -143,6 +143,7 @@ const Page = () => {
                   helperText={formik.touched.telefono && formik.errors.telefono}
                   label="Teléfono"
                   margin="normal"
+                  type='number'
                   name="telefono"
                   onBlur={formik.handleBlur}
                   onChange={formik.handleChange}
@@ -161,7 +162,7 @@ const Page = () => {
                   // onInput={e => setEmpresaId(e.target.value)}
                   variant="outlined"
                 /> */}
-                {enterprise && enterprise.length > 0 && (
+                {/* {enterprise && enterprise.length > 0 && (
                   <TextField
                     fullWidth
                     label="Empresa"
@@ -182,8 +183,7 @@ const Page = () => {
                       </option>
                     ))}
                   </TextField>
-
-                )}
+                )} */}
                 {/*                 <TextField
                   error={Boolean(formik.touched.empresaIdCeluweb && formik.errors.empresaIdCeluweb)}
                   fullWidth

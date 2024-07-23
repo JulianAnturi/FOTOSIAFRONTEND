@@ -18,6 +18,7 @@ import SaveIcon from '@mui/icons-material/Save';
 import CreateAndCancel from '../components/forms/CreateAndCancel';
 import AlertDialog from '../components/Helpers/AlertDialog';
 import DoDisturbOnIcon from '@mui/icons-material/DoDisturbOn';
+import Alerta from '../components/alert';
 
 const Page = () => {
   const [nombre, setNombre] = React.useState('');
@@ -54,6 +55,14 @@ const Page = () => {
   });
 
   const submit = async () => {
+
+    const allFieldsFilled = Object.values(data).every(value => value !== '' && value !== null && value !== undefined);
+
+    if (!allFieldsFilled) {
+        setError('Por favor rellena todos los campos para continuar.');
+        return;
+    }
+
     try {
       const response = await Axios.post('empresas', data);
 
@@ -102,7 +111,7 @@ const Page = () => {
           </Typography>
           <Card>
             <CardContent>
-              <form >
+              <form style={{paddingBottom: 10}}>
                 <TextField
                   error={Boolean(formik.touched.nombre && formik.errors.nombre)}
                   fullWidth
@@ -148,6 +157,7 @@ const Page = () => {
 
                 {/* <CreateAndCancel model="empresa" data={formik.values} />
                  */}
+              
                 <AlertDialog title="Estás seguro que deseas crear empresa" handleAction={submit} actionButton="Crear empresa" color="primary" icon={<SaveIcon />} >
                   <Typography variant='text' padding={3} >Al crear la empresa serás redirigido a la tabla y podrás ver la empresa creada en el primer registro.</Typography>
                 </AlertDialog>
@@ -161,6 +171,7 @@ const Page = () => {
                     Cancelar
                 </Button>
               </form>
+              <Alerta message={message} setMessage={setMessage} error={error} setError={setError} />
             </CardContent>
           </Card>
 

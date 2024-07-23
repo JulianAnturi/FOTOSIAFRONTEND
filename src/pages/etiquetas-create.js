@@ -7,7 +7,7 @@ import {
   Card,
   CardContent,
   TextField,
-  Typography, 
+  Typography,
 
 } from '@mui/material';
 import { useRouter } from 'next/router';
@@ -20,9 +20,10 @@ import Axios from '../config/axios';
 import FileInput from '../components/forms/fileInput';
 import CreateAndCancel from '../components/forms/CreateAndCancel';
 import DoDisturbOnIcon from '@mui/icons-material/DoDisturbOn';
+import Alerta from '../components/alert';
 
 const Page = () => {
-const Router = useRouter();
+  const Router = useRouter();
   const [nombre, setNombre] = useState('');
   const [modelos, setModelos] = useState({});
   const [productos, setProductos] = useState({});
@@ -34,6 +35,14 @@ const Router = useRouter();
   const [error, setError] = useState('');
 
   const submit = async () => {
+
+    const allFieldsFilled = Object.values(data).every(value => value !== '' && value !== null && value !== undefined);
+
+    if (!allFieldsFilled) {
+      setError('Por favor rellena todos los campos para continuar.');
+      return;
+    }
+
     try {
       const response = await Axios.post(`etiquetas`, data);
 
@@ -122,7 +131,6 @@ const Router = useRouter();
           </Typography>
           <Card>
             <CardContent>
-
               <TextField
                 error={Boolean(formik.touched.nombre && formik.errors.nombre)}
                 fullWidth
@@ -188,18 +196,22 @@ const Router = useRouter();
 
               <FileInput setImage={setImage} />
 
-              <AlertDialog title="Estás seguro que deseas crear etiqueta" handleAction={submit} actionButton="Crear etiqueta" color="primary" icon={<SaveIcon />} sx={{mr: '10px'}} >
+              <AlertDialog title="Estás seguro que deseas crear etiqueta" handleAction={submit} actionButton="Crear etiqueta" color="primary" icon={<SaveIcon />} sx={{ mr: '10px' }} >
                 <Typography variant='text' padding={3} >Al crear la etiquetas serás redirigido a la tabla y podrás ver la etiqueta creada en el primer registro.</Typography>
-                </AlertDialog>
-                <Button
-                sx={{marginLeft: '10px'}}
-                    color="error"
-                    variant="contained"
-                    onClick={cancel}
-                >
-                    <DoDisturbOnIcon/>
-                    Cancelar
-                </Button>
+              </AlertDialog>
+              <Button
+                sx={{ marginLeft: '10px' }}
+                color="error"
+                variant="contained"
+                onClick={cancel}
+              >
+                <DoDisturbOnIcon />
+                Cancelar
+              </Button>
+
+              <Box sx={{paddingTop: 2}}>
+                <Alerta message={message} setMessage={setMessage} error={error} setError={setError} />
+              </Box>
             </CardContent>
           </Card>
 
