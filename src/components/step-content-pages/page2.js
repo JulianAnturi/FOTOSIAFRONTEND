@@ -51,9 +51,9 @@ function Page2Content({ dataFormStep2, selectedProductId, setSelectedProductId, 
     const url = `${API}misiones`;
 
     try {
-      console.log(form);
+      // console.log(form);
       const response = await axios.post(url, form);
-      console.log('Response:', response);
+      // console.log('Response:', response);
       Router.push('/misiones');
     } catch (error) {
       console.error('Error submitting the form:', error);

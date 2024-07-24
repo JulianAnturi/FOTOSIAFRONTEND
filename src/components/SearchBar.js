@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import Axios from '../config/axios';
 
 
-export function SearchBar({ url, data, id, SetFetche,label}) {
+export function SearchBar({ url, data, id, SetFetche ,label}) {
   const [searchArray, SetSearchArray] = useState([]);
   const [value, SetValue] = useState(null);
 
@@ -22,20 +22,50 @@ export function SearchBar({ url, data, id, SetFetche,label}) {
 
   const [options, setOptions] = useState([]);
 
+  // useEffect(() => {
+  //   const fetchData = async (url) => {
+  //     const response = await Axios.get(url)
+  //     const array = response.data;
+
+  //     const transformedData = array?.length ? array.map(obj => ({
+  //       id: obj[id],
+  //       name: obj[data],
+  //     })) : [];
+
+  //     setOptions(transformedData);
+  //   }
+  //   fetchData(url)
+
+  // }, [])
+
   useEffect(() => {
     const fetchData = async (url) => {
-      const response = await Axios.get(url)
-      const array = response.data;
+      try {
+        const response = await Axios.get(url);
+        let array = response.data;
 
-      const transformedData = array.map(obj => {
-        return { id: obj[id], name: obj[data] };
+        // Verificar si los datos están en response.data.data
+        if (array.data) {
+          array = array.data;
+        }
 
-      });
-      setOptions(transformedData);
-    }
-    fetchData(url)
+        // Transformar y eliminar duplicados, y manejar valores nulos
+        const transformedData = array?.length
+          ? Array.from(new Set(array.map(obj => JSON.stringify({
+              id: obj[id] ?? '',
+              name: obj[data] ?? 'No se tiene registro ',
+            }))))
+            .map(str => JSON.parse(str))
+          : [];
 
-  }, [])
+        setOptions(transformedData);
+      } catch (error) {
+        console.error("Error fetching filtros: ", error);
+      }
+    };
+
+    fetchData(url);
+  }, [url, id, data]);
   
 
   return (
