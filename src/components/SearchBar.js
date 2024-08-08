@@ -5,14 +5,14 @@ import { useEffect, useState } from 'react';
 import Axios from '../config/axios';
 
 
-export function SearchBar({ url, data, id, SetFetche ,label}) {
+export function SearchBar({ disabled, url, data, id, SetFetche, label }) {
   const [searchArray, SetSearchArray] = useState([]);
   const [value, SetValue] = useState(null);
 
   const handleValues = (event, newValue) => {
     if (newValue) {
       SetValue(newValue);
-      SetFetche(newValue.id) ;
+      SetFetche(newValue.id);
     } else {
       // Si newValue es null, establecer el valor en cero
       SetValue(null);
@@ -48,13 +48,12 @@ export function SearchBar({ url, data, id, SetFetche ,label}) {
         if (array.data) {
           array = array.data;
         }
-
         // Transformar y eliminar duplicados, y manejar valores nulos
         const transformedData = array?.length
           ? Array.from(new Set(array.map(obj => JSON.stringify({
-              id: obj[id] ?? '',
-              name: obj[data] ?? 'No se tiene registro ',
-            }))))
+            id: obj[id] ?? '',
+            name: obj[data] ?? 'No se tiene registro',
+          }))))
             .map(str => JSON.parse(str))
           : [];
 
@@ -66,10 +65,11 @@ export function SearchBar({ url, data, id, SetFetche ,label}) {
 
     fetchData(url);
   }, [url, id, data]);
-  
 
   return (
     <Autocomplete
+      disabled={disabled}
+      title='Selecciona una mision'
       disablePortal
       id="combo-box-demo"
       options={options}
@@ -79,7 +79,6 @@ export function SearchBar({ url, data, id, SetFetche ,label}) {
       sx={{ width: '100%' }}
       renderInput={(params) => <TextField {...params} label={label} />}
     />
-
   );
 }
 

@@ -1,5 +1,5 @@
 import Head from 'next/head';
-import { Box, Button, Card, Container, FormControlLabel, Menu, SvgIcon, Switch } from '@mui/material';
+import { Box, Button, Card, Container, FormControlLabel, Menu, SvgIcon, Switch, TextField, Typography } from '@mui/material';
 import FormSwitch from '../components/forms/Switch';
 import { DashboardLayout } from '../components/dashboard-layout';
 import { ImagenCard } from '../components/ImagenCard';
@@ -13,7 +13,7 @@ import { ImageItems } from '../components/TourSteps/imagenesStep';
 import { DecryptUser } from '../config/Crypt';
 // import { pt } from 'date-fns/locale';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
-
+import RotateLeftIcon from '@mui/icons-material/RotateLeft';
 
 const Page = () => {
 
@@ -23,19 +23,19 @@ const Page = () => {
   const empresaId = user.empresaId
 
   const [fetche, SetFetche] = useState(0);
-  const [complies, setComplies] = useState('');
   const [favoriteFilter, setFavoriteFilter] = useState(0);
   const [activate, setActivate] = useState(false);
   const [anchorEl, setAnchorEl] = useState(null);
 
-  let urlimagesfilters = `image-cards?mision=29&limit=10000000`
+  let urlimagesfilters = `image-cards?mision=${fetche}&limit=1000000&celuwebId=${user.empresa.empresaIdCeluweb}`
+  const [complies, setComplies] = useState('');
+  const [compliesOcr, setCompliesOcr] = useState('');
   const [fetcheCodBodega, SetFetcheCodBodega] = useState('');
   const [fetcheClienteId, SetFetcheClienteId] = useState('');
   const [fetcheVendedorId, SetFetcheVendedorId] = useState('');
   const [fetcheNombreBodega, SetFetcheNombreBodega] = useState('');
   const [fetcheNombreCliente, SetFetcheNombreCliente] = useState('');
 
-  console.log(fetcheCodBodega, fetcheClienteId, fetcheVendedorId, fetcheNombreBodega, fetcheNombreCliente, fetche);
 
   const handleMenuOpen = (event) => {
     setAnchorEl(event.currentTarget);
@@ -52,6 +52,25 @@ const Page = () => {
   const handleSwitchChange = (event) => {
     const value = event.target.checked ? '&complies=1' : '&complies=0';
     handleCompliesChange({ target: { value } });
+  };
+
+  const handleSwitchOcrChange = (event) => {
+    const isChecked = event.target.checked;
+    const value = isChecked ? '&ocr=1' : '';
+    setCompliesOcr(value); // Asumiendo que compliesOcr es una cadena en el estado
+  };
+
+  const DeleteFilters = (event) => {
+    setComplies('');
+    setActivate(false);
+    setCompliesOcr('');
+    SetFetcheCodBodega('');
+    SetFetcheClienteId('');
+    SetFetcheVendedorId('');
+    SetFetcheNombreBodega('');
+    SetFetcheNombreCliente('');
+    setEndDate(getEndOfMonth());
+    setStartDate(getStartOfMonth());
   };
 
   const getStartOfMonth = () => {
@@ -95,30 +114,39 @@ const Page = () => {
               </Grid>
 
               <Grid item >
-                <Button variant="contained" color="primary" onClick={handleMenuOpen} disabled={fetche === 0}>
+                <Button variant="contained" color="primary" onClick={handleMenuOpen}>
                   Desplegar filtros <SvgIcon component={KeyboardArrowDownIcon} inheritViewBox />
                 </Button>
                 <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleMenuClose}>
+                  <MenuItem sx={{
+                    display: 'flex',
+                    justifyContent: 'flex-end',
+                    flexDirection: 'column',
+                    pt: '10px',
+                  }}>
+                  <Typography>Rango de fecha</Typography>
+                    <FiltersDate disabled={fetche === 0} sx={{ display: 'flex', justifyContent: 'center', pt: '10px' }} justify={isMd ? 0 : 1} startDate={startDate} setStartDate={setStartDate} endDate={endDate} setEndDate={setEndDate} />
+                  </MenuItem>
+                  {/* <MenuItem>
+                    <SearchBar disabled={fetche === 0} url={urlimagesfilters} data="codBodega" id="codBodega" SetFetche={SetFetcheNombreBodega} label="Selecciona un codigo de bodega" />
+                  </MenuItem> */}
                   <MenuItem>
-                    <FiltersDate sx={{ display: 'flex', justifyContent: 'center', pt: '10px' }} justify={isMd ? 0 : 1} startDate={startDate} setStartDate={setStartDate} endDate={endDate} setEndDate={setEndDate} />
+                    <SearchBar disabled={fetche === 0} url={urlimagesfilters} data="vendedorId" id="vendedorId" SetFetche={SetFetcheVendedorId} label={fetcheVendedorId === '' || fetcheVendedorId === 0 ? "Selecciona un vendedorId" : fetcheVendedorId} />
                   </MenuItem>
                   <MenuItem>
-                    <SearchBar url={urlimagesfilters} data="nombre" id="nombre" SetFetche={SetFetcheClienteId} label="Selecciona un clienteId" />
+                    <SearchBar disabled={fetche === 0} url={urlimagesfilters} data="nombreCliente" id="nombreCliente" SetFetche={SetFetcheNombreCliente} label={fetcheNombreCliente === ''|fetcheNombreCliente === 0 ? "Selecciona un nombre de cliente" : fetcheNombreCliente}/>
                   </MenuItem>
                   <MenuItem>
-                    <SearchBar url={urlimagesfilters} data="codBodega" id="codBodega" SetFetche={SetFetcheCodBodega} label="Selecciona un codigo de bodega" />
-                  </MenuItem>
-                  <MenuItem>
-                    <SearchBar url={urlimagesfilters} data="nombreCliente" id="nombreCliente" SetFetche={SetFetcheNombreCliente} label="Selecciona una nombre del cliente" />
-                  </MenuItem>
-                  <MenuItem>
-                    <SearchBar url={urlimagesfilters} data="vendedorId" id="vendedorId" SetFetche={SetFetcheVendedorId} label="Selecciona un vendedorId" />
-                  </MenuItem>
-                  <MenuItem>
-                    <SearchBar url={urlimagesfilters} data="nombreBodega" id="nombreBodega" SetFetche={SetFetcheNombreBodega} label="Selecciona un nombre de bodega" />
-                  </MenuItem>
-                  <MenuItem>
-                    <FormSwitch clickFunction={fnfull} enabled={false} label="favoritos" setActivate={setActivate} activate={activate} />
+                    <FormControlLabel
+                      control={
+                        <Switch
+                          checked={activate}
+                          onChange={(e) => setActivate(e.target.checked)}
+                          disabled={false}
+                        />
+                      }
+                      label="Favoritos"
+                    />
                   </MenuItem>
                   <MenuItem>
                     <FormControlLabel
@@ -133,16 +161,34 @@ const Page = () => {
                       label="No cumple / Cumple"
                     />
                   </MenuItem>
+                  <MenuItem>
+                    <FormControlLabel
+                      control={
+                        <Switch
+                          checked={compliesOcr === '&ocr=1'}
+                          onChange={handleSwitchOcrChange}
+                          name="compliesSwitch"
+                          color="primary"
+                        />
+                      }
+                      label="Filtras solo OCR"
+                    />
+                  </MenuItem>
+                  <MenuItem>
+                    <Button variant="contained" fullWidth color="primary" onClick={DeleteFilters}>
+                      Resetear filtros<SvgIcon component={RotateLeftIcon} inheritViewBox />
+                    </Button>
+                  </MenuItem>
                 </Menu>
               </Grid>
             </Grid>
           </Card>
 
           <Box sx={{ marginTop: 4 }}>
-            <ImagenCard fetche={29} activate={activate} startDate={startDate} endDate={endDate} complies={complies} />
+            <ImagenCard compliesOcr={compliesOcr} fetcheCodBodega={fetcheCodBodega} fetcheNombreCliente={fetcheNombreCliente} fetcheClienteId={fetcheClienteId} fetcheVendedorId={fetcheVendedorId} fetcheNombreBodega={fetcheNombreBodega} fetche={fetche} activate={activate} startDate={startDate} endDate={endDate} complies={complies} />
           </Box>
         </Container>
-        </Box>
+      </Box>
     </>
   )
 };

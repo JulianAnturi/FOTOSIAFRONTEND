@@ -27,7 +27,7 @@ import { LightTooltip } from './Helpers/Tooltip';
 import { DecryptData } from '../config/Crypt'
 import Axios from '../config/axios'
 
-export function ImagenCard({ processed, fetche, activate, startDate, endDate, complies }) {
+export function ImagenCard({ processed, compliesOcr, fetcheCodBodega, fetcheNombreCliente, fetcheClienteId, fetcheVendedorId, fetcheNombreBodega, fetche, activate, startDate, endDate, complies }) {
     const [open, setOpen] = useState(false);
     const [expanded, setExpanded] = useState(false);
     const [faved, setFaved] = useState(0);
@@ -74,20 +74,27 @@ export function ImagenCard({ processed, fetche, activate, startDate, endDate, co
         const fetchData = async () => {
             let userNFaved = getUserNFaved();
             let usuario = userNFaved[0];
-
             let filterFaved = userNFaved[1];
             let celuwebId = userNFaved[2];
-            let feche = ''
-            fetche == 0 ? feche = feche : feche = `mision=${fetche}`
-            // console.log(`image-cards?${feche}&limit=${limit}&page=${currentPage}&user=${usuario}${filterFaved}&start=${startDate}&end=${endDate}&celuwebId=${celuwebId}${complies}`);
-            const response = await Axios.get(`image-cards?${feche}&limit=${limit}&page=${currentPage}&user=${usuario}${filterFaved}&start=${startDate}&end=${endDate}&celuwebId=${celuwebId}${complies}`);
-            // console.log(response);
+
+            // Aquí defines las variables para los parámetros adicionales
+            let extraParams = '';
+            if (fetcheNombreCliente) extraParams += `&nombreCliente=${fetcheNombreCliente}`;
+            if (fetcheVendedorId) extraParams += `&vendedorId=${fetcheVendedorId}`;
+            if (fetcheCodBodega) extraParams += `&codBodega=${fetcheCodBodega}`;
+            if (compliesOcr) extraParams += `${compliesOcr}`;
+            if (fetche) extraParams += `&mision=${fetche}`;
+
+            const response = await Axios.get(`image-cards?&limit=${limit}&page=${currentPage}&user=${usuario}${filterFaved}&start=${startDate}&end=${endDate}&celuwebId=${celuwebId}${complies}${extraParams}`);
+
             setData(response.data.data);
             setTotalPages(response.data.last_page);
         }
+
         fetchData();
 
-    }, [ fetche, currentPage, faved, activate, startDate, endDate, complies])
+    }, [fetche, currentPage,fetcheNombreCliente, compliesOcr, fetcheVendedorId, faved, activate, startDate, endDate, complies]);
+
 
 
     const favorite = async (imageId) => {

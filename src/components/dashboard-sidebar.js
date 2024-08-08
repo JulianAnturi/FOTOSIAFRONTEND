@@ -39,12 +39,12 @@ const items = [
     title: 'Imágenes',
     id: 'imagenes',
   },
-  {
-    href: '/ocr',
-    icon: (<CropFreeIcon fontSize='lage' />),
-    id: 'ocr',
-    title: 'Ocr'
-  },
+  // {
+  //   href: '/ocr',
+  //   icon: (<CropFreeIcon fontSize='lage' />),
+  //   id: 'ocr',
+  //   title: 'Ocr'
+  // },
   {
     href: '/usuarios',
     icon: (<PeopleAltIcon fontSize='lage' />),
