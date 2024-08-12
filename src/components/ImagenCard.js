@@ -67,7 +67,6 @@ export function ImagenCard({ processed, compliesOcr, fetcheCodBodega, fetcheNomb
         let filterFaved = '';
         activate == 1 ? filterFaved = '&filterFaved=1' : filterFaved = '';
         return [userFromStorage.id, filterFaved, userFromStorage.empresa.empresaIdCeluweb];
-
     };
 
     useEffect(() => {
@@ -84,6 +83,7 @@ export function ImagenCard({ processed, compliesOcr, fetcheCodBodega, fetcheNomb
             if (fetcheCodBodega) extraParams += `&codBodega=${fetcheCodBodega}`;
             if (compliesOcr) extraParams += `${compliesOcr}`;
             if (fetche) extraParams += `&mision=${fetche}`;
+            // if (extraParams != '') { setCurrentPage('1'); }
 
             const response = await Axios.get(`image-cards?&limit=${limit}&page=${currentPage}&user=${usuario}${filterFaved}&start=${startDate}&end=${endDate}&celuwebId=${celuwebId}${complies}${extraParams}`);
 
@@ -93,8 +93,7 @@ export function ImagenCard({ processed, compliesOcr, fetcheCodBodega, fetcheNomb
 
         fetchData();
 
-    }, [fetche, currentPage,fetcheNombreCliente, compliesOcr, fetcheVendedorId, faved, activate, startDate, endDate, complies]);
-
+    }, [fetche, currentPage, fetcheNombreCliente, compliesOcr, fetcheVendedorId, faved, activate, startDate, endDate, complies]);
 
 
     const favorite = async (imageId) => {
@@ -112,6 +111,16 @@ export function ImagenCard({ processed, compliesOcr, fetcheCodBodega, fetcheNomb
 
     const headerHeight = Math.round(bodyHeight * 0.4); // El header será el 30% de la altura del body
     const footerHeight = Math.round(bodyHeight * 0.1); // El footer será el 20% de la altura del body
+
+    const [classnameContent, setClassnameContent] = useState("No classname available");
+    // if (image && image.contenido) {
+    //     const imageParseOcr = JSON.parse(image.contenido);
+
+    //     if (imageParseOcr.coordenadas && imageParseOcr.coordenadas.length > 0) {
+    //         const cleanedContent = imageParseOcr.coordenadas[0].classname.replace(/\\n/g, ' ');
+    //         setClassnameContent(cleanedContent);
+    //       }
+    // }
 
     return (
         <Grid container sx={{ textAlign: 'center' }}>
@@ -214,79 +223,77 @@ export function ImagenCard({ processed, compliesOcr, fetcheCodBodega, fetcheNomb
                     <Card variant="outlined">
                         <CardActionArea>
                             <CardContent>
-                                <Typography gutterBottom variant="h5" component="div">
-                                    <h4>{image && image.mision ? toCapitalCase(image.mision) : ''}</h4>
-                                </Typography>
-                                <ListItem>
-                                    <ListItemIcon>
-                                        <DescriptionIcon />
-                                    </ListItemIcon>
-                                    <ListItemText>
-                                        <Typography variant='body1'>
-                                            <b>Descripción: </b>{image.descripcion}
-                                        </Typography>
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem>
-                                    <ListItemIcon>
-                                        <TodayIcon />
-                                    </ListItemIcon>
-                                    <ListItemText>
-                                        <Typography variant='body1'>
-                                            <b>Fecha inicial: </b>{image.fechaInicial}
-                                        </Typography>
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem>
-                                    <ListItemIcon>
-                                        <EventIcon />
-                                    </ListItemIcon>
-                                    <ListItemText>
-                                        <Typography variant='body1'>
-                                            <b>Fecha final: </b>{image.fechaFinal}
-                                        </Typography>
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem>
-                                    <ListItemIcon>
-                                        <CalendarMonthIcon />
-                                    </ListItemIcon>
-                                    <ListItemText>
-                                        <Typography variant='body1'>
-                                            <b>Días activos: </b>{image.dias}
-                                        </Typography>
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem>
-                                    <ListItemIcon>
-                                        <PersonIcon />
-                                    </ListItemIcon>
-                                    <ListItemText>
-                                        <Typography variant='body1'>
-                                            <b>Cliente: </b>{image.nombreCliente}
-                                        </Typography>
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem>
-                                    <ListItemIcon>
-                                        <PersonIcon />
-                                    </ListItemIcon>
-                                    <ListItemText>
-                                        <Typography variant='body1'>
-                                            <b>Vendedor: </b>{image.nombreVendedor}
-                                        </Typography>
-                                    </ListItemText>
-                                </ListItem>
-                                <ListItem>
-                                    <ListItemIcon>
-                                        <DateRangeIcon />
-                                    </ListItemIcon>
-                                    <ListItemText>
-                                        <Typography variant='body1'>
-                                            <b>Semanas: </b>{image.semanas}
-                                        </Typography>
-                                    </ListItemText>
-                                </ListItem>
+                                {image.contenido ? (
+                                    <Typography variant="body1" component="p">
+                                        {/* {classnameContent} */}
+                                        {image.contenido}
+                                    </Typography>
+                                ) : (
+                                    <>
+                                        <ListItem>
+                                            <ListItemIcon>
+                                                <TodayIcon />
+                                            </ListItemIcon>
+                                            <ListItemText>
+                                                <Typography variant='body1'>
+                                                    <b>Fecha inicial: </b>{image.fechaInicial}
+                                                </Typography>
+                                            </ListItemText>
+                                        </ListItem>
+                                        <ListItem>
+                                            <ListItemIcon>
+                                                <EventIcon />
+                                            </ListItemIcon>
+                                            <ListItemText>
+                                                <Typography variant='body1'>
+                                                    <b>Fecha final: </b>{image.fechaFinal}
+                                                </Typography>
+                                            </ListItemText>
+                                        </ListItem>
+                                        <ListItem>
+                                            <ListItemIcon>
+                                                <CalendarMonthIcon />
+                                            </ListItemIcon>
+                                            <ListItemText>
+                                                <Typography variant='body1'>
+                                                    <b>Días activos: </b>{image.dias}
+                                                </Typography>
+                                            </ListItemText>
+                                        </ListItem>
+                                        <ListItem>
+                                            <ListItemIcon>
+                                                <PersonIcon />
+                                            </ListItemIcon>
+                                            <ListItemText>
+                                                <Typography variant='body1'>
+                                                    <b>Cliente: </b>{image.nombreCliente}
+                                                </Typography>
+                                            </ListItemText>
+                                        </ListItem>
+                                        <ListItem>
+                                            <ListItemIcon>
+                                                <PersonIcon />
+                                            </ListItemIcon>
+                                            <ListItemText>
+                                                <Typography variant='body1'>
+                                                    <b>Vendedor: </b>{image.nombreVendedor}
+                                                </Typography>
+                                            </ListItemText>
+                                        </ListItem>
+                                        <ListItem>
+                                            <ListItemIcon>
+                                                <DateRangeIcon />
+                                            </ListItemIcon>
+                                            <ListItemText>
+                                                <Typography variant='body1'>
+                                                    <b>Semanas: </b>{image.semanas}
+                                                </Typography>
+                                            </ListItemText>
+                                        </ListItem>
+                                    </>
+                                )
+                                }
+
                             </CardContent>
                         </CardActionArea>
                         <CardActions>
@@ -304,6 +311,6 @@ export function ImagenCard({ processed, compliesOcr, fetcheCodBodega, fetcheNomb
                     </Card>
                 </Box>
             </Modal>
-        </Grid>
+        </Grid >
     );
 }    
