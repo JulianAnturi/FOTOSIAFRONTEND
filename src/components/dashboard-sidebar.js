@@ -52,6 +52,12 @@ const items = [
     title: 'Usuarios'
   },
   {
+    href: '/ruteros',
+    icon: (<PeopleAltIcon fontSize='lage' />),
+    id: 'routers',
+    title: 'Ruteros'
+  },
+  {
     icon: (<SettingsIcon fontSize='lage' />),
     title: 'Configuración',
     id: 'configuracion',
