@@ -27,7 +27,7 @@ const detalles = (props) => {
       const response = await Axios.get(`imagenes-detalles/${id_im}`)
       const data = await response.data
       setDataCoordinates(data.coordinates)
-      console.log(data.coordinates);
+      // console.log(data.coordinates);
       setImage(data);
       const img = data;
       const cs = img.coordinates;
@@ -41,7 +41,7 @@ const detalles = (props) => {
       let mydict = {};
 
       cs.forEach((c) => {
-        console.log(mydict[c.classname]);
+        // console.log(mydict[c.classname]);
         if (typeof mydict[c.classname] === "undefined")
           mydict[c.classname] =
             "#" + Math.floor(Math.random() * 16777215).toString(16);
