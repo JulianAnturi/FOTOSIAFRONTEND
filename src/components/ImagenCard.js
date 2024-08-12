@@ -26,6 +26,7 @@ import FeedIcon from '@mui/icons-material/Feed';
 import { LightTooltip } from './Helpers/Tooltip';
 import { DecryptData } from '../config/Crypt'
 import Axios from '../config/axios'
+import { maxHeight } from '@mui/system';
 
 export function ImagenCard({ processed, compliesOcr, fetcheCodBodega, fetcheNombreCliente, fetcheClienteId, fetcheVendedorId, fetcheNombreBodega, fetche, activate, startDate, endDate, complies }) {
     const [open, setOpen] = useState(false);
@@ -51,6 +52,8 @@ export function ImagenCard({ processed, compliesOcr, fetcheCodBodega, fetcheNomb
         position: 'absolute',
         top: '50%',
         left: '50%',
+        maxHeight: '90vh',
+        overflow: 'auto',
         transform: 'translate(-50%, -50%)',
         maxWith: 1200,
         bgcolor: 'background.paper',
@@ -112,15 +115,16 @@ export function ImagenCard({ processed, compliesOcr, fetcheCodBodega, fetcheNomb
     const headerHeight = Math.round(bodyHeight * 0.4); // El header será el 30% de la altura del body
     const footerHeight = Math.round(bodyHeight * 0.1); // El footer será el 20% de la altura del body
 
-    const [classnameContent, setClassnameContent] = useState("No classname available");
-    // if (image && image.contenido) {
-    //     const imageParseOcr = JSON.parse(image.contenido);
-
-    //     if (imageParseOcr.coordenadas && imageParseOcr.coordenadas.length > 0) {
-    //         const cleanedContent = imageParseOcr.coordenadas[0].classname.replace(/\\n/g, ' ');
-    //         setClassnameContent(cleanedContent);
-    //       }
-    // }
+    const formattedText = (text) => {
+        return text.split(/(?<!\d)(\w+\s*:\s*)(?!\d)/g).map((part, index) => {
+            // Detectar subtítulos con posibles espacios alrededor de ":"
+            if (/^\w+\s*:\s*$/.test(part)) {
+                return <strong key={index}><br />{part}</strong>;
+            } else {
+                return <span key={index}>{part}</span>;
+            }
+        });
+    };
 
     return (
         <Grid container sx={{ textAlign: 'center' }}>
@@ -223,10 +227,10 @@ export function ImagenCard({ processed, compliesOcr, fetcheCodBodega, fetcheNomb
                     <Card variant="outlined">
                         <CardActionArea>
                             <CardContent>
-                                {image.contenido ? (
+                                {image?.contenido ? (
                                     <Typography variant="body1" component="p">
-                                        {/* {classnameContent} */}
-                                        {image.contenido}
+                                        <h2>Contenido reconocido</h2><br/>
+                                        {formattedText(image?.contenido.coordenadas[0].classname)}
                                     </Typography>
                                 ) : (
                                     <>
