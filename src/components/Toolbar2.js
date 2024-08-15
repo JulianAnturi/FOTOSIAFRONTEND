@@ -41,15 +41,16 @@ export const Toolbar2 = ({ title, subtitle, urlButton, setSearchItem, state, set
                     {title}
                 </Typography>
                 <Box sx={{ m: 1 }}>
-
-                    <Button
-                        data-tour-step-general="paso-1"
-                        color="primary"
-                        variant="contained"
-                        onClick={() => redirectCreate(urlButton)}
-                    >
-                        <AddIcon /> Agregar {subtitle}
-                    </Button>
+                    {subtitle === 'ocr' ? null :
+                        <Button
+                            data-tour-step-general="paso-1"
+                            color="primary"
+                            variant="contained"
+                            onClick={() => redirectCreate(urlButton)}
+                        >
+                            <AddIcon /> Agregar {subtitle}
+                        </Button>
+                    }
                 </Box>
             </Box>
             <Box sx={{ mt: 3 }} data-tour-step-general="paso-2">

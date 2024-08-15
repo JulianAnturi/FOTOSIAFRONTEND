@@ -13,7 +13,8 @@ import { ChartBar as ChartBarIcon } from '../icons/chart-bar';
 import { NavItem } from './nav-item';
 import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedIn';
 import { theme } from '../theme/index'
-
+import CropFreeIcon from '@mui/icons-material/CropFree';
+import TerminalIcon from '@mui/icons-material/Terminal';
 import { DecryptData } from '../config/Crypt';
 import img from '../../public/static/images/logo/logoBit.png';
 import PeopleAltIcon from '@mui/icons-material/PeopleAlt';
@@ -38,6 +39,12 @@ const items = [
     title: 'Imágenes',
     id: 'imagenes',
   },
+  // {
+  //   href: '/ocr',
+  //   icon: (<CropFreeIcon fontSize='lage' />),
+  //   id: 'ocr',
+  //   title: 'Ocr'
+  // },
   {
     href: '/usuarios',
     icon: (<PeopleAltIcon fontSize='lage' />),
@@ -78,6 +85,12 @@ const items = [
         icon: (<ShoppingBagIcon fontSize='lage' />),
         id: 'productos',
         title: 'Productos'
+      },
+      {
+        href: '/logs',
+        icon: (<TerminalIcon fontSize='lage' />),
+        id: 'logs',
+        title: 'logs'
       },
  
     ]
