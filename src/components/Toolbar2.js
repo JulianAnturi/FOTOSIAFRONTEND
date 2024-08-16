@@ -41,7 +41,7 @@ export const Toolbar2 = ({ title, subtitle, urlButton, setSearchItem, state, set
                     {title}
                 </Typography>
                 <Box sx={{ m: 1 }}>
-                    {subtitle === 'ocr' ? null :
+                    {subtitle === 'ocr' || subtitle === 'logs' ? null :
                         <Button
                             data-tour-step-general="paso-1"
                             color="primary"
@@ -63,33 +63,35 @@ export const Toolbar2 = ({ title, subtitle, urlButton, setSearchItem, state, set
                                     {/* buscar elemento */}
                                     <FiltroListas setSearchItem={setSearchItem} subtitle={subtitle} />
                                 </Grid>
-                                <Grid item xs={12} sm={6} md={3} sx={{ marginBottom: '10px' }} >
-                                    {/* Buscar estado  */}
-                                    <Select sx={{ width: '100%' }}
-                                        // sx={{ paddingX: 1 }}
-                                        //   autoFocus
-                                        data-tour-step-general="paso-2-3"
-                                        margin="dense"
-                                        id="name"
-                                        value={state}
-                                        onChange={handleStateChange}
-                                        displayEmpty
-                                        variant='outlined'
-                                    >
-                                        <MenuItem value=''>Filtro de estados</MenuItem>
+                                {subtitle === 'logs' ? null :
+                                    <>
+                                        <Grid item xs={12} sm={6} md={3} sx={{ marginBottom: '10px' }} >
+                                            {/* Buscar estado  */}
+                                            <Select sx={{ width: '100%' }}
+                                                // sx={{ paddingX: 1 }}
+                                                //   autoFocus
+                                                data-tour-step-general="paso-2-3"
+                                                margin="dense"
+                                                id="name"
+                                                value={state}
+                                                onChange={handleStateChange}
+                                                displayEmpty
+                                                variant='outlined'
+                                            >
+                                                <MenuItem value=''>Filtro de estados</MenuItem>
 
-                                        <MenuItem value={1}>Activo</MenuItem>
-                                        <MenuItem value={2}>Inactivo</MenuItem>
-                                        {title == 'Misiones' && (
-                                            <MenuItem value={3}>Incompleto</MenuItem>
-                                        )}
-                                    </Select>
-                                </Grid>
-
+                                                <MenuItem value={1}>Activo</MenuItem>
+                                                <MenuItem value={2}>Inactivo</MenuItem>
+                                                {title == 'Misiones' && (
+                                                    <MenuItem value={3}>Incompleto</MenuItem>
+                                                )}
+                                            </Select>
+                                        </Grid>
+                                    </>
+                                }
                                 <Grid item xs={12} sm={12} md={6} pl={1} >
                                     <Grid container spacing={1} data-tour-step-general="paso-2-4">
                                         <Grid item xs={12} sm={6} md={6} sx={{ marginBottom: '10px' }}>
-
                                             <TextField
                                                 sx={{ width: '100%' }}
                                                 id="startDate"
@@ -122,9 +124,7 @@ export const Toolbar2 = ({ title, subtitle, urlButton, setSearchItem, state, set
                                 </Grid>
                             </Grid>
                             {/* setSearchQuery={setSearchQuery}  searchQuery={searchQuery} setSearchItem={setSearchItem} */}
-
                         </Box>
-
                     </CardContent>
                 </Card>
             </Box>
