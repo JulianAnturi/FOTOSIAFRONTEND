@@ -95,6 +95,8 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
     setPage(newPage);
   };
 
+  console.log(data);
+
   const RenderTableBody = () => (
     <TableBody>
       {data && data.length > 0 ? (
@@ -109,7 +111,6 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
               <Box display="flex" justifyContent="space-around" alignItems="center">
                 <Button
                   color="primary"
-
                   variant="contained"
                   onClick={() => handleOpen(item)}
                 >
@@ -122,7 +123,7 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
                   handleAction={() => deleteItem(item.id, 4)}
                   icon={<DeleteIcon />}
                 />
-                {endpoint === 'modelos' || endpoint === 'empresas' || endpoint != 'ocr' || endpoint === 'usuario'  && 
+                {endpoint === 'modelos' || endpoint === 'empresas' || endpoint != 'ocr' || endpoint === 'usuario' &&
 
                   <Button variant="contained" color="success" onClick={() => {
                     router.push({
@@ -189,11 +190,17 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
                 <Typography gutterBottom variant="h5" component="div">
                   <h4>{item[mappedArrays[0].value]} </h4>
                 </Typography>
-                {mappedArrays.slice(1).map(({ key, value }) => (
-                  <Typography variant="body2" color="text.secondary" key={key}>
-                    <b>{key}:</b> {key === "Estado" ? formatStatus(item[value]) : item[value]}
-                  </Typography>
-                ))}
+
+                {endpoint === 'ocr' ? null
+
+
+                  : 
+                    mappedArrays.slice(1).map(({ key, value }) => (
+                      <Typography variant="body2" color="text.secondary" key={key}>
+                        <p> <strong>{key}:</strong> {key === "Estado" ? formatStatus(item[value]) : item[value]}</p>
+                      </Typography>
+                    ))
+                }
               </CardContent>
             </CardActionArea>
             <CardActions>

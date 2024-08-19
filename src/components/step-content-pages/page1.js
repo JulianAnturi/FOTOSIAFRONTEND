@@ -35,7 +35,10 @@ const Page1Content = ({ setFormMision, setShowNextButton, showNextButton, stepBa
       semanas: ''
     },
     validationSchema: Yup.object({
-      nombre: Yup.string().max(255).required('El nombre de la misión es requerida'),
+      nombre: Yup.string().max(255).matches(
+        /^[a-zA-Z0-9 ;:'@""€#!@$#%^&*()_+\-=\[\]{}]+$/,
+        'El nombre de la misión contiene caracteres no permitidos'
+      ).required('El nombre de la misión es requerida'),
       descripcion: Yup.string().max(255).required('La descripcion es requerida'),
       fechaInicial: Yup.string().max(255).required('La fecha inicial es requerida'),
       fechaFinal: Yup.string().max(255).required('La fecha final es requerida'),
