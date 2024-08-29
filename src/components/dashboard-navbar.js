@@ -12,6 +12,10 @@ import { helpTourCookie, cookies } from '../utils/cookies';
 import { theme } from '../theme';
 import Tour from './Tour';
 import { DashboardSidebarItems } from './TourSteps/MenuStep';
+import NotificationsIcon from '@mui/icons-material/Notifications';
+import KeyboardCapslockIcon from '@mui/icons-material/KeyboardCapslock';
+import { DecryptUser } from '../config/Crypt';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 
 const DashboardNavbarRoot = styled(AppBar)(({ theme }) => ({
   backgroundColor: theme.palette.background.paper,
@@ -51,6 +55,8 @@ export const DashboardNavbar = (props) => {
     setHelpCookie(enabled);
   };
 
+  const User = DecryptUser()
+  const verifcationRole = User.role[0].pivot.role_id === 1
 
   return (
     <>
@@ -90,24 +96,42 @@ export const DashboardNavbar = (props) => {
             <IconButton sx={{ ml: 1 }}>
             </IconButton>
           </Tooltip>
-          <LightTooltip title={helpEnabled ? 'Desactivar tour' : 'Activar tour'} placement="left">
+          <LightTooltip title={helpEnabled ? 'Desactivar tour' : 'Activar tour'} placement="bottom">
             <div>
-              <Switch  checked={helpEnabled} onChange={handleSwitchChange} />
+              <Switch checked={helpEnabled} onChange={handleSwitchChange} />
             </div>
           </LightTooltip>
-          <IconButton
-            onClick={() => setOpenAccountPopover(true)}
-            ref={settingsRef}
-            sx={{
-              cursor: 'pointer',
-              height: 40,
-              width: 40,
-              ml: 1
-            }}
-
-          >
-            <ArrowDropDownIcon sx={{ color: theme.palette.primary.main }} fontSize='large' />
-          </IconButton>
+          <LightTooltip title="Desplegar" placement="bottom">
+            <IconButton
+              onClick={() => setOpenAccountPopover(true)}
+              ref={settingsRef}
+              sx={{
+                cursor: 'pointer',
+                height: 40,
+                width: 40,
+                ml: 1
+              }}
+            >
+              <KeyboardArrowDownIcon sx={{ color: theme.palette.primary.main }} fontSize='large' />
+            </IconButton>
+          </LightTooltip>
+          {verifcationRole ?
+            <LightTooltip title="Notificaciones" placement="bottom">
+              <IconButton
+                // disabled
+                onClick={() => setOpenAccountPopover(true)}
+                ref={settingsRef}
+                sx={{
+                  cursor: 'pointer',
+                  height: 40,
+                  width: 40,
+                  ml: 1
+                }}
+              >
+                <NotificationsIcon sx={{ color: "gray" }} fontSize='large' />
+              </IconButton>
+            </LightTooltip>
+            : null}
         </Toolbar>
       </DashboardNavbarRoot>
       <AccountPopover

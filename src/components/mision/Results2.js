@@ -95,8 +95,6 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
     setPage(newPage);
   };
 
-  console.log(data);
-
   const RenderTableBody = () => (
     <TableBody>
       {data && data.length > 0 ? (
@@ -104,18 +102,31 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
           <TableRow key={item.id}>
             {columns.map(column => (
               <TableCell key={item.id + column}>
-                {column === 'estadoId' || column === 'estado' ? formatStatus(item[column]) : item[column]}
+                {column === 'estadoId' || column === 'estado'
+                  ? formatStatus(item[column])
+                  : column === 'created_at'
+                    ? new Intl.DateTimeFormat('es-ES', {
+                      day: '2-digit',
+                      month: '2-digit',
+                      year: 'numeric',
+                      hour: '2-digit',
+                      minute: '2-digit',
+                      hour12: false
+                    }).format(new Date(item[column]))
+                    : item[column]}
               </TableCell>
             ))}
             <TableCell>
               <Box display="flex" justifyContent="space-around" alignItems="center">
-                <Button
-                  color="primary"
-                  variant="contained"
-                  onClick={() => handleOpen(item)}
-                >
-                  <InfoIcon /> Detalles
-                </Button>
+                {endpoint === 'logs' ? null :
+                  < Button
+                    color="primary"
+                    variant="contained"
+                    onClick={() => handleOpen(item)}
+                  >
+                    <InfoIcon /> Detalles
+                  </Button>
+                }
                 <AlertDialog
                   color="error"
                   actionButton="Eliminar"
@@ -124,7 +135,6 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
                   icon={<DeleteIcon />}
                 />
                 {endpoint === 'modelos' || endpoint === 'empresas' || endpoint != 'ocr' || endpoint === 'usuario' &&
-
                   <Button variant="contained" color="success" onClick={() => {
                     router.push({
                       pathname: `/${endpoint}-edit`,
@@ -145,7 +155,7 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
           <TableCell colSpan={numberOfColumns}>No hay coincidencias</TableCell>
         </TableRow>
       )}
-    </TableBody>
+    </TableBody >
   );
 
   return (
@@ -191,15 +201,12 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
                   <h4>{item[mappedArrays[0].value]} </h4>
                 </Typography>
 
-                {endpoint === 'ocr' ? null
-
-
-                  : 
-                    mappedArrays.slice(1).map(({ key, value }) => (
-                      <Typography variant="body2" color="text.secondary" key={key}>
-                        <p> <strong>{key}:</strong> {key === "Estado" ? formatStatus(item[value]) : item[value]}</p>
-                      </Typography>
-                    ))
+                {endpoint === 'ocr' ? null :
+                  mappedArrays.slice(1).map(({ key, value }) => (
+                    <Typography variant="body2" color="text.secondary" key={key}>
+                      <p> <strong>{key}:</strong> {key === "Estado" ? formatStatus(item[value]) : item[value]}</p>
+                    </Typography>
+                  ))
                 }
               </CardContent>
             </CardActionArea>

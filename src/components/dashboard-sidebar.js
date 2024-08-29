@@ -15,11 +15,14 @@ import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedIn';
 import { theme } from '../theme/index'
 import CropFreeIcon from '@mui/icons-material/CropFree';
 import TerminalIcon from '@mui/icons-material/Terminal';
-import { DecryptData } from '../config/Crypt';
+import { DecryptData, DecryptUser } from '../config/Crypt';
 import img from '../../public/static/images/logo/logoBit.png';
 import PeopleAltIcon from '@mui/icons-material/PeopleAlt';
 // import { DashboardSidebarItems } from './Helpers/steps/Steps';
 // import DashboardSidebarItems from '../components/Helpers/Tour'
+
+const User = DecryptUser()
+
 const items = [
   {
     href: '/',
@@ -39,12 +42,6 @@ const items = [
     title: 'Imágenes',
     id: 'imagenes',
   },
-  // {
-  //   href: '/ocr',
-  //   icon: (<CropFreeIcon fontSize='lage' />),
-  //   id: 'ocr',
-  //   title: 'Ocr'
-  // },
   {
     href: '/usuarios',
     icon: (<PeopleAltIcon fontSize='lage' />),

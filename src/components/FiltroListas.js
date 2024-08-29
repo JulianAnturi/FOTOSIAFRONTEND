@@ -34,7 +34,7 @@ const FiltroListas = ({ setSearchItem , subtitle}) => {
       id="searchbox"
         variant="outlined"
         fullWidth
-        placeholder={`Buscar  ${subtitle}`}
+        placeholder={`Buscar ${subtitle}`}
 
         value={searchQuery}
         onChange={(e) => handleOnchange(e)}
