@@ -152,14 +152,14 @@ const Login = () => {
                   Iniciar Sesión
                 </Button>
               </Box>
-            {/*   <Typography
+              <Typography
                 color="textSecondary"
                 variant="body2"
               >
-                No tienes una cuenta?
+                olvidaste tu contraseña?
                 {' '}
                 <NextLink
-                  href="/register"
+                  href="/password-recover"
                 >
                   <Link
                     to="/register"
@@ -169,10 +169,10 @@ const Login = () => {
                       cursor: 'pointer'
                     }}
                   >
-                    Registrate aquí
+                    Recuperala aquí
                   </Link>
                 </NextLink>
-              </Typography> */}
+              </Typography>
             </Box>
           </form>
           {error && (
