@@ -40,12 +40,6 @@ const items = [
     title: 'Imágenes',
     id: 'imagenes',
   },
-  // {
-  //   href: '/ocr',
-  //   icon: (<CropFreeIcon fontSize='lage' />),
-  //   id: 'ocr',
-  //   title: 'Ocr'
-  // },
   {
     href: '/usuarios',
     icon: (<PeopleAltIcon fontSize='lage' />),
@@ -93,13 +87,23 @@ const items = [
         id: 'logs',
         title: 'logs'
       },
-       {
-        href: '/entrenamiento',
-        icon: (<FitnessCenterIcon fontSize='lage' />),
-        id: 'entrenamiento',
-        title: 'entrenamiento'
-      },
-    ]
+
+    ],
+  },
+  {
+    icon: (<FitnessCenterIcon fontSize='lage' />),
+    href: 'entrenamiento',
+    title: 'entrenamiento',
+    id: 'entrenamientos',
+    // children: [
+    //   {
+    //     href: '/enttrenamiento',
+    //     icon: (<FitnessCenterIcon fontSize='lage' />),
+    //     id: 'entrenamiento',
+    //     title: 'Entrenamiento'
+    //   }
+
+    // ],
   },
 ];
 
@@ -127,11 +131,15 @@ export const DashboardSidebar = (props) => {
     if (helpCookie) {
       setHelp(true);
     }
-    if (user.role[0].id != 1) {
+    if (user.role[0].id == 1) {
       setSidebarItems(items.slice(0, -1));
-    } else (
+    } else if (user.role[0].id != 4 ){
+      setSidebarItems(items.slice(0, -2));
+      
+    }else if (user.role[0].id == 4){
       setSidebarItems(items)
-    )
+    }
+    console.log(items)
 
     // Limpiar el efecto para remover el manejador onload
     return () => {

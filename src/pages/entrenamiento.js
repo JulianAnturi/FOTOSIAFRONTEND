@@ -23,7 +23,7 @@ const Transition = forwardRef(function Transition(props, ref) {
 const Page = () => {
   const [open, setOpen] = useState(false);
   const [empresas,setEmpresas ] = useState([]);
-  const [empresa,setEmpresa ] = useState([]);
+  const [empresa, setEmpresa] = useState([]);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const handleClickOpen = () => {
@@ -31,17 +31,17 @@ const Page = () => {
   };
   useEffect(() => {
 
-    const fetchEmpresas = async() =>{
+    const fetchEmpresas = async () => {
       const response = await Axios.get('entrenamiento');
       setEmpresas(response.data);
-  
+
     }
     fetchEmpresas();
 
   }, []);
 
   const downloadImages = async () => {
-    try{
+    try {
 
       window.open(`${API}entrenamiento-descargar?enterprise=${empresa}`, '_blank');
       // const response = await Axios.get(`entrenamiento-descargar?enterprise=${empresa}`);
@@ -52,11 +52,11 @@ const Page = () => {
       // } else if (response.status ==400){
       //   setError(response.data.mensaje)
       // }
-    }catch(e){
-      if(e.response.status == 400){
+    } catch (e) {
+      if (e.response.status == 400) {
         setError(e.response.data.mensaje)
       }
-      if(e.response.status == 500 ){
+      if (e.response.status == 500) {
         setError('Algo salio mal, contacta a soporte')
       }
       setError(e.message);
@@ -92,10 +92,10 @@ const Page = () => {
           {titulo}
         </Typography>
         <Box
-          sx={{  marginX: "auto", width: "10%", backgroundColor: "#FFF" }}
+          sx={{ marginX: "auto", width: "10%", backgroundColor: "#FFF" }}
         >
           <Fragment >
-            <Button  sx= {{margin: 'auto'}} variant="outlined" onClick={handleClickOpen}>
+            <Button sx={{ margin: 'auto' }} variant="outlined" onClick={handleClickOpen}>
               Descargar Imágenes
             </Button>
 
@@ -112,31 +112,31 @@ const Page = () => {
               >{"Selecciona una empresa"}</DialogTitle>
               <DialogContent
                 sx={{ width: 500 }}
-              
+
               >
                 <DialogContentText id="alert-dialog-slide-description">
                   {empresas && empresas.length > 0 && (
-                  <TextField
-                  sx={{ marginTop: 3, }}
-                    fullWidth
-                    label="Modelo"
-                    name="modeloId"
-                    onChange={(e)=> setEmpresa(e.target.value)}
-                    required
-                    select
-                    SelectProps={{ native: true }}
-                    variant="outlined"
-                  >
-                    <option></option>
-                    {empresas.map((option) => (
-                      <option
-                        key={option.empresaIdCeluweb}
-                        value={option.empresaIdCeluweb}
-                      >
-                        {option.nombre}
-                      </option>
-                    ))}
-                  </TextField>
+                    <TextField
+                      sx={{ marginTop: 3, }}
+                      fullWidth
+                      label="Modelo"
+                      name="modeloId"
+                      onChange={(e) => setEmpresa(e.target.value)}
+                      required
+                      select
+                      SelectProps={{ native: true }}
+                      variant="outlined"
+                    >
+                      <option></option>
+                      {empresas.map((option) => (
+                        <option
+                          key={option.empresaIdCeluweb}
+                          value={option.empresaIdCeluweb}
+                        >
+                          {option.nombre}
+                        </option>
+                      ))}
+                    </TextField>
 
                   )}
                 </DialogContentText>
@@ -148,7 +148,7 @@ const Page = () => {
               </DialogActions>
             </Dialog>
           </Fragment>
-                  
+
 
         </Box>
       </Box>
