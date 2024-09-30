@@ -1,6 +1,5 @@
 import Head from 'next/head';
 import { Box,  Typography, TextField} from '@mui/material';
-import { Formik, useFormik } from 'formik';
 import { DashboardLayout } from '../components/dashboard-layout';
 import {useEffect,Fragment,useState, forwardRef} from 'react';
 import Button from '@mui/material/Button';
@@ -11,6 +10,7 @@ import DialogContentText from '@mui/material/DialogContentText';
 import DialogTitle from '@mui/material/DialogTitle';
 import Slide from '@mui/material/Slide';
 import Axios from '../config/axios';
+import { API } from '../config/links';
 import Alerta from '../components/alert';
 
 const titulo = 'Entrenamiento';
@@ -23,29 +23,17 @@ const Transition = forwardRef(function Transition(props, ref) {
 const Page = () => {
   const [open, setOpen] = useState(false);
   const [empresas,setEmpresas ] = useState([]);
+  const [empresa,setEmpresa ] = useState([]);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const handleClickOpen = () => {
     setOpen(true);
   };
-  const formik = useFormik({
-    initialValues: {
-      nombre: '',
-      descripcion: '',
-      fechaInicial: '',
-      fechaFinal: '',
-      dias: '',
-      image: false,
-      semanas: ''
-
-    },
-  });
   useEffect(() => {
 
     const fetchEmpresas = async() =>{
       const response = await Axios.get('entrenamiento');
       setEmpresas(response.data);
-
   
     }
     fetchEmpresas();
@@ -53,12 +41,26 @@ const Page = () => {
   }, []);
 
   const downloadImages = async () => {
-    setEmpresas(response.data);
-    const response = await Axios.patch('entrenamiento');
-    if (response.status == 200) {
-      setMessage('las imagenes se estan descargando')
-    } else if (response.status == 400) {
-      setError('No hay imagenes disponibles para entrenar')
+    try{
+
+      window.open(`${API}entrenamiento-descargar?enterprise=${empresa}`, '_blank');
+      // const response = await Axios.get(`entrenamiento-descargar?enterprise=${empresa}`);
+      // console.log(response);
+      // if (response.status == 200) {
+      //   setMessage('Espera, las imagenes se estan descargando')
+      //   setMessage(response.data.mensaje)
+      // } else if (response.status ==400){
+      //   setError(response.data.mensaje)
+      // }
+    }catch(e){
+      if(e.response.status == 400){
+        setError(e.response.data.mensaje)
+      }
+      if(e.response.status == 500 ){
+        setError('Algo salio mal, contacta a soporte')
+      }
+      setError(e.message);
+      setError('Hubo un error al descargar las imagenes');
     }
   }
 
@@ -92,7 +94,7 @@ const Page = () => {
         <Box
           sx={{  marginX: "auto", width: "10%", backgroundColor: "#FFF" }}
         >
-          <Fragment sx= {{margin: 'auto'}}>
+          <Fragment >
             <Button  sx= {{margin: 'auto'}} variant="outlined" onClick={handleClickOpen}>
               Descargar Imágenes
             </Button>
@@ -119,7 +121,7 @@ const Page = () => {
                     fullWidth
                     label="Modelo"
                     name="modeloId"
-                    onChange={formik.handleChange}
+                    onChange={(e)=> setEmpresa(e.target.value)}
                     required
                     select
                     SelectProps={{ native: true }}
@@ -128,8 +130,8 @@ const Page = () => {
                     <option></option>
                     {empresas.map((option) => (
                       <option
-                        key={option.id}
-                        value={option.id}
+                        key={option.empresaIdCeluweb}
+                        value={option.empresaIdCeluweb}
                       >
                         {option.nombre}
                       </option>
@@ -140,12 +142,12 @@ const Page = () => {
                 </DialogContentText>
               </DialogContent>
               <DialogActions>
+                <Alerta message={message} setMessage={setMessage} error={error} setError={setError} />
                 <Button onClick={handleClose}> Cancelar</Button>
                 <Button onClick={downloadImages}>Descargar</Button>
               </DialogActions>
             </Dialog>
           </Fragment>
- <Alerta message={message} setMessage={setMessage} error={error} setError={setError}  />
                   
 
         </Box>
