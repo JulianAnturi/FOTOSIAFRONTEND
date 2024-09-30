@@ -58,6 +58,12 @@ const ImageInfo = ({ image }) => {
                                 : "Fecha no proporcionada"}
                         </span>
                     </p>
+                    <p className="font-negrilla">
+                        Código vendedor:{" "}
+                        <span className="font-normal_2">
+                            {image.vendedorId && image.vendedorId}
+                        </span>
+                    </p>
                     {/* <p className="font-negrilla">
                         Regional:{" "}
                         <span className="font-normal_2">{image && image.users && image.users.regional && image.users.regional}</span>
