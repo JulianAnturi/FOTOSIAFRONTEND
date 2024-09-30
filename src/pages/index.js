@@ -49,7 +49,7 @@ const Page = () => {
 
       let item = localStorage.getItem('user');
       const user = JSON.parse(DecryptData(item));
-      const res = await Axios.get(`dashboard/${user.empresaId}?start=${startDate}&end=${endDate}`);
+      const res = await Axios.get(`dashboard/${user.empresa.empresaIdCeluweb}?start=${startDate}&end=${endDate}`);
       setMisionesTotales(res.data.mision.misionestotales);
       setImagenesProcesadas(res.data.imagenesProcesadas)
       setMisionesActivas(res.data.mision.misionesactivas)

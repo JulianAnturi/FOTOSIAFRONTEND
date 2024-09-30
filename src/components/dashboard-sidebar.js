@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import FitnessCenterIcon from '@mui/icons-material/FitnessCenter';
 import SettingsIcon from '@mui/icons-material/Settings'; // Añade este import para el icono de configuración
 import ModelTrainingIcon from '@mui/icons-material/ModelTraining';
 import ShoppingBagIcon from '@mui/icons-material/ShoppingBag';
@@ -89,7 +90,12 @@ const items = [
         id: 'logs',
         title: 'logs'
       },
- 
+       {
+        href: '/entrenamiento',
+        icon: (<FitnessCenterIcon fontSize='lage' />),
+        id: 'entrenamiento',
+        title: 'entrenamiento'
+      },
     ]
   },
 ];

@@ -59,13 +59,19 @@ const ImageInfo = ({ image }) => {
                         </span>
                     </p>
                     <p className="font-negrilla">
+                        Código vendedor:{" "}
+                        <span className="font-normal_2">
+                            {image.vendedorId && image.vendedorId}
+                        </span>
+                    </p>
+                    {/* <p className="font-negrilla">
                         Regional:{" "}
                         <span className="font-normal_2">{image && image.users && image.users.regional && image.users.regional}</span>
-                    </p>
-                    <p className="font-negrilla">
+                    </p> */}
+                       {/* <p className="font-negrilla">
                         Código de bodega:{" "}
                         <span className="font-normal_2">{image.codBodega}</span>
-                    </p>
+                    </p> */}
                     <p className="font-negrilla">
                         Código cliente:{" "}
                         <span className="font-normal_2">{image.clienteId}</span>

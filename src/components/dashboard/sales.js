@@ -6,23 +6,6 @@ import Typography from '@mui/material/Typography';
 
 export const Sales = ({ props, semanasFotosProcesadas }) => {
 
-  const getMonthAndDay = (dateString) => {
-    const date = new Date(dateString);
-    const monthNames = [
-      'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
-      'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
-    ];
-    const month = monthNames[date.getMonth()];
-    const day = date.getDate();
-    return `${month} ${day}`;
-  };
-
-  // Transformación del array
-  const transformedData = Array.isArray(semanasFotosProcesadas) ? semanasFotosProcesadas.map(image => ({
-    name: getMonthAndDay(image.fechaProcesado),
-    cantidad: image.cantidad
-  })) : [];
-
   const totalCantidad = Array.isArray(semanasFotosProcesadas)
   ? semanasFotosProcesadas.reduce((total, item) => total + item.cantidad, 0)
   : 0;
@@ -36,7 +19,7 @@ export const Sales = ({ props, semanasFotosProcesadas }) => {
         <div style={{ width: '100%', height: 300 }}>
           <ResponsiveContainer>
             <LineChart
-              data={transformedData}
+              data={semanasFotosProcesadas}
               margin={{
                 top: 10,
                 right: 30,
