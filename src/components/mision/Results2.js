@@ -24,6 +24,7 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
   const [buttonComplete, setButtonComplete] = useState(false);
   const [open, setOpen] = useState(false);
   const [item, setItem] = useState({});
+  const [element, setElement] = useState({});
   const [totalPages, setTotalPages] = useState(1);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
@@ -32,8 +33,8 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
   const mappedArrays = modalKeys.map((key, index) => {
     return { key, value: modalValues[index] };
   });
-
-  const handleClose = () => setOpen(false);
+  const [change, setChange] = useState(false);
+  const handleClose = () => { setChange(false); setOpen(false) };
 
   const style = {
     position: 'absolute',
@@ -95,8 +96,6 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
     setPage(newPage);
   };
 
-  console.log(data);
-
   const RenderTableBody = () => (
     <TableBody>
       {data && data.length > 0 ? (
@@ -104,18 +103,31 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
           <TableRow key={item.id}>
             {columns.map(column => (
               <TableCell key={item.id + column}>
-                {column === 'estadoId' || column === 'estado' ? formatStatus(item[column]) : item[column]}
+                {column === 'estadoId' || column === 'estado'
+                  ? formatStatus(item[column])
+                  : column === 'created_at'
+                    ? new Intl.DateTimeFormat('es-ES', {
+                      day: '2-digit',
+                      month: '2-digit',
+                      year: 'numeric',
+                      hour: '2-digit',
+                      minute: '2-digit',
+                      hour12: false
+                    }).format(new Date(item[column]))
+                    : item[column]}
               </TableCell>
             ))}
             <TableCell>
               <Box display="flex" justifyContent="space-around" alignItems="center">
-                <Button
-                  color="primary"
-                  variant="contained"
-                  onClick={() => handleOpen(item)}
-                >
-                  <InfoIcon /> Detalles
-                </Button>
+                {endpoint === 'logs' ? null :
+                  < Button
+                    color="primary"
+                    variant="contained"
+                    onClick={() => handleOpen(item)}
+                  >
+                    <InfoIcon /> Detalles
+                  </Button>
+                }
                 <AlertDialog
                   color="error"
                   actionButton="Eliminar"
@@ -124,7 +136,6 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
                   icon={<DeleteIcon />}
                 />
                 {endpoint === 'modelos' || endpoint === 'empresas' || endpoint != 'ocr' || endpoint === 'usuario' &&
-
                   <Button variant="contained" color="success" onClick={() => {
                     router.push({
                       pathname: `/${endpoint}-edit`,
@@ -145,7 +156,7 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
           <TableCell colSpan={numberOfColumns}>No hay coincidencias</TableCell>
         </TableRow>
       )}
-    </TableBody>
+    </TableBody >
   );
 
   return (
@@ -187,20 +198,43 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
           <Card sx={{ position: 'relative' }} variant="outlined">
             <CardActionArea>
               <CardContent>
+                <br />
                 <Typography gutterBottom variant="h5" component="div">
                   <h4>{item[mappedArrays[0].value]} </h4>
                 </Typography>
+                {change ? element.length > 0 ?
+                  <Table>
+                    <TableHead sx={{ backgroundColor: '#ffffff' }}>
+                      <TableRow sx={{ backgroundColor: 'white !important' }}>
+                        <TableCell sx={{ backgroundColor: '#ffffff' }}>Etiqueta</TableCell>
+                        <TableCell sx={{ backgroundColor: '#ffffff' }}>Lógica</TableCell>
+                        <TableCell sx={{ backgroundColor: '#ffffff' }} >Cantidad</TableCell>
 
-                {endpoint === 'ocr' ? null
+                      </TableRow>
+                    </TableHead>
+                    <TableBody>
+                      {element.map((item, index) => (
+                        <TableRow key={index}>
+                          <TableCell>{Object.values(item)[0]}</TableCell>
+                          <TableCell>{Object.values(item)[1]}</TableCell>
+                          <TableCell>{Object.values(item)[2]}</TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
 
 
-                  : 
+
+                  : 'cargando'
+
+                  : endpoint === 'ocr' ? null
+                    :
                     mappedArrays.slice(1).map(({ key, value }) => (
                       <Typography variant="body2" color="text.secondary" key={key}>
                         <p> <strong>{key}:</strong> {key === "Estado" ? formatStatus(item[value]) : item[value]}</p>
                       </Typography>
-                    ))
-                }
+                    ))}
+
               </CardContent>
             </CardActionArea>
             <CardActions>
@@ -223,14 +257,35 @@ export const Results2 = ({ endpoint, tableHead, tableBody, modalKeys, modalValue
                   icon={<DoDisturbOnIcon />}
                 />
               )}
-              <Button size="small" variant="text" color="error" onClick={handleClose} sx={{
+              {/* {endpoint === 'misiones'&& */}
+
+                <Button size="small" variant="text" color="error" onClick={handleClose} sx={{
+                  position: 'absolute',
+                  top: 8,
+                  right: 8,
+                  zIndex: 1,
+                }}>
+
+                  <CancelIcon />
+                </Button>
+                {endpoint === 'misiones' &&
+              <Button size="small" variant="outlined" color="info" onClick={async () => {
+                setChange(!change)
+                if (!change) {
+                  const response = await Axios.get(`mision-table-resumen/${item.id}`)
+                  setElement(response.data);
+                  
+                  console.log(response);
+                  console.log(element);
+                }
+              }} sx={{
                 position: 'absolute',
                 top: 8,
-                right: 8,
+                left: 8,
+                marginbutn: 8,
                 zIndex: 1,
-              }}>
-                <CancelIcon />
-              </Button>
+              }}>{change ? 'Misión' : 'Etiquetas'}</Button>
+            }
             </CardActions>
           </Card>
         </Box>
