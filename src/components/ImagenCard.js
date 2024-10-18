@@ -254,16 +254,16 @@ export function ImagenCard({ processed, compliesOcr, fetcheCodBodega, fetcheNomb
                                                 </Typography>
                                             </ListItemText>
                                         </ListItem>
-                                        <ListItem>
-                                            <ListItemIcon>
-                                                <CalendarMonthIcon />
-                                            </ListItemIcon>
-                                            <ListItemText>
-                                                <Typography variant='body1'>
-                                                    <b>Días activos: </b>{image.dias}
-                                                </Typography>
-                                            </ListItemText>
-                                        </ListItem>
+                                        {/* <ListItem> */}
+                                        {/*     <ListItemIcon> */}
+                                        {/*         <CalendarMonthIcon /> */}
+                                        {/*     </ListItemIcon> */}
+                                        {/*     <ListItemText> */}
+                                        {/*         <Typography variant='body1'> */}
+                                        {/*             <b>Días activos: </b>{image.dias} */}
+                                        {/*         </Typography> */}
+                                        {/*     </ListItemText> */}
+                                        {/* </ListItem> */}
                                         <ListItem>
                                             <ListItemIcon>
                                                 <PersonIcon />
@@ -280,7 +280,8 @@ export function ImagenCard({ processed, compliesOcr, fetcheCodBodega, fetcheNomb
                                             </ListItemIcon>
                                             <ListItemText>
                                                 <Typography variant='body1'>
-                                                    <b>Vendedor: </b>{image.nombreVendedor}
+                                                    <b>Vendedor: </b>{
+                                                      image.vendedorId}
                                                 </Typography>
                                             </ListItemText>
                                         </ListItem>
@@ -317,4 +318,4 @@ export function ImagenCard({ processed, compliesOcr, fetcheCodBodega, fetcheNomb
             </Modal>
         </Grid >
     );
-}    
+}
